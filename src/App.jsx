@@ -250,16 +250,18 @@ export default function App() {
   };
 
   const handlePlayTrailer = () => {
-    setActivePlaylist([]);
-    setActivePlayerItem({
-      id: `${selectedMovie.id}-trailer`,
-      title: `${selectedMovie.episodeTitle} — Trailer`,
-      kind: 'Trailer',
-      duration: '1:42',
-      streamUrl:
-        selectedMovie.trailerUrl ||
-        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
-    });
+    if (selectedMovie.trailerUrl) {
+      setActivePlaylist([]);
+      setActivePlayerItem({
+        id: `${selectedMovie.id}-trailer`,
+        title: `${selectedMovie.episodeTitle} — Trailer`,
+        kind: 'Trailer',
+        duration: 'Trailer',
+        streamUrl: selectedMovie.trailerUrl,
+      });
+      return;
+    }
+    handleQuickPlayMovie(selectedMovie);
   };
 
   const handlePlayRailItem = (item) => {

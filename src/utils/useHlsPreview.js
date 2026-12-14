@@ -32,7 +32,9 @@ export function useHlsPreview({
 
     const video = videoRef.current;
     const parsed = parseStreamUrl(streamUrl);
-    if (!parsed?.ok || parsed.mode === 'iframe') {
+    const isIframe =
+      parsed.kind === 'youtube' || parsed.kind === 'vimeo' || parsed.kind === 'embed';
+    if (!parsed?.ok || isIframe) {
       setFailed(true);
       return;
     }
@@ -68,7 +70,7 @@ export function useHlsPreview({
     video.addEventListener('playing', handlePlaying);
     video.addEventListener('error', handleError);
 
-    if (parsed.mode === 'hls') {
+    if (parsed.kind === 'hls') {
       if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = parsed.url;
         video.addEventListener('loadedmetadata', trySeekAndPlay, { once: true });
