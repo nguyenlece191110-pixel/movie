@@ -49,6 +49,45 @@ export function saveLastEmail(email) {
   }
 }
 
+/**
+ * Return public profile summaries (name, email, initial) of accounts saved on this device.
+ * Never returns password hashes or salts.
+ */
+export function getSavedProfiles() {
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  if (!Array.isArray(accounts)) return [];
+  return accounts
+    .filter((acc) => acc && acc.email && acc.name)
+    .map((acc) => ({
+      name: acc.name,
+      email: acc.email,
+      initial: acc.initial || getInitialFromName(acc.name),
+    }));
+}
+
+/**
+ * Ask the browser's encrypted Password Manager (Credential Management API) to save
+ * the email & password securely on SPA login/register.
+ */
+export async function storeBrowserCredential({ email, password, name }) {
+  try {
+    if (
+      typeof window !== 'undefined' &&
+      'PasswordCredential' in window &&
+      navigator.credentials?.store
+    ) {
+      const cred = new window.PasswordCredential({
+        id: email,
+        password,
+        name: name || email,
+      });
+      await navigator.credentials.store(cred);
+    }
+  } catch {
+    // Unsupported browser or user dismissed prompt
+  }
+}
+
 export function sanitizeDisplayName(name) {
   return (name || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 }

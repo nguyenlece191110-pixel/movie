@@ -4,9 +4,11 @@ import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
 import {
   evaluatePasswordStrength,
   getLastEmail,
+  getSavedProfiles,
   loginAccount,
   registerAccount,
   saveLastEmail,
+  storeBrowserCredential,
 } from '../utils/authStorage';
 
 export default function AuthPage({
@@ -26,6 +28,7 @@ export default function AuthPage({
   const [errorMsg, setErrorMsg] = useState('');
 
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
+  const savedProfiles = useMemo(() => getSavedProfiles(), [mode]);
 
   useEffect(() => {
     setMode(initialMode);
@@ -41,6 +44,10 @@ export default function AuthPage({
     setErrorMsg('');
     setPassword('');
     setConfirmPassword('');
+    if (nextMode === 'login' && !email) {
+      const last = getLastEmail();
+      if (last) setEmail(last);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -56,7 +63,14 @@ export default function AuthPage({
           setErrorMsg(res.error);
           return;
         }
-        if (rememberMe) saveLastEmail(res.user.email);
+        if (rememberMe) {
+          saveLastEmail(res.user.email);
+          await storeBrowserCredential({
+            email: res.user.email,
+            password,
+            name: res.user.name,
+          });
+        }
         onSuccess(res.user, rememberMe);
       } else {
         const res = await loginAccount({ email, password });
@@ -64,7 +78,14 @@ export default function AuthPage({
           setErrorMsg(res.error);
           return;
         }
-        if (rememberMe) saveLastEmail(res.user.email);
+        if (rememberMe) {
+          saveLastEmail(res.user.email);
+          await storeBrowserCredential({
+            email: res.user.email,
+            password,
+            name: res.user.name,
+          });
+        }
         onSuccess(res.user, rememberMe);
       }
     } finally {
@@ -136,7 +157,46 @@ export default function AuthPage({
               : 'Đăng nhập bằng tài khoản LUMIFLIX của bạn để xem phim.'}
           </p>
 
-          <form onSubmit={handleSubmit} autoComplete="on" className="space-y-[14px]">
+          <form onSubmit={handleSubmit} method="post" autoComplete="on" className="space-y-[14px]">
+            {!isRegister && savedProfiles.length > 0 && (
+              <div className="space-y-[6px] pb-[4px]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">
+                  Tài khoản đã lưu trên thiết bị
+                </div>
+                <div className="flex flex-wrap gap-[8px]">
+                  {savedProfiles.map((profile) => {
+                    const isSelected = email.trim().toLowerCase() === profile.email;
+                    return (
+                      <button
+                        key={profile.email}
+                        type="button"
+                        onClick={() => {
+                          setEmail(profile.email);
+                          setErrorMsg('');
+                        }}
+                        className={`flex items-center gap-[8px] px-[10px] py-[6px] rounded-[6px] border text-left cursor-pointer transition-colors ${
+                          isSelected
+                            ? 'border-white/55 bg-white/12 text-white'
+                            : 'border-white/15 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <span className="w-[24px] h-[24px] rounded-[4px] bg-gradient-to-br from-[#e50914] to-[#b20710] flex items-center justify-center text-[11px] font-extrabold text-white shrink-0">
+                          {profile.initial}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[12.5px] font-semibold leading-tight truncate max-w-[160px]">
+                            {profile.name}
+                          </span>
+                          <span className="block text-[10.5px] text-white/50 truncate max-w-[160px]">
+                            {profile.email}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {isRegister && (
               <div>
                 <label
