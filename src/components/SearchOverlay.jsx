@@ -23,7 +23,7 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Tìm kiếm phim và link đã lưu"
+      aria-label="Tìm kiếm phim"
       className="fixed inset-0 z-50 flex items-start justify-center pt-[84px] px-[16px] bg-[rgba(6,6,8,0.82)] backdrop-blur-md"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -49,7 +49,7 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
             type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Tìm tập phim, extras hoặc link đã dán..."
+            placeholder="Tìm kiếm phim, series hoặc thể loại..."
             className="flex-1 bg-transparent border-0 text-[15px] text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none"
           />
           <button
@@ -68,7 +68,7 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
                 Không tìm thấy kết quả cho &ldquo;{query}&rdquo;
               </p>
               <p className="text-[12.5px] text-[var(--text-3)] m-0">
-                Thử từ khóa khác hoặc bấm &ldquo;Dán link&rdquo; để phát trực tiếp nguồn phim ngoài.
+                Thử tìm kiếm với tên phim hoặc từ khóa khác.
               </p>
             </div>
           ) : (

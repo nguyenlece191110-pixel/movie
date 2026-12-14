@@ -7,7 +7,6 @@ export default function NavDrawer({
   onClose,
   activeNav,
   onSelectNav,
-  onOpenPasteModal,
   watchlistItems,
   onPlayItem,
   onSignOut,
@@ -71,18 +70,6 @@ export default function NavDrawer({
                 </button>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onOpenPasteModal();
-                }}
-                className="w-full text-left px-[10px] py-[9px] rounded-[5px] bg-transparent border-0 text-[15px] font-medium text-[var(--accent)] cursor-pointer hover:bg-[rgba(51,191,174,0.1)]"
-              >
-                + Dán link phim (KFilms Pro)
-              </button>
-            </li>
           </ul>
 
           <div className="pt-[16px] border-t border-[var(--hairline-soft)]">
@@ -124,7 +111,7 @@ export default function NavDrawer({
 
         <div className="pt-[14px] border-t border-[var(--hairline-soft)] flex items-center justify-between gap-[8px]">
           <p className="text-[11.5px] text-[var(--text-3)] m-0">
-            {BRAND.name} · KFilms Pro
+            {BRAND.name} · Cinema
           </p>
           {onSignOut && (
             <button

@@ -3,7 +3,6 @@ import TopBar from './components/TopBar';
 import HeroSection from './components/HeroSection';
 import MediaRail from './components/MediaRail';
 import MovieCatalogGrid from './components/MovieCatalogGrid';
-import PasteLinkModal from './components/PasteLinkModal';
 import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
 import LandingGate from './components/LandingGate';
@@ -12,8 +11,7 @@ import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
-const STORAGE_LINKS_KEY = 'kinolink.customLinks.v1';
-const STORAGE_WATCHLIST_KEY = 'kinolink.watchlist.v1';
+const STORAGE_WATCHLIST_KEY = 'lumiflix.watchlist.v1';
 const STORAGE_USER_KEY = 'lumiflix.user.v1';
 
 function readStorage(key, fallback) {
@@ -30,19 +28,15 @@ export default function App() {
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
   const [activeNav, setActiveNav] = useState('all');
   const [catalogFilter, setCatalogFilter] = useState('all');
-  const [activeRailTab, setActiveRailTab] = useState('episodes');
-  const [customLinks, setCustomLinks] = useState(() => readStorage(STORAGE_LINKS_KEY, []));
   const [watchlistIds, setWatchlistIds] = useState(() => readStorage(STORAGE_WATCHLIST_KEY, []));
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const [activePlayerItem, setActivePlayerItem] = useState(null);
   const [activePlaylist, setActivePlaylist] = useState([]);
   const [toast, setToast] = useState('');
-
   const [remoteEpisodesMap, setRemoteEpisodesMap] = useState({});
 
   const selectedMovie = useMemo(() => {
@@ -56,6 +50,12 @@ export default function App() {
     }
     return base;
   }, [selectedMovieId, remoteEpisodesMap]);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    window.clearTimeout(window.__lumiflixToastTimer);
+    window.__lumiflixToastTimer = window.setTimeout(() => setToast(''), 2600);
+  };
 
   const resolveMovieEpisodes = async (movie) => {
     if (movie.episodes && movie.episodes.length > 0) return movie.episodes;
@@ -73,7 +73,7 @@ export default function App() {
       }
       return eps;
     } catch {
-      showToast('Không thể tải JSON tập phim từ nguồn ngoài.');
+      showToast('Không thể tải danh sách tập cho phim này.');
       return [];
     }
   };
@@ -110,25 +110,11 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(customLinks));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [customLinks]);
-
-  useEffect(() => {
-    try {
       window.localStorage.setItem(STORAGE_WATCHLIST_KEY, JSON.stringify(watchlistIds));
     } catch {
       // Ignore storage quota errors
     }
   }, [watchlistIds]);
-
-  const showToast = (msg) => {
-    setToast(msg);
-    window.clearTimeout(window.__kinolinkToastTimer);
-    window.__kinolinkToastTimer = window.setTimeout(() => setToast(''), 2600);
-  };
 
   const inWatchlist = watchlistIds.includes(selectedMovie.id);
 
@@ -154,13 +140,10 @@ export default function App() {
     return MOVIES_CATALOG.filter((m) => m.genre === catalogFilter);
   }, [catalogFilter]);
 
-  const railItems = useMemo(() => {
-    if (activeRailTab === 'links') return customLinks;
-    return selectedMovie.episodes || [];
-  }, [activeRailTab, customLinks, selectedMovie]);
+  const railItems = useMemo(() => selectedMovie.episodes || [], [selectedMovie]);
 
   const allSearchable = useMemo(() => {
-    const catalogEntries = MOVIES_CATALOG.map((movie) => ({
+    return MOVIES_CATALOG.map((movie) => ({
       id: `movie-${movie.id}`,
       movieId: movie.id,
       title: movie.category === 'series' ? `${movie.seriesName} — ${movie.episodeTitle}` : movie.episodeTitle,
@@ -172,8 +155,7 @@ export default function App() {
       isCatalogMovie: true,
       movieRef: movie,
     }));
-    return [...customLinks, ...catalogEntries];
-  }, [customLinks]);
+  }, []);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -206,10 +188,7 @@ export default function App() {
   const handleSelectMovie = async (movie) => {
     setSelectedMovieId(movie.id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const eps = await resolveMovieEpisodes(movie);
-    if (eps.length > 1) {
-      setActiveRailTab('episodes');
-    }
+    await resolveMovieEpisodes(movie);
   };
 
   const handleQuickPlayMovie = async (movie) => {
@@ -228,7 +207,7 @@ export default function App() {
           },
         ];
     if (!list[0]?.streamUrl) {
-      showToast('Phim này chưa có link phát trực tiếp.');
+      showToast('Phim này đang cập nhật nguồn phát.');
       return;
     }
     setActivePlaylist(list);
@@ -257,55 +236,7 @@ export default function App() {
     setActivePlayerItem(item);
   };
 
-  const handlePlayCustomLink = async (newItem, save) => {
-    if (newItem.streamKind === 'kfilms-json') {
-      try {
-        showToast('Đang nạp danh sách tập KFilms JSON...');
-        const res = await fetch(newItem.streamUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const eps = normalizeKfilmsEpisodesJson(json, newItem.posterUrl).map((ep, idx) => ({
-          ...ep,
-          id: `${newItem.id}-ep-${idx}`,
-          isCustom: true,
-        }));
-        if (eps.length > 0) {
-          handleAddBulkLinks(eps);
-          return;
-        }
-      } catch {
-        showToast('Không thể đọc file JSON từ URL này.');
-        return;
-      }
-    }
-
-    let nextLinks = customLinks;
-    if (save) {
-      nextLinks = [newItem, ...customLinks];
-      setCustomLinks(nextLinks);
-      setActiveRailTab('links');
-      showToast(`Đã lưu "${newItem.title}"`);
-    }
-    setActivePlaylist(save ? nextLinks : [newItem]);
-    setActivePlayerItem(newItem);
-  };
-
-  const handleAddBulkLinks = (items) => {
-    const nextLinks = [...items, ...customLinks];
-    setCustomLinks(nextLinks);
-    setActiveRailTab('links');
-    setActivePlaylist(nextLinks);
-    setActivePlayerItem(items[0]);
-    showToast(`Đã nhập ${items.length} link phim`);
-  };
-
-  const handleRemoveCustomLink = (id) => {
-    setCustomLinks((prev) => prev.filter((item) => item.id !== id));
-    showToast('Đã xóa link khỏi danh sách');
-  };
-
   const handleSelectMoreEpisodes = () => {
-    setActiveRailTab('episodes');
     document.getElementById('media-rail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -326,8 +257,6 @@ export default function App() {
         onSelectNav={handleNavChange}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
-        onOpenPasteModal={() => setIsPasteModalOpen(true)}
-        savedCount={customLinks.length}
       />
 
       <main>
@@ -338,19 +267,13 @@ export default function App() {
           onToggleWatchlist={handleToggleWatchlist}
           onSelectMoreEpisodes={handleSelectMoreEpisodes}
           onPlayTrailer={handlePlayTrailer}
-          onOpenPasteModal={() => setIsPasteModalOpen(true)}
-          activeRailTab={activeRailTab}
+          activeRailTab="episodes"
         />
 
         <MediaRail
-          activeTab={activeRailTab}
-          onTabChange={setActiveRailTab}
           items={railItems}
           fallbackPoster={selectedMovie.backdropUrl || selectedMovie.posterUrl}
           onPlayItem={handlePlayRailItem}
-          onRemoveCustomLink={handleRemoveCustomLink}
-          onOpenPasteModal={() => setIsPasteModalOpen(true)}
-          savedCount={customLinks.length}
         />
 
         <MovieCatalogGrid
@@ -367,14 +290,6 @@ export default function App() {
           onQuickPlayMovie={handleQuickPlayMovie}
         />
       </main>
-
-      {/* Modals & Overlays */}
-      <PasteLinkModal
-        isOpen={isPasteModalOpen}
-        onClose={() => setIsPasteModalOpen(false)}
-        onPlayCustom={handlePlayCustomLink}
-        onAddBulkLinks={handleAddBulkLinks}
-      />
 
       {activePlayerItem && (
         <Suspense
@@ -401,10 +316,7 @@ export default function App() {
         onSelectItem={(item) => {
           if (item.isCatalogMovie && item.movieRef) {
             handleSelectMovie(item.movieRef);
-            return;
           }
-          setActivePlaylist(allSearchable.filter((x) => !x.isCatalogMovie));
-          setActivePlayerItem(item);
         }}
         onClose={() => setIsSearchOpen(false)}
       />
@@ -414,20 +326,15 @@ export default function App() {
         onClose={() => setIsDrawerOpen(false)}
         activeNav={activeNav}
         onSelectNav={handleNavChange}
-        onOpenPasteModal={() => setIsPasteModalOpen(true)}
         watchlistItems={watchlistItems}
         onPlayItem={(item) => {
           if (item.movieRef) {
             handleSelectMovie(item.movieRef);
-          } else {
-            setActivePlaylist([]);
-            setActivePlayerItem(item);
           }
         }}
         onSignOut={handleSignOut}
       />
 
-      {/* Live toast feedback */}
       {toast && (
         <div
           role="status"

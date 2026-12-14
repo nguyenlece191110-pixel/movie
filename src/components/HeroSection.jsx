@@ -9,7 +9,6 @@ export default function HeroSection({
   onToggleWatchlist,
   onSelectMoreEpisodes,
   onPlayTrailer,
-  onOpenPasteModal,
   activeRailTab,
 }) {
   const heroImg = show.backdropUrl || show.posterUrl || '';
@@ -121,28 +120,6 @@ export default function HeroSection({
                 <path d="M12 5v14M5 12h14" />
               </svg>
             )}
-          </button>
-
-          {/* Subtle KFilms Pro link-paste trigger aligned with reference minimal tone */}
-          <button
-            type="button"
-            onClick={onOpenPasteModal}
-            className="inline-flex items-center gap-[9px] px-[14px] py-[9px] rounded-[5px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.45)] text-[12.5px] font-semibold tracking-[0.11em] uppercase text-[var(--text-2)] cursor-pointer transition-all duration-[350ms] ease-cinema hover:border-[rgba(51,191,174,0.6)] hover:text-[var(--text)] hover:bg-[rgba(51,191,174,0.1)]"
-          >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              className="text-[var(--accent)]"
-              aria-hidden="true"
-            >
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
-            Dán link xem phim
           </button>
         </div>
 
