@@ -207,10 +207,35 @@ function saveAccountProfiles(userAccount, profiles) {
   }
 }
 
+async function hashProfilePin(pin, salt) {
+  const input = `${salt}:${pin}`;
+  if (globalThis.crypto?.subtle) {
+    const enc = new TextEncoder();
+    const buf = await globalThis.crypto.subtle.digest('SHA-256', enc.encode(input));
+    return `sha256$${Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')}`;
+  }
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `fnv$${(h >>> 0).toString(16)}`;
+}
+
+function makePinSalt() {
+  if (globalThis.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(8);
+    globalThis.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return Math.random().toString(16).slice(2, 10);
+}
+
 export default function ProfileGate({ userAccount, onSelectProfile, onSignOut }) {
   const [profiles, setProfiles] = useState(() => loadAccountProfiles(userAccount));
   const [managing, setManaging] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [pinPrompt, setPinPrompt] = useState(null); // null | { profile, intent: 'enter' | 'edit', digits: string, error: string }
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -233,6 +258,9 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       avatar: nextAvatar,
       customImage: '',
       isKids: false,
+      lockEnabled: false,
+      pinInput: '',
+      hasExistingPin: false,
     });
   };
 
@@ -246,7 +274,50 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       avatar: profile.avatar || 'initial',
       customImage: profile.customImage || '',
       isKids: Boolean(profile.isKids),
+      lockEnabled: Boolean(profile.pinHash),
+      pinInput: '',
+      hasExistingPin: Boolean(profile.pinHash),
     });
+  };
+
+  const handleProfileClick = (profile) => {
+    const intent = managing ? 'edit' : 'enter';
+    if (profile.pinHash) {
+      setPinPrompt({ profile, intent, digits: '', error: '' });
+      return;
+    }
+    if (intent === 'edit') {
+      openEdit(profile);
+    } else {
+      onSelectProfile(profile);
+    }
+  };
+
+  const handlePinSubmit = async (e) => {
+    e?.preventDefault();
+    if (!pinPrompt) return;
+    const code = pinPrompt.digits.replace(/\D/g, '');
+    if (code.length !== 4) {
+      setPinPrompt((prev) => ({ ...prev, error: 'Vui lòng nhập đủ 4 chữ số PIN.' }));
+      return;
+    }
+    const candidate = await hashProfilePin(code, pinPrompt.profile.pinSalt || '');
+    if (candidate !== pinPrompt.profile.pinHash) {
+      setPinPrompt((prev) => ({
+        ...prev,
+        digits: '',
+        error: 'Mã PIN không đúng. Vui lòng thử lại.',
+      }));
+      return;
+    }
+
+    const { profile, intent } = pinPrompt;
+    setPinPrompt(null);
+    if (intent === 'edit') {
+      openEdit(profile);
+    } else {
+      onSelectProfile(profile);
+    }
   };
 
   const handleUploadImage = async (e) => {
@@ -263,12 +334,31 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
     }
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     const cleanName = (editing.name || '').replace(/[<>]/g, '').trim().slice(0, 24);
     if (!cleanName) {
       setErrorMsg('Vui lòng nhập tên hồ sơ.');
       return;
+    }
+
+    let pinFields = { pinHash: '', pinSalt: '' };
+    if (editing.lockEnabled) {
+      const cleanPin = (editing.pinInput || '').replace(/\D/g, '');
+      if (cleanPin.length === 4) {
+        const salt = makePinSalt();
+        const hash = await hashProfilePin(cleanPin, salt);
+        pinFields = { pinHash: hash, pinSalt: salt };
+      } else if (editing.mode === 'edit' && editing.hasExistingPin && cleanPin.length === 0) {
+        const existing = profiles.find((p) => p.id === editing.id);
+        pinFields = {
+          pinHash: existing?.pinHash || '',
+          pinSalt: existing?.pinSalt || '',
+        };
+      } else {
+        setErrorMsg('Vui lòng nhập mã PIN gồm đúng 4 chữ số.');
+        return;
+      }
     }
 
     if (editing.mode === 'create') {
@@ -280,6 +370,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
         avatar: editing.avatar,
         customImage: editing.customImage || '',
         isKids: editing.isKids,
+        ...pinFields,
       };
       persist([...profiles, nextProfile]);
     } else {
@@ -293,6 +384,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
               avatar: editing.avatar,
               customImage: editing.customImage || '',
               isKids: editing.isKids,
+              ...pinFields,
             }
           : p
       );
@@ -442,6 +534,55 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   />
                   Hồ sơ trẻ em (Kids)
                 </label>
+
+                {/* Profile PIN Lock toggle */}
+                <div className="space-y-[8px] pt-[4px]">
+                  <label className="inline-flex items-center gap-[10px] text-[13.5px] text-white/80 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={editing.lockEnabled}
+                      onChange={(e) => {
+                        setEditing((prev) => ({
+                          ...prev,
+                          lockEnabled: e.target.checked,
+                          pinInput: '',
+                        }));
+                        setErrorMsg('');
+                      }}
+                      className="w-[16px] h-[16px] accent-[#e50914] cursor-pointer"
+                    />
+                    <span className="inline-flex items-center gap-[6px]">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                      Khóa hồ sơ bằng mã PIN (4 chữ số)
+                    </span>
+                  </label>
+
+                  {editing.lockEnabled && (
+                    <input
+                      type="password"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={editing.pinInput}
+                      onChange={(e) => {
+                        setEditing((prev) => ({
+                          ...prev,
+                          pinInput: e.target.value.replace(/\D/g, '').slice(0, 4),
+                        }));
+                        setErrorMsg('');
+                      }}
+                      placeholder={
+                        editing.hasExistingPin
+                          ? 'Để trống nếu giữ nguyên PIN cũ'
+                          : 'Nhập 4 chữ số PIN (VD: 1234)'
+                      }
+                      aria-label="Mã PIN khóa hồ sơ"
+                      className="w-full h-[42px] px-[14px] rounded-[5px] border border-white/22 bg-[#2b2b31] text-[14.5px] tracking-[0.22em] text-white placeholder:text-white/40 placeholder:tracking-normal focus:outline-none focus:border-white transition-colors tabular-nums"
+                    />
+                  )}
+                </div>
               </div>
             </div>
 
@@ -542,7 +683,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                 <button
                   key={profile.id}
                   type="button"
-                  onClick={() => (managing ? openEdit(profile) : onSelectProfile(profile))}
+                  onClick={() => handleProfileClick(profile)}
                   className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[112px] sm:w-[144px]"
                 >
                   <div className="relative w-[112px] h-[112px] sm:w-[144px] sm:h-[144px] rounded-[6px] border-[3px] border-transparent group-hover:border-white transition-all duration-150 shadow-[0_14px_32px_rgba(0,0,0,0.6)] overflow-hidden">
@@ -577,6 +718,18 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   <span className="text-[15px] sm:text-[17px] text-white/60 group-hover:text-white transition-colors truncate max-w-full">
                     {profile.name}
                   </span>
+                  {profile.pinHash && (
+                    <span
+                      title="Hồ sơ đã khóa bằng PIN"
+                      aria-label="Đã khóa"
+                      className="-mt-[6px] text-white/45 group-hover:text-white/80 transition-colors"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                    </span>
+                  )}
                 </button>
               ))}
 
@@ -615,6 +768,71 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
           </div>
         )}
       </main>
+
+      {/* Netflix-style 4-digit PIN Unlock Modal */}
+      {pinPrompt && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Nhập mã PIN khóa hồ sơ"
+          className="fixed inset-0 z-50 flex items-center justify-center p-[16px] bg-black/82 backdrop-blur-sm"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setPinPrompt(null);
+          }}
+        >
+          <form
+            onSubmit={handlePinSubmit}
+            className="w-full max-w-[400px] rounded-[8px] border border-white/15 bg-[#141414] p-[32px] text-center shadow-[0_28px_80px_rgba(0,0,0,0.92)]"
+          >
+            <div className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-[10px]">
+              Khóa hồ sơ đang bật
+            </div>
+            <h2 className="text-[22px] font-bold text-white m-0 mb-[8px]">
+              Nhập mã PIN để truy cập
+            </h2>
+            <p className="text-[13.5px] text-white/60 m-0 mb-[22px]">
+              Hồ sơ <strong className="text-white">{pinPrompt.profile.name}</strong>
+            </p>
+
+            <input
+              type="password"
+              inputMode="numeric"
+              autoFocus
+              maxLength={4}
+              value={pinPrompt.digits}
+              onChange={(e) => {
+                const val = e.target.value.replace(/\D/g, '').slice(0, 4);
+                setPinPrompt((prev) => ({ ...prev, digits: val, error: '' }));
+              }}
+              placeholder="••••"
+              aria-label="Mã PIN 4 chữ số"
+              className="w-[180px] h-[58px] mx-auto block rounded-[6px] border border-white/30 bg-[#222228] text-center text-[30px] font-bold tracking-[0.45em] text-white placeholder:text-white/25 focus:outline-none focus:border-white tabular-nums"
+            />
+
+            {pinPrompt.error && (
+              <p role="alert" className="text-[13px] text-[#ff7b7b] mt-[12px] m-0">
+                {pinPrompt.error}
+              </p>
+            )}
+
+            <div className="flex items-center justify-center gap-[10px] mt-[24px]">
+              <button
+                type="submit"
+                className="px-[26px] h-[42px] rounded-[4px] border-0 bg-[#e50914] text-[14px] font-bold text-white cursor-pointer hover:bg-[#c11119] transition-colors"
+              >
+                Mở khóa
+              </button>
+              <button
+                type="button"
+                onClick={() => setPinPrompt(null)}
+                className="px-[20px] h-[42px] rounded-[4px] bg-transparent border border-white/30 text-[14px] text-white/75 cursor-pointer hover:border-white hover:text-white transition-colors"
+              >
+                Hủy
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
