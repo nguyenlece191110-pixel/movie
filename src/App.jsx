@@ -7,6 +7,7 @@ import PasteLinkModal from './components/PasteLinkModal';
 import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
 import { EXTRAS_ITEMS, MOVIES_CATALOG } from './data/catalog';
+import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
@@ -39,10 +40,47 @@ export default function App() {
   const [activePlaylist, setActivePlaylist] = useState([]);
   const [toast, setToast] = useState('');
 
-  const selectedMovie = useMemo(
-    () => MOVIES_CATALOG.find((m) => m.id === selectedMovieId) || MOVIES_CATALOG[0],
-    [selectedMovieId]
-  );
+  const [remoteEpisodesMap, setRemoteEpisodesMap] = useState({});
+
+  const selectedMovie = useMemo(() => {
+    const base = MOVIES_CATALOG.find((m) => m.id === selectedMovieId) || MOVIES_CATALOG[0];
+    if (remoteEpisodesMap[base.id]) {
+      return {
+        ...base,
+        episodes: remoteEpisodesMap[base.id],
+        streamUrl: base.streamUrl || remoteEpisodesMap[base.id][0]?.streamUrl || '',
+      };
+    }
+    return base;
+  }, [selectedMovieId, remoteEpisodesMap]);
+
+  const resolveMovieEpisodes = async (movie) => {
+    if (movie.episodes && movie.episodes.length > 0) return movie.episodes;
+    if (remoteEpisodesMap[movie.id]) return remoteEpisodesMap[movie.id];
+    if (!movie.episodesJsonUrl) return [];
+
+    try {
+      showToast(`Đang tải danh sách tập: ${movie.seriesName}...`);
+      const res = await fetch(movie.episodesJsonUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const eps = normalizeKfilmsEpisodesJson(json, movie.posterUrl);
+      if (eps.length > 0) {
+        setRemoteEpisodesMap((prev) => ({ ...prev, [movie.id]: eps }));
+      }
+      return eps;
+    } catch {
+      showToast('Không thể tải JSON tập phim từ nguồn ngoài.');
+      return [];
+    }
+  };
+
+  useEffect(() => {
+    const label = selectedMovie.category === 'series'
+      ? `${selectedMovie.seriesName} — ${selectedMovie.episodeTitle}`
+      : selectedMovie.episodeTitle;
+    document.title = `${label} — KinoLink.`;
+  }, [selectedMovie]);
 
   useEffect(() => {
     try {
@@ -51,6 +89,13 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [customLinks]);
+
+  useEffect(() => {
+    const label = selectedMovie.category === 'series'
+      ? `${selectedMovie.seriesName} — ${selectedMovie.episodeTitle}`
+      : selectedMovie.episodeTitle;
+    document.title = `${label} — KinoLink.`;
+  }, [selectedMovie]);
 
   useEffect(() => {
     try {
@@ -140,18 +185,20 @@ export default function App() {
     [watchlistIds]
   );
 
-  const handleSelectMovie = (movie) => {
+  const handleSelectMovie = async (movie) => {
     setSelectedMovieId(movie.id);
-    if (movie.episodes && movie.episodes.length > 1) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const eps = await resolveMovieEpisodes(movie);
+    if (eps.length > 1) {
       setActiveRailTab('episodes');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleQuickPlayMovie = (movie) => {
+  const handleQuickPlayMovie = async (movie) => {
     setSelectedMovieId(movie.id);
-    const list = movie.episodes && movie.episodes.length > 0
-      ? movie.episodes
+    const eps = await resolveMovieEpisodes(movie);
+    const list = eps.length > 0
+      ? eps
       : [
           {
             id: movie.id,
@@ -159,8 +206,13 @@ export default function App() {
             kind: movie.genreLabel,
             duration: movie.meta[0],
             streamUrl: movie.streamUrl,
+            posterUrl: movie.posterUrl,
           },
         ];
+    if (!list[0]?.streamUrl) {
+      showToast('Phim này chưa có link phát trực tiếp.');
+      return;
+    }
     setActivePlaylist(list);
     setActivePlayerItem(list[0]);
   };
@@ -176,7 +228,9 @@ export default function App() {
       title: `${selectedMovie.episodeTitle} — Trailer`,
       kind: 'Trailer',
       duration: '1:42',
-      streamUrl: selectedMovie.trailerUrl,
+      streamUrl:
+        selectedMovie.trailerUrl ||
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
     });
   };
 
@@ -185,7 +239,28 @@ export default function App() {
     setActivePlayerItem(item);
   };
 
-  const handlePlayCustomLink = (newItem, save) => {
+  const handlePlayCustomLink = async (newItem, save) => {
+    if (newItem.streamKind === 'kfilms-json') {
+      try {
+        showToast('Đang nạp danh sách tập KFilms JSON...');
+        const res = await fetch(newItem.streamUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const eps = normalizeKfilmsEpisodesJson(json, newItem.posterUrl).map((ep, idx) => ({
+          ...ep,
+          id: `${newItem.id}-ep-${idx}`,
+          isCustom: true,
+        }));
+        if (eps.length > 0) {
+          handleAddBulkLinks(eps);
+          return;
+        }
+      } catch {
+        showToast('Không thể đọc file JSON từ URL này.');
+        return;
+      }
+    }
+
     let nextLinks = customLinks;
     if (save) {
       nextLinks = [newItem, ...customLinks];

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import MovieAvatar from './MovieAvatar';
 import { GENRE_FILTERS } from '../data/catalog';
+
+const PAGE_SIZE = 24;
 
 export default function MovieCatalogGrid({
   movies,
@@ -10,6 +12,14 @@ export default function MovieCatalogGrid({
   onSelectMovie,
   onQuickPlayMovie,
 }) {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeFilter, movies.length]);
+
+  const visibleMovies = movies.slice(0, visibleCount);
+  const hasMore = visibleCount < movies.length;
   return (
     <section
       id="movie-catalog"
@@ -70,7 +80,7 @@ export default function MovieCatalogGrid({
         </div>
       ) : (
         <div className="grid grid-cols-2 min-[621px]:grid-cols-3 min-[900px]:grid-cols-4 min-[1200px]:grid-cols-6 gap-[16px]">
-          {movies.map((movie) => {
+          {visibleMovies.map((movie) => {
             const isCurrent = movie.id === selectedMovieId;
             return (
               <article key={movie.id} className="media-card group relative">
@@ -133,7 +143,7 @@ export default function MovieCatalogGrid({
                   }}
                   aria-label={`Phát ngay ${movie.seriesName}`}
                   title="Phát ngay"
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[68%] z-[3] w-[42px] h-[42px] rounded-full border border-[rgba(243,242,240,0.9)] bg-[rgba(6,6,8,0.72)] text-[var(--text)] flex items-center justify-center cursor-pointer opacity-0 scale-95 transition-all duration-300 ease-cinema group-hover:opacity-100 group-hover:scale-100 focus:opacity-100 hover:bg-[rgba(51,191,174,0.24)] hover:border-[var(--accent)]"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[68%] z-[3] w-[42px] h-[42px] rounded-full border border-[rgba(243,242,240,0.9)] bg-[rgba(6,6,8,0.72)] text-[var(--text)] flex items-center justify-center cursor-pointer opacity-0 pointer-events-none scale-95 transition-all duration-300 ease-cinema group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 focus:opacity-100 focus:pointer-events-auto hover:bg-[rgba(51,191,174,0.24)] hover:border-[var(--accent)]"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M7 4.6 19 12 7 19.4z" />
@@ -142,6 +152,18 @@ export default function MovieCatalogGrid({
               </article>
             );
           })}
+        </div>
+      )}
+
+      {hasMore && (
+        <div className="mt-[28px] flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+            className="px-[20px] py-[10px] rounded-[5px] border border-[var(--hairline)] bg-[var(--surface)] text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[var(--text)] cursor-pointer transition-all duration-300 ease-cinema hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Xem thêm phim ({movies.length - visibleCount} phim còn lại)
+          </button>
         </div>
       )}
     </section>

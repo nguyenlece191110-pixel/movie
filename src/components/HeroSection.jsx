@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import ArtworkPoster from './ArtworkPoster';
 import { BRAND } from '../data/catalog';
 
@@ -12,14 +12,30 @@ export default function HeroSection({
   onOpenPasteModal,
   activeRailTab,
 }) {
+  const heroImg = show.backdropUrl || show.posterUrl || '';
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [heroImg]);
+
   return (
     <section
       id="top"
       className="relative min-h-[min(92vh,900px)] flex items-end overflow-hidden"
     >
       {/* Hero media backdrop */}
-      <div className="absolute inset-0">
-        <ArtworkPoster variant={show.artworkVariant} isHero />
+      <div className="absolute inset-0 bg-[#0a0a0d]">
+        {heroImg && !imgFailed ? (
+          <img
+            src={heroImg}
+            alt={show.seriesName}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-[50%_28%]"
+          />
+        ) : (
+          <ArtworkPoster variant={show.artworkVariant || 'hero-observatory'} isHero />
+        )}
       </div>
 
       {/* Dual-directional reference scrim */}

@@ -42,7 +42,7 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
       return;
     }
 
-    const cleanTitle = title.trim() || extractTitleFromUrl(parsed.url);
+    const cleanTitle = title.trim() || parsed.suggestedTitle || extractTitleFromUrl(parsed.url);
     onPlayCustom(
       {
         id: `custom-${Date.now()}`,
@@ -82,11 +82,12 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
     const mapped = items.map((item, idx) => ({
       id: `custom-${Date.now()}-${idx}`,
       title: item.title,
-      kind: item.label,
+      kind: item.group ? `${item.label} · ${item.group}` : item.label,
       duration: item.kind.toUpperCase(),
       streamUrl: item.url,
       embedUrl: item.embedUrl,
       streamKind: item.kind,
+      posterUrl: item.posterUrl || '',
       artworkVariant: 'card-custom-link',
       isCustom: true,
     }));
@@ -118,7 +119,7 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
               Dán link xem phim
             </h2>
             <p className="text-[12.5px] text-[var(--text-3)] m-0 mt-[3px]">
-              Hỗ trợ HLS (.m3u8), MP4/WebM trực tiếp, YouTube, Vimeo và link Embed
+              Hỗ trợ HLS (.m3u8), MP4, YouTube, kfilms://, JSON tập phim &amp; M3U có Avatar
             </p>
           </div>
           <button
@@ -257,6 +258,7 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
                     onClick={() => {
                       setUrl(sample.url);
                       setTitle(sample.title);
+                      if (sample.posterUrl) setPosterUrl(sample.posterUrl);
                       setErrorMsg('');
                     }}
                     className="px-[10px] py-[5px] rounded-[4px] border border-[var(--hairline-soft)] bg-[var(--surface-2)] text-[12px] text-[var(--text-2)] cursor-pointer transition-colors hover:border-[rgba(51,191,174,0.5)] hover:text-[var(--accent)]"
@@ -305,7 +307,7 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
           <form onSubmit={handleBulkSubmit} className="p-[24px] pt-[18px] space-y-[14px]">
             <div>
               <label htmlFor="bulk-links-input" className="block text-[12px] font-semibold tracking-[0.08em] uppercase text-[var(--text-2)] mb-[6px]">
-                Mỗi dòng 1 tập theo định dạng: Tên tập | URL
+                Dán list &ldquo;Tên tập | URL | Link Avatar&rdquo; hoặc danh sách #EXTM3U
               </label>
               <textarea
                 id="bulk-links-input"
@@ -315,7 +317,7 @@ export default function PasteLinkModal({ isOpen, onClose, onPlayCustom, onAddBul
                   setBulkText(e.target.value);
                   setErrorMsg('');
                 }}
-                placeholder={`Tập 1 | https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8\nTập 2 | https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4`}
+                placeholder={`Tập 1 | https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8 | https://image.tmdb.org/t/p/w780/yEB6bMYgNu6qEQWoBvlkg6Ea5P.jpg\n# hoặc dán nguyên playlist #EXTM3U có tvg-logo`}
                 className="w-full px-[13px] py-[11px] rounded-[5px] border border-[var(--hairline)] bg-[var(--surface-2)] text-[13px] font-mono text-[var(--text)] placeholder:text-[var(--text-3)] focus:outline-none focus:border-[var(--accent)] resize-y"
               />
             </div>

@@ -1,18 +1,26 @@
 const DIRECT_VIDEO_EXT = /\.(mp4|webm|ogg|ogv|mov|m4v)(\?.*)?$/i;
 const HLS_EXT = /\.m3u8(\?.*)?$/i;
+const JSON_EXT = /\.json(\?.*)?$/i;
+const M3U_EXT = /\.m3u8?(\?.*)?$/i;
 
 /**
  * Validate and classify a pasted movie/stream URL (KFilms Pro style).
- * Rejects unsafe protocols (javascript:, data:, vbscript:, file:).
+ * Supports kfilms://, .m3u8, .mp4/.webm, .json episode feeds, YouTube, Vimeo, and web embeds.
  */
 export function parseStreamUrl(rawInput) {
   if (typeof rawInput !== 'string') {
     return { ok: false, kind: 'invalid', error: 'Vui lòng dán một đường dẫn hợp lệ.' };
   }
 
-  const trimmed = rawInput.trim();
+  let trimmed = rawInput.trim();
   if (!trimmed) {
     return { ok: false, kind: 'invalid', error: 'Đường dẫn đang trống.' };
+  }
+
+  // Handle kfilms:// deep links
+  let kfilmsTitle = '';
+  if (/^kfilms:\/\//i.test(trimmed)) {
+    trimmed = trimmed.replace(/^kfilms:\/\//i, '');
   }
 
   let normalized = trimmed;
@@ -39,6 +47,10 @@ export function parseStreamUrl(rawInput) {
     };
   }
 
+  if (parsed.searchParams.get('kfname')) {
+    kfilmsTitle = parsed.searchParams.get('kfname') || '';
+  }
+
   const href = parsed.href;
   const host = parsed.hostname.toLowerCase();
 
@@ -62,6 +74,7 @@ export function parseStreamUrl(rawInput) {
         label: 'YouTube Embed',
         url: href,
         embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`,
+        suggestedTitle: kfilmsTitle,
       };
     }
   }
@@ -76,8 +89,21 @@ export function parseStreamUrl(rawInput) {
         label: 'Vimeo Embed',
         url: href,
         embedUrl: `https://player.vimeo.com/video/${match[1]}?autoplay=1`,
+        suggestedTitle: kfilmsTitle,
       };
     }
+  }
+
+  // KFilms JSON episode feed
+  if (JSON_EXT.test(parsed.pathname)) {
+    return {
+      ok: true,
+      kind: 'kfilms-json',
+      label: 'KFilms JSON',
+      url: href,
+      embedUrl: null,
+      suggestedTitle: kfilmsTitle,
+    };
   }
 
   // HLS (.m3u8)
@@ -88,6 +114,7 @@ export function parseStreamUrl(rawInput) {
       label: 'HLS (.m3u8)',
       url: href,
       embedUrl: null,
+      suggestedTitle: kfilmsTitle,
     };
   }
 
@@ -99,6 +126,7 @@ export function parseStreamUrl(rawInput) {
       label: 'Direct Video',
       url: href,
       embedUrl: null,
+      suggestedTitle: kfilmsTitle,
     };
   }
 
@@ -109,6 +137,7 @@ export function parseStreamUrl(rawInput) {
     label: 'Web Embed',
     url: href,
     embedUrl: href,
+    suggestedTitle: kfilmsTitle,
   };
 }
 
@@ -118,13 +147,18 @@ export function parseStreamUrl(rawInput) {
 export function extractTitleFromUrl(url) {
   try {
     const parsed = new URL(url);
+    const kfname = parsed.searchParams.get('kfname');
+    if (kfname) return kfname;
+
     const segments = parsed.pathname.split('/').filter(Boolean);
     const last = segments[segments.length - 1];
     if (last && !/^index\.(m3u8|html?)$/i.test(last) && !/^master\.m3u8$/i.test(last)) {
-      return decodeURIComponent(last)
-        .replace(/\.[a-z0-9]{2,5}$/i, '')
-        .replace(/[-_]+/g, ' ')
-        .trim() || parsed.hostname;
+      return (
+        decodeURIComponent(last)
+          .replace(/\.(m3u8|mp4|webm|json)$/i, '')
+          .replace(/[-_]+/g, ' ')
+          .trim() || parsed.hostname
+      );
     }
     return parsed.hostname.replace(/^www\./, '');
   } catch {
@@ -133,43 +167,111 @@ export function extractTitleFromUrl(url) {
 }
 
 /**
- * Parse multi-line KFilms Pro style episode lists:
- *   "Tập 1 | https://example.com/ep1.m3u8"
- *   "https://example.com/ep2.mp4"
+ * Parse M3U playlist text (#EXTM3U / #EXTINF:-1 tvg-logo="..." group-title="...",Name)
+ * or multi-line KFilms Pro lists ("Tên tập | URL | LinkAvatar").
  */
 export function parseBulkLinks(rawText) {
   if (typeof rawText !== 'string' || !rawText.trim()) {
     return { items: [], errors: [] };
   }
 
-  const lines = rawText
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'));
-
+  const lines = rawText.split(/\r?\n/).map((line) => line.trim());
   const items = [];
   const errors = [];
 
-  lines.forEach((line, idx) => {
-    let customTitle = '';
-    let urlPart = line;
+  // Detect M3U format
+  const isM3u = lines.some((l) => l.startsWith('#EXTINF') || l.startsWith('#EXTM3U'));
+  if (isM3u) {
+    let pendingMeta = null;
+    lines.forEach((line, idx) => {
+      if (!line || line.startsWith('#EXTM3U')) return;
+      if (line.startsWith('#EXTINF')) {
+        const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+        const groupMatch = line.match(/group-title="([^"]*)"/i);
+        const commaIdx = line.lastIndexOf(',');
+        const title = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : '';
+        pendingMeta = {
+          title,
+          posterUrl: logoMatch ? logoMatch[1].trim() : '',
+          group: groupMatch ? groupMatch[1].trim() : '',
+        };
+        return;
+      }
+      if (line.startsWith('#')) return;
 
-    const pipeIdx = line.indexOf('|');
-    if (pipeIdx > 0) {
-      customTitle = line.slice(0, pipeIdx).trim();
-      urlPart = line.slice(pipeIdx + 1).trim();
-    }
+      const res = parseStreamUrl(line);
+      if (res.ok) {
+        items.push({
+          title: pendingMeta?.title || res.suggestedTitle || extractTitleFromUrl(res.url),
+          posterUrl: pendingMeta?.posterUrl || '',
+          group: pendingMeta?.group || '',
+          ...res,
+        });
+      } else {
+        errors.push({ line: idx + 1, raw: line, error: res.error });
+      }
+      pendingMeta = null;
+    });
+    return { items, errors };
+  }
 
-    const result = parseStreamUrl(urlPart);
-    if (result.ok) {
-      items.push({
-        title: customTitle || `Tập ${items.length + 1} — ${extractTitleFromUrl(result.url)}`,
-        ...result,
-      });
-    } else {
-      errors.push({ line: idx + 1, raw: line, error: result.error });
-    }
-  });
+  // Line-by-line: "Tên | URL | PosterURL(tuỳ chọn)"
+  lines
+    .filter((line) => line && !line.startsWith('#'))
+    .forEach((line, idx) => {
+      const parts = line.split('|').map((p) => p.trim());
+      let customTitle = '';
+      let urlPart = line;
+      let posterUrl = '';
+
+      if (parts.length >= 2) {
+        customTitle = parts[0];
+        urlPart = parts[1];
+        if (parts[2]) posterUrl = parts[2];
+      }
+
+      const result = parseStreamUrl(urlPart);
+      if (result.ok) {
+        items.push({
+          title:
+            customTitle ||
+            result.suggestedTitle ||
+            `Tập ${items.length + 1} — ${extractTitleFromUrl(result.url)}`,
+          posterUrl,
+          ...result,
+        });
+      } else {
+        errors.push({ line: idx + 1, raw: line, error: result.error });
+      }
+    });
 
   return { items, errors };
+}
+
+/**
+ * Normalize episodes array from a remote KFilms JSON payload.
+ */
+export function normalizeKfilmsEpisodesJson(payload, fallbackPoster = '') {
+  const rawList = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.episodes)
+      ? payload.episodes
+      : Array.isArray(payload?.preloadedEpisodes)
+        ? payload.preloadedEpisodes
+        : [];
+
+  return rawList
+    .map((ep, idx) => {
+      const url = ep.path || ep.url || ep.link_m3u8 || ep.link_embed || '';
+      if (!url) return null;
+      return {
+        id: ep.id || `kf-ep-${idx + 1}`,
+        title: (ep.title || ep.name || `Tập ${idx + 1}`).replace(/\.m3u8$/i, ''),
+        kind: rawList.length > 1 ? `Tập ${idx + 1}` : 'Full HD',
+        duration: (ep.format || (M3U_EXT.test(url) ? 'HLS' : 'STREAM')).toUpperCase(),
+        streamUrl: url,
+        posterUrl: ep.coverPath || ep.posterUrl || fallbackPoster || '',
+      };
+    })
+    .filter(Boolean);
 }
