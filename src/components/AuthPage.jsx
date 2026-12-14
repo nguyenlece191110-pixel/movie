@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
-import { loginAccount, registerAccount } from '../utils/authStorage';
+import {
+  evaluatePasswordStrength,
+  loginAccount,
+  registerAccount,
+} from '../utils/authStorage';
 
 export default function AuthPage({
   initialMode = 'login', // 'login' | 'register'
@@ -16,7 +20,10 @@ export default function AuthPage({
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
 
   useEffect(() => {
     setMode(initialMode);
@@ -34,24 +41,30 @@ export default function AuthPage({
     setConfirmPassword('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setErrorMsg('');
+    setIsSubmitting(true);
 
-    if (mode === 'register') {
-      const res = registerAccount({ name, email, password, confirmPassword });
-      if (!res.ok) {
-        setErrorMsg(res.error);
-        return;
+    try {
+      if (mode === 'register') {
+        const res = await registerAccount({ name, email, password, confirmPassword });
+        if (!res.ok) {
+          setErrorMsg(res.error);
+          return;
+        }
+        onSuccess(res.user, rememberMe);
+      } else {
+        const res = await loginAccount({ email, password });
+        if (!res.ok) {
+          setErrorMsg(res.error);
+          return;
+        }
+        onSuccess(res.user, rememberMe);
       }
-      onSuccess(res.user, rememberMe);
-    } else {
-      const res = loginAccount({ email, password });
-      if (!res.ok) {
-        setErrorMsg(res.error);
-        return;
-      }
-      onSuccess(res.user, rememberMe);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -180,7 +193,7 @@ export default function AuthPage({
                     setPassword(e.target.value);
                     setErrorMsg('');
                   }}
-                  placeholder="Tối thiểu 6 ký tự"
+                  placeholder={isRegister ? 'Tối thiểu 8 ký tự (Hoa, thường, số)' : 'Nhập mật khẩu'}
                   className="w-full h-[46px] pl-[14px] pr-[44px] rounded-[6px] border border-white/20 bg-[rgba(24,24,30,0.85)] text-[14.5px] text-white placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
                 />
                 <button
@@ -203,6 +216,49 @@ export default function AuthPage({
                 </button>
               </div>
             </div>
+
+            {isRegister && password.length > 0 && (
+              <div className="space-y-[6px] pt-[2px]">
+                <div className="flex items-center justify-between text-[11.5px]">
+                  <span className="text-white/60">Độ mạnh mật khẩu:</span>
+                  <span
+                    className={`font-semibold ${
+                      strength.isValid ? 'text-[#4ade80]' : 'text-[#fbbf24]'
+                    }`}
+                  >
+                    {strength.label}
+                  </span>
+                </div>
+                <div className="grid grid-cols-4 gap-[4px]">
+                  {[1, 2, 3, 4].map((bar) => (
+                    <span
+                      key={bar}
+                      className={`h-[4px] rounded-full transition-colors ${
+                        strength.score >= bar
+                          ? strength.isValid
+                            ? 'bg-[#4ade80]'
+                            : 'bg-[#fbbf24]'
+                          : 'bg-white/15'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-x-[12px] gap-y-[3px] text-[11px] text-white/60">
+                  <span className={strength.checks.minLength ? 'text-[#4ade80]' : ''}>
+                    ✓ ≥ 8 ký tự
+                  </span>
+                  <span className={strength.checks.hasUpper ? 'text-[#4ade80]' : ''}>
+                    ✓ Chữ hoa
+                  </span>
+                  <span className={strength.checks.hasLower ? 'text-[#4ade80]' : ''}>
+                    ✓ Chữ thường
+                  </span>
+                  <span className={strength.checks.hasNumber ? 'text-[#4ade80]' : ''}>
+                    ✓ Số
+                  </span>
+                </div>
+              </div>
+            )}
 
             {isRegister && (
               <div>
@@ -257,9 +313,14 @@ export default function AuthPage({
 
             <button
               type="submit"
-              className="w-full h-[48px] mt-[6px] rounded-[6px] bg-[#e50914] border-0 text-[15.5px] font-bold text-white cursor-pointer transition-colors duration-150 hover:bg-[#c11119] active:scale-[0.99]"
+              disabled={isSubmitting}
+              className="w-full h-[48px] mt-[6px] rounded-[6px] bg-[#e50914] border-0 text-[15.5px] font-bold text-white cursor-pointer transition-colors duration-150 hover:bg-[#c11119] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {isRegister ? 'Tạo tài khoản & Xem phim' : 'Đăng nhập'}
+              {isSubmitting
+                ? 'Đang xác thực...'
+                : isRegister
+                  ? 'Tạo tài khoản & Xem phim'
+                  : 'Đăng nhập'}
             </button>
           </form>
 

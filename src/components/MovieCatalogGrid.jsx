@@ -41,10 +41,10 @@ export default function MovieCatalogGrid({
           {/* Subtle ambient light behind glass dock so refraction & translucency pop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-[10px] -inset-y-[6px] rounded-full blur-xl opacity-55"
+            className="pointer-events-none absolute -inset-x-[14px] -inset-y-[8px] rounded-full blur-lg opacity-75"
             style={{
               background:
-                'radial-gradient(ellipse at 25% 50%, rgba(229, 9, 20, 0.28), transparent 55%), radial-gradient(ellipse at 75% 50%, rgba(255, 255, 255, 0.14), transparent 55%)',
+                'radial-gradient(ellipse at 20% 50%, rgba(229, 9, 20, 0.34), transparent 52%), radial-gradient(ellipse at 55% 50%, rgba(56, 189, 248, 0.22), transparent 52%), radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, 0.16), transparent 50%)',
             }}
           />
           <div

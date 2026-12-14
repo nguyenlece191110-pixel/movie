@@ -253,9 +253,11 @@ export default function App() {
     setActivePlaylist([]);
     setActivePlayerItem({
       id: `${selectedMovie.id}-trailer`,
-      title: `${selectedMovie.seriesName || selectedMovie.episodeTitle} — Trailer`,
-      kind: 'Trailer',
-      duration: '1:42',
+      title: `${selectedMovie.seriesName || selectedMovie.episodeTitle} — Trailer (30s)`,
+      kind: 'Trailer 30s',
+      duration: '0:30',
+      isTrailer: true,
+      maxDurationSeconds: 30,
       streamUrl:
         selectedMovie.trailerUrl ||
         selectedMovie.streamUrl ||

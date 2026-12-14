@@ -13,10 +13,13 @@ export function useHlsPreview({
   isMuted = true,
   seekOffsetSeconds = 20,
   preferLowQuality = false,
+  maxDurationSeconds = 30,
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [remainingSeconds, setRemainingSeconds] = useState(maxDurationSeconds);
   const hlsRef = useRef(null);
+  const startTimeRef = useRef(0);
 
   // Sync mute state without re-attaching stream
   useEffect(() => {
@@ -28,6 +31,7 @@ export function useHlsPreview({
   useEffect(() => {
     setIsPlaying(false);
     setFailed(false);
+    setRemainingSeconds(maxDurationSeconds || 30);
 
     if (!active || !streamUrl || !videoRef.current) return;
 
@@ -40,12 +44,17 @@ export function useHlsPreview({
 
     let cancelled = false;
     video.muted = isMuted;
+    startTimeRef.current = 0;
 
     const trySeekAndPlay = () => {
       if (cancelled) return;
       try {
         if (video.duration && Number.isFinite(video.duration) && video.duration > 45) {
-          video.currentTime = Math.min(seekOffsetSeconds, video.duration * 0.08);
+          const offset = Math.min(seekOffsetSeconds, video.duration * 0.08);
+          video.currentTime = offset;
+          startTimeRef.current = offset;
+        } else {
+          startTimeRef.current = video.currentTime || 0;
         }
       } catch {
         // Ignore seek errors on live/unbuffered streams
@@ -62,11 +71,28 @@ export function useHlsPreview({
       if (!cancelled) setIsPlaying(true);
     };
 
+    const handleTimeUpdate = () => {
+      if (cancelled || !maxDurationSeconds) return;
+      const elapsed = Math.max(0, (video.currentTime || 0) - startTimeRef.current);
+      const rem = Math.max(0, Math.ceil(maxDurationSeconds - elapsed));
+      setRemainingSeconds(rem);
+      if (elapsed >= maxDurationSeconds) {
+        try {
+          video.pause();
+        } catch {
+          // Ignore pause errors
+        }
+        setIsPlaying(false);
+        setFailed(true); // Fade cleanly back to poster backdrop after 30s
+      }
+    };
+
     const handleError = () => {
       if (!cancelled) setFailed(true);
     };
 
     video.addEventListener('playing', handlePlaying);
+    video.addEventListener('timeupdate', handleTimeUpdate);
     video.addEventListener('error', handleError);
 
     if (parsed.kind === 'hls') {
@@ -105,6 +131,7 @@ export function useHlsPreview({
     return () => {
       cancelled = true;
       video.removeEventListener('playing', handlePlaying);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
       video.removeEventListener('error', handleError);
       if (hlsRef.current) {
         try {
@@ -122,7 +149,7 @@ export function useHlsPreview({
         // Ignore cleanup errors
       }
     };
-  }, [videoRef, streamUrl, active, seekOffsetSeconds, preferLowQuality]);
+  }, [videoRef, streamUrl, active, seekOffsetSeconds, preferLowQuality, maxDurationSeconds]);
 
-  return { isPlaying, failed };
+  return { isPlaying, failed, remainingSeconds };
 }

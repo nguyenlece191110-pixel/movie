@@ -36,13 +36,14 @@ export default function HeroSection({
     return () => clearTimeout(timer);
   }, [show.id, streamUrl]);
 
-  const { isPlaying: isVideoPlaying, failed: videoFailed } = useHlsPreview({
+  const { isPlaying: isVideoPlaying, failed: videoFailed, remainingSeconds } = useHlsPreview({
     videoRef,
     streamUrl,
     active: videoActive,
     isMuted,
     seekOffsetSeconds: 45,
     preferLowQuality: false,
+    maxDurationSeconds: 30,
   });
 
   return (
@@ -68,7 +69,6 @@ export default function HeroSection({
             ref={videoRef}
             muted={isMuted}
             playsInline
-            loop
             aria-hidden="true"
             className={`absolute inset-0 w-full h-full object-cover object-[50%_28%] transition-opacity duration-700 ${
               isVideoPlaying ? 'opacity-100' : 'opacity-0'
@@ -83,9 +83,9 @@ export default function HeroSection({
       {/* Bottom-right Netflix-style mute/unmute & live trailer badge */}
       {isVideoPlaying && (
         <div className="absolute right-[20px] min-[621px]:right-[56px] bottom-[36px] min-[621px]:bottom-[52px] z-[4] flex items-center gap-[10px]">
-          <span className="hidden sm:inline-flex items-center gap-[6px] px-[10px] py-[5px] rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase text-white/90">
+          <span className="hidden sm:inline-flex items-center gap-[6px] px-[10px] py-[5px] rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase text-white/90 tabular-nums">
             <span className="w-[6px] h-[6px] rounded-full bg-[#e50914] animate-pulse" />
-            Trailer
+            Trailer · {remainingSeconds}s
           </span>
           <button
             type="button"

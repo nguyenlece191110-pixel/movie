@@ -59,6 +59,9 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
   const [skipBadge, setSkipBadge] = useState(null); // null | { dir: 'back' | 'fwd', key: number }
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [trailerEnded, setTrailerEnded] = useState(false);
+
+  const trailerCap = item?.maxDurationSeconds || (item?.isTrailer ? 30 : 0);
 
   // Seek bar hover preview state
   const [hoverTime, setHoverTime] = useState(null);
@@ -109,6 +112,7 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
     setBufferedEnd(0);
     setOpenMenu(null);
     setHudVisible(true);
+    setTrailerEnded(false);
 
     if (isIframe) {
       setStatus('ready');
@@ -123,7 +127,7 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
       hlsRef.current = null;
     }
 
-    const resumeAt = readProgress(parsed.url);
+    const resumeAt = trailerCap > 0 ? 0 : readProgress(parsed.url);
 
     if (parsed.kind === 'hls') {
       if (Hls.isSupported()) {
@@ -478,13 +482,23 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
               }}
               onTimeUpdate={(e) => {
                 const v = e.currentTarget;
-                setCurrentTime(v.currentTime || 0);
+                const t = v.currentTime || 0;
+                if (trailerCap > 0 && t >= trailerCap) {
+                  v.pause();
+                  v.currentTime = trailerCap;
+                  setCurrentTime(trailerCap);
+                  setTrailerEnded(true);
+                  setHudVisible(true);
+                  return;
+                }
+                setCurrentTime(t);
                 if (v.buffered && v.buffered.length > 0) {
                   setBufferedEnd(v.buffered.end(v.buffered.length - 1));
                 }
               }}
               onLoadedMetadata={(e) => {
-                setDuration(e.currentTarget.duration || 0);
+                const rawDur = e.currentTarget.duration || 0;
+                setDuration(trailerCap > 0 ? Math.min(rawDur, trailerCap) : rawDur);
                 setStatus('ready');
               }}
               onCanPlay={() => setStatus('ready')}
@@ -510,6 +524,43 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 />
               )}
             </video>
+
+            {/* 30s Trailer Ended Overlay */}
+            {trailerEnded && (
+              <div className="absolute inset-0 z-25 flex items-center justify-center bg-[rgba(6,6,8,0.78)] backdrop-blur-md">
+                <div className="text-center p-[28px] rounded-[8px] border border-white/15 bg-[rgba(16,16,20,0.88)] max-w-[380px] mx-[16px]">
+                  <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#e50914] m-0 mb-[6px]">
+                    Hết 30 giây xem trước
+                  </p>
+                  <h3 className="text-[18px] font-bold text-white m-0 mb-[16px]">
+                    {item.title}
+                  </h3>
+                  <div className="flex items-center justify-center gap-[10px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const v = videoRef.current;
+                        if (v) {
+                          v.currentTime = 0;
+                          v.play().catch(() => {});
+                        }
+                        setTrailerEnded(false);
+                      }}
+                      className="liquid-glass-btn px-[16px] py-[9px] rounded-full text-[13px] font-semibold text-white cursor-pointer"
+                    >
+                      Xem lại 30s
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="px-[18px] py-[9px] rounded-full bg-[#e50914] border-0 text-[13px] font-bold text-white cursor-pointer hover:bg-[#c11119]"
+                    >
+                      Đóng
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Loading spinner */}
             {status === 'loading' && (

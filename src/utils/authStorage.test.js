@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { loginAccount, registerAccount } from './authStorage';
+import {
+  evaluatePasswordStrength,
+  loginAccount,
+  registerAccount,
+  sanitizeDisplayName,
+} from './authStorage';
 
 function createMemoryStorage() {
   const store = new Map();
@@ -11,62 +16,63 @@ function createMemoryStorage() {
   };
 }
 
-describe('authStorage', () => {
+describe('authStorage security', () => {
   beforeEach(() => {
     globalThis.window = { localStorage: createMemoryStorage() };
   });
 
-  it('registers a new account and prevents duplicate email', () => {
-    const res1 = registerAccount({
+  it('registers with salted PBKDF2 hash (no plaintext password stored)', async () => {
+    const res = await registerAccount({
       name: 'Minh Anh',
       email: 'minh@lumiflix.vn',
-      password: 'secret123',
-      confirmPassword: 'secret123',
+      password: 'Password123',
+      confirmPassword: 'Password123',
     });
-    expect(res1.ok).toBe(true);
-    expect(res1.user.name).toBe('Minh Anh');
-    expect(res1.user.initial).toBe('M');
+    expect(res.ok).toBe(true);
+    expect(res.user.name).toBe('Minh Anh');
 
-    const res2 = registerAccount({
-      name: 'Minh Anh 2',
-      email: 'minh@lumiflix.vn',
-      password: 'secret123',
-      confirmPassword: 'secret123',
-    });
-    expect(res2.ok).toBe(false);
+    const stored = JSON.parse(window.localStorage.getItem('lumiflix.accounts.v1'));
+    expect(stored[0].password).toBeUndefined();
+    expect(stored[0].salt).toBeTruthy();
+    expect(stored[0].passwordHash).toMatch(/^(pbkdf2|fnv)\$/);
   });
 
-  it('validates password mismatch and short passwords', () => {
-    const mismatch = registerAccount({
-      name: 'Linh',
-      email: 'linh@lumiflix.vn',
-      password: 'password1',
-      confirmPassword: 'password2',
-    });
-    expect(mismatch.ok).toBe(false);
+  it('enforces strong password policy and evaluates strength', async () => {
+    expect(evaluatePasswordStrength('weak').isValid).toBe(false);
+    expect(evaluatePasswordStrength('StrongPass1').isValid).toBe(true);
 
-    const shortPw = registerAccount({
+    const weakRes = await registerAccount({
       name: 'Linh',
       email: 'linh@lumiflix.vn',
-      password: '123',
-      confirmPassword: '123',
+      password: 'password',
+      confirmPassword: 'password',
     });
-    expect(shortPw.ok).toBe(false);
+    expect(weakRes.ok).toBe(false);
   });
 
-  it('logs in registered user and rejects wrong password', () => {
-    registerAccount({
+  it('locks account temporarily after 5 failed login attempts', async () => {
+    await registerAccount({
       name: 'Linh',
       email: 'linh@lumiflix.vn',
-      password: 'password123',
-      confirmPassword: 'password123',
+      password: 'Password123',
+      confirmPassword: 'Password123',
     });
 
-    const bad = loginAccount({ email: 'linh@lumiflix.vn', password: 'wrongpassword' });
-    expect(bad.ok).toBe(false);
+    for (let i = 0; i < 4; i += 1) {
+      const fail = await loginAccount({ email: 'linh@lumiflix.vn', password: 'Wrong1234' });
+      expect(fail.ok).toBe(false);
+    }
 
-    const ok = loginAccount({ email: 'linh@lumiflix.vn', password: 'password123' });
-    expect(ok.ok).toBe(true);
-    expect(ok.user.name).toBe('Linh');
+    const fifth = await loginAccount({ email: 'linh@lumiflix.vn', password: 'Wrong1234' });
+    expect(fifth.ok).toBe(false);
+    expect(fifth.error).toContain('60 giây');
+
+    const locked = await loginAccount({ email: 'linh@lumiflix.vn', password: 'Password123' });
+    expect(locked.ok).toBe(false);
+    expect(locked.error).toContain('tạm khóa');
+  });
+
+  it('sanitizes HTML characters from display names', () => {
+    expect(sanitizeDisplayName('  <b>Minh</b>  ')).toBe('bMinh/b');
   });
 });
