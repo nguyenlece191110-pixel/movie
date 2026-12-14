@@ -209,6 +209,9 @@ export default function App() {
     if (catalogFilter === 'vietnam') {
       return MOVIES_CATALOG.filter((m) => m.country === 'vietnam');
     }
+    if (catalogFilter === 'tokusatsu') {
+      return MOVIES_CATALOG.filter((m) => m.subgenre === 'tokusatsu');
+    }
     return MOVIES_CATALOG.filter((m) => m.genre === catalogFilter);
   }, [catalogFilter]);
 
