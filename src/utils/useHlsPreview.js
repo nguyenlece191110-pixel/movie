@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Hls from 'hls.js';
 import { parseStreamUrl } from './streamParser';
 
 /**
@@ -32,9 +33,7 @@ export function useHlsPreview({
 
     const video = videoRef.current;
     const parsed = parseStreamUrl(streamUrl);
-    const isIframe =
-      parsed.kind === 'youtube' || parsed.kind === 'vimeo' || parsed.kind === 'embed';
-    if (!parsed?.ok || isIframe) {
+    if (!parsed?.ok || parsed.kind === 'youtube' || parsed.kind === 'vimeo' || parsed.kind === 'embed') {
       setFailed(true);
       return;
     }
@@ -71,41 +70,32 @@ export function useHlsPreview({
     video.addEventListener('error', handleError);
 
     if (parsed.kind === 'hls') {
-      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      if (Hls.isSupported()) {
+        const hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: false,
+          maxBufferLength: preferLowQuality ? 10 : 18,
+          maxMaxBufferLength: preferLowQuality ? 20 : 36,
+        });
+        hlsRef.current = hls;
+        hls.loadSource(parsed.url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          if (preferLowQuality && hls.levels?.length > 1) {
+            hls.currentLevel = 0;
+          }
+          trySeekAndPlay();
+        });
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (data?.fatal && !cancelled) {
+            setFailed(true);
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = parsed.url;
         video.addEventListener('loadedmetadata', trySeekAndPlay, { once: true });
       } else {
-        import('hls.js')
-          .then(({ default: Hls }) => {
-            if (cancelled || !videoRef.current) return;
-            if (!Hls.isSupported()) {
-              setFailed(true);
-              return;
-            }
-            const hls = new Hls({
-              enableWorker: true,
-              lowLatencyMode: false,
-              maxBufferLength: preferLowQuality ? 10 : 18,
-              maxMaxBufferLength: preferLowQuality ? 20 : 36,
-            });
-            hlsRef.current = hls;
-            hls.loadSource(parsed.url);
-            hls.attachMedia(video);
-            hls.on(Hls.Events.MANIFEST_PARSED, () => {
-              if (preferLowQuality && hls.levels?.length > 1) {
-                hls.currentLevel = 0;
-              }
-              trySeekAndPlay();
-            });
-            hls.on(Hls.Events.ERROR, (_event, data) => {
-              if (data?.fatal && !cancelled) {
-                setFailed(true);
-              }
-            });
-          })
-          .catch(() => {
-            if (!cancelled) setFailed(true);
-          });
+        setFailed(true);
       }
     } else {
       video.src = parsed.url;

@@ -250,18 +250,18 @@ export default function App() {
   };
 
   const handlePlayTrailer = () => {
-    if (selectedMovie.trailerUrl) {
-      setActivePlaylist([]);
-      setActivePlayerItem({
-        id: `${selectedMovie.id}-trailer`,
-        title: `${selectedMovie.episodeTitle} — Trailer`,
-        kind: 'Trailer',
-        duration: 'Trailer',
-        streamUrl: selectedMovie.trailerUrl,
-      });
-      return;
-    }
-    handleQuickPlayMovie(selectedMovie);
+    setActivePlaylist([]);
+    setActivePlayerItem({
+      id: `${selectedMovie.id}-trailer`,
+      title: `${selectedMovie.seriesName || selectedMovie.episodeTitle} — Trailer`,
+      kind: 'Trailer',
+      duration: '1:42',
+      streamUrl:
+        selectedMovie.trailerUrl ||
+        selectedMovie.streamUrl ||
+        selectedMovie.episodes?.[0]?.streamUrl ||
+        'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+    });
   };
 
   const handlePlayRailItem = (item) => {

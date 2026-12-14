@@ -37,11 +37,21 @@ export default function MovieCatalogGrid({
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Lọc thể loại phim"
-          className="liquid-glass-dock inline-flex flex-wrap items-center gap-[4px] p-[4px] rounded-[20px] min-[621px]:rounded-full"
-        >
+        <div className="relative">
+          {/* Subtle ambient light behind glass dock so refraction & translucency pop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-[10px] -inset-y-[6px] rounded-full blur-xl opacity-55"
+            style={{
+              background:
+                'radial-gradient(ellipse at 25% 50%, rgba(229, 9, 20, 0.28), transparent 55%), radial-gradient(ellipse at 75% 50%, rgba(255, 255, 255, 0.14), transparent 55%)',
+            }}
+          />
+          <div
+            role="tablist"
+            aria-label="Lọc thể loại phim"
+            className="liquid-glass-dock relative inline-flex flex-wrap items-center gap-[4px] p-[4px] rounded-[20px] min-[621px]:rounded-full"
+          >
           {GENRE_FILTERS.map((filter) => {
             const isSelected = activeFilter === filter.id;
             return (
@@ -61,6 +71,7 @@ export default function MovieCatalogGrid({
               </button>
             );
           })}
+          </div>
         </div>
       </div>
 

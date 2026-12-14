@@ -132,8 +132,8 @@ export default function HeroSection({
 
         {/* Metadata row */}
         <div className="flex flex-wrap items-center gap-[14px] min-[621px]:gap-[22px] mt-[16px] text-[13.5px] tracking-[0.06em] text-[var(--text-2)] uppercase tabular-nums">
-          {show.meta.map((item) => (
-            <span key={item}>{item}</span>
+          {show.meta.map((item, idx) => (
+            <span key={`${item}-${idx}`}>{item}</span>
           ))}
         </div>
 
