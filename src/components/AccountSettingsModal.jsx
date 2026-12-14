@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import {
+  PLAN_SPECS,
   activateLicenseKey,
   changeUserPassword,
   evaluatePasswordStrength,
-  updateSubscriptionPlan,
+  getPlanSpec,
+  purchaseSubscriptionPlan,
+  removeDeviceHwid,
   updateUserProfile,
 } from '../utils/authStorage';
+import { getDeviceHwid, getDeviceLabel } from '../utils/hwid';
 
 const NAV_GROUPS = [
   {
@@ -43,33 +47,7 @@ const NAV_GROUPS = [
 
 const AVATAR_COLORS = ['#e50914', '#1f6f8b', '#6366f1', '#10b981', '#f59e0b'];
 
-const PLANS = [
-  {
-    id: 'Free',
-    name: 'Free',
-    monthly: '0đ',
-    yearly: '0đ',
-    quality: 'HD 720p · 1 thiết bị',
-    bandwidth: '40 GB / tháng',
-  },
-  {
-    id: 'Pro',
-    name: 'Pro',
-    monthly: '79.000đ',
-    yearly: '790.000đ',
-    quality: '4K HDR · 4 thiết bị',
-    bandwidth: '100 GB / tháng',
-    popular: true,
-  },
-  {
-    id: 'Studio',
-    name: 'Studio',
-    monthly: '149.000đ',
-    yearly: '1.490.000đ',
-    quality: '4K Dolby · 6 thiết bị',
-    bandwidth: 'Không giới hạn',
-  },
-];
+const PLANS = [PLAN_SPECS.Free, PLAN_SPECS.Pro, PLAN_SPECS.Studio];
 
 function SmallIcon({ name, size = 15 }) {
   const p = {
@@ -147,19 +125,22 @@ export default function AccountSettingsModal({
 
   // Billing & Key state (never pre-fill already-used key)
   const [licenseInput, setLicenseInput] = useState('');
-  const [paymentLabel, setPaymentLabel] = useState(userProfile?.paymentMethod || 'Visa •••• 4242');
+  const [paymentLabel, setPaymentLabel] = useState(userProfile?.paymentMethod || '');
+  const [checkoutPlan, setCheckoutPlan] = useState(null); // null | 'Pro' | 'Studio'
+  const [checkoutMethod, setCheckoutMethod] = useState('MoMo •••• 9901');
   const [editingPayment, setEditingPayment] = useState(false);
   const [cardInput, setCardInput] = useState('');
 
-  // Security & devices state
+  // Security & HWID devices state
   const [currentPw, setCurrentPw] = useState('');
   const [newPw, setNewPw] = useState('');
   const [confirmPw, setConfirmPw] = useState('');
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
-  const [sessions, setSessions] = useState([
-    { id: 'cur', device: 'Trình duyệt hiện tại · Windows', location: 'Việt Nam', current: true },
-    { id: 'tv', device: 'Smart TV LG WebOS', location: 'Phòng khách', current: false },
-  ]);
+  const currentHwid = userProfile?.currentHwid || getDeviceHwid();
+  const registeredDevices =
+    Array.isArray(userProfile?.registeredDevices) && userProfile.registeredDevices.length > 0
+      ? userProfile.registeredDevices
+      : [{ hwid: currentHwid, label: getDeviceLabel(), addedAt: new Date().toISOString() }];
 
   // Email & Linked prefs
   const [emailPrefs, setEmailPrefs] = useState({
@@ -197,10 +178,12 @@ export default function AccountSettingsModal({
   if (!isOpen) return null;
 
   const currentPlan = userProfile?.plan || 'Free';
+  const planSpec = getPlanSpec(currentPlan);
   const isPro = currentPlan !== 'Free';
-  const creditsTotal = currentPlan === 'Studio' ? 500 : isPro ? 100 : 40;
-  const creditsUsed = currentPlan === 'Studio' ? 18.2 : isPro ? 12.4 : 26.4;
-  const creditsPct = Math.min(100, Math.round((creditsUsed / creditsTotal) * 100));
+  const bandwidthUsed = Number(userProfile?.bandwidthUsedGb) || 0;
+  const creditsPct = planSpec.unlimitedBandwidth
+    ? Math.min(100, Math.max(4, Math.round((bandwidthUsed / 200) * 100)))
+    : Math.min(100, Math.round((bandwidthUsed / planSpec.bandwidthLimitGb) * 100));
   const pwStrength = evaluatePasswordStrength(newPw);
 
   const activeLabel =
@@ -238,25 +221,43 @@ export default function AccountSettingsModal({
     setFeedback({ type: 'success', text: 'Đã lưu đầy đủ thông tin hồ sơ tài khoản.' });
   };
 
-  const handleSelectPlan = (planId) => {
-    const res = updateSubscriptionPlan({
+  const handleConfirmCheckout = (e) => {
+    e.preventDefault();
+    if (!checkoutPlan) return;
+    const methodToUse = paymentLabel || checkoutMethod;
+    const res = purchaseSubscriptionPlan({
       email: userProfile?.email,
-      plan: planId,
-      paymentMethod: paymentLabel,
+      plan: checkoutPlan,
+      paymentMethod: methodToUse,
+      billingCycle: yearlyBilling ? 'yearly' : 'monthly',
     });
+    if (!res.ok) {
+      setFeedback({ type: 'error', text: res.error });
+      return;
+    }
+    setPaymentLabel(res.paymentMethod);
+    setCheckoutPlan(null);
     onUpdateUser({
       ...userProfile,
       plan: res.plan,
       renewalDate: res.renewalDate,
-      ...(res.licenseKey !== undefined ? { licenseKey: res.licenseKey } : {}),
+      paymentMethod: res.paymentMethod,
+      invoices: [res.invoice, ...(userProfile?.invoices || [])].slice(0, 10),
     });
     setFeedback({
       type: 'success',
-      text:
-        planId === 'Free'
-          ? 'Đã chuyển tài khoản về gói Free.'
-          : `Đã chuyển sang gói LUMIFLIX ${planId} (${yearlyBilling ? 'Theo năm' : 'Hàng tháng'}).`,
+      text: `Thanh toán thành công (${res.invoice.amount})! Tài khoản đang sử dụng gói ${res.plan}.`,
     });
+  };
+
+  const handleRemoveHwid = (hwid) => {
+    const res = removeDeviceHwid({ email: userProfile?.email, hwid });
+    if (!res.ok) {
+      setFeedback({ type: 'error', text: res.error });
+      return;
+    }
+    onUpdateUser({ ...userProfile, registeredDevices: res.registeredDevices });
+    setFeedback({ type: 'success', text: `Đã gỡ thiết bị (${hwid}).` });
   };
 
   const handleSavePayment = (e) => {
@@ -516,18 +517,20 @@ export default function AccountSettingsModal({
                       <div className="flex items-center gap-[16px] h-[29px]">
                         <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
                           <span className="text-[#7d7b78]"><SmallIcon name="users" /></span>
-                          Thiết bị đồng thời
+                          Thiết bị (HWID)
                         </span>
                         <span className="text-[13px] text-[#f3f2f0]">
-                          {currentPlan === 'Studio' ? '6' : isPro ? '4' : '1'}
+                          {registeredDevices.length} / {planSpec.maxDevices} thiết bị
                         </span>
                       </div>
                       <div className="flex items-center gap-[16px] h-[29px]">
                         <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
                           <span className="text-[#7d7b78]"><SmallIcon name="coin" /></span>
-                          Băng thông / kỳ
+                          Lưu lượng / kỳ
                         </span>
-                        <span className="text-[13px] text-[#f3f2f0]">{creditsTotal} GB</span>
+                        <span className="text-[13px] text-[#f3f2f0]">
+                          {planSpec.unlimitedBandwidth ? 'Không giới hạn' : `${planSpec.bandwidthLimitGb} GB`}
+                        </span>
                       </div>
                     </div>
 
@@ -543,17 +546,18 @@ export default function AccountSettingsModal({
                     </div>
                   </section>
 
-                  {/* Chọn & nâng cấp gói trực tiếp */}
+                  {/* Bảng các gói & Nâng cấp bằng thanh toán */}
                   <section>
                     <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
-                      Chọn gói dịch vụ
+                      Các gói dịch vụ
                     </h2>
                     <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-[14px]">
-                      Nâng cấp hoặc chuyển đổi gói bất cứ lúc nào
+                      Gói chỉ được kích hoạt sau khi thanh toán thành công hoặc nạp Key bản quyền
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px]">
                       {PLANS.map((plan) => {
                         const isSelected = currentPlan === plan.id;
+                        const canUpgrade = plan.id !== 'Free' && !isSelected;
                         return (
                           <div
                             key={plan.id}
@@ -573,50 +577,107 @@ export default function AccountSettingsModal({
                                 )}
                               </div>
                               <div className="text-[18px] font-extrabold text-white mb-[8px]">
-                                {yearlyBilling ? plan.yearly : plan.monthly}
+                                {yearlyBilling ? plan.yearlyLabel : plan.monthlyLabel}
                                 <span className="text-[11px] font-normal text-[#9a9aa5]">
                                   {plan.id === 'Free' ? '' : yearlyBilling ? ' /năm' : ' /tháng'}
                                 </span>
                               </div>
-                              <p className="text-[12px] text-[#b0aeaa] m-0 mb-[3px]">{plan.quality}</p>
-                              <p className="text-[12px] text-[#7d7b78] m-0 mb-[14px]">{plan.bandwidth}</p>
+                              <p className="text-[12px] text-[#b0aeaa] m-0 mb-[3px]">
+                                {plan.qualityLabel} · {plan.maxDevices} thiết bị (HWID)
+                              </p>
+                              <p className="text-[12px] text-[#7d7b78] m-0 mb-[14px]">
+                                {plan.unlimitedBandwidth ? 'Không giới hạn lưu lượng' : `${plan.bandwidthLimitGb} GB / tháng`}
+                              </p>
                             </div>
-                            <button
-                              type="button"
-                              disabled={isSelected}
-                              onClick={() => handleSelectPlan(plan.id)}
-                              className={`w-full h-[32px] rounded-[6px] text-[12.5px] font-semibold border-0 transition-colors ${
-                                isSelected
-                                  ? 'bg-white/10 text-[#9a9aa5] cursor-default'
-                                  : 'bg-[#e50914] text-white cursor-pointer hover:bg-[#c11119]'
-                              }`}
-                            >
-                              {isSelected ? 'Đang sử dụng' : `Chọn ${plan.name}`}
-                            </button>
+
+                            {isSelected ? (
+                              <span className="w-full h-[32px] rounded-[6px] text-[12.5px] font-semibold bg-white/12 text-white flex items-center justify-center">
+                                Đang sử dụng
+                              </span>
+                            ) : canUpgrade ? (
+                              <button
+                                type="button"
+                                onClick={() => setCheckoutPlan(plan.id)}
+                                className="w-full h-[32px] rounded-[6px] text-[12.5px] font-semibold border-0 bg-[#e50914] text-white cursor-pointer hover:bg-[#c11119] transition-colors"
+                              >
+                                Nạp gói {plan.name}
+                              </button>
+                            ) : (
+                              <span className="w-full h-[32px] rounded-[6px] text-[12px] font-medium bg-white/5 text-[#7d7b78] flex items-center justify-center">
+                                Gói cơ bản
+                              </span>
+                            )}
                           </div>
                         );
                       })}
                     </div>
+
+                    {/* Checkout confirmation form when upgrading */}
+                    {checkoutPlan && (
+                      <form
+                        onSubmit={handleConfirmCheckout}
+                        className="mt-[14px] rounded-[8px] border border-[#e50914]/45 bg-[#14151c] p-[16px] space-y-[12px]"
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="text-[14px] font-semibold text-white">
+                            Thanh toán nâng cấp gói {checkoutPlan} ({yearlyBilling ? PLAN_SPECS[checkoutPlan].yearlyLabel : PLAN_SPECS[checkoutPlan].monthlyLabel})
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setCheckoutPlan(null)}
+                            className="bg-transparent border-0 text-[12px] text-[#9a9aa5] hover:text-white cursor-pointer"
+                          >
+                            Hủy
+                          </button>
+                        </div>
+
+                        <div>
+                          <label htmlFor="checkout-method" className="block text-[12px] text-[#9a9aa5] mb-[6px]">
+                            Chọn phương thức thanh toán
+                          </label>
+                          <select
+                            id="checkout-method"
+                            value={paymentLabel || checkoutMethod}
+                            onChange={(e) => setCheckoutMethod(e.target.value)}
+                            className={inputClass}
+                          >
+                            {paymentLabel && <option value={paymentLabel}>{paymentLabel}</option>}
+                            <option value="MoMo •••• 9901">Ví MoMo •••• 9901</option>
+                            <option value="ZaloPay •••• 3120">Ví ZaloPay •••• 3120</option>
+                            <option value="VietQR Chuyển khoản">Chuyển khoản VietQR</option>
+                          </select>
+                        </div>
+
+                        <button
+                          type="submit"
+                          className="h-[36px] px-[18px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-bold text-white cursor-pointer hover:bg-[#c11119]"
+                        >
+                          Xác nhận thanh toán &amp; Kích hoạt {checkoutPlan}
+                        </button>
+                      </form>
+                    )}
                   </section>
 
                   {/* Usage meter */}
                   <section>
                     <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
-                      Mức sử dụng băng thông
+                      Mức sử dụng lưu lượng
                     </h2>
                     <div className="mt-[12px] border border-white/10 rounded-[8px] bg-[#14151c] pt-[13px] px-[14px] pb-[15px]">
                       <div className="flex items-baseline justify-between gap-[16px]">
-                        <span className="text-[13px] text-[#9a9aa5]">Đã sử dụng</span>
+                        <span className="text-[13px] text-[#9a9aa5]">Đã sử dụng trong chu kỳ</span>
                         <span className="text-[13px] text-[#f3f2f0]">
-                          {creditsUsed}/{creditsTotal} GB
+                          {planSpec.unlimitedBandwidth
+                            ? `${bandwidthUsed} GB / Không giới hạn`
+                            : `${bandwidthUsed} / ${planSpec.bandwidthLimitGb} GB`}
                         </span>
                       </div>
                       <div
                         className="mt-[11px] h-[6px] rounded-full bg-white/10 overflow-hidden"
                         role="progressbar"
-                        aria-valuenow={creditsUsed}
+                        aria-valuenow={bandwidthUsed}
                         aria-valuemin={0}
-                        aria-valuemax={creditsTotal}
+                        aria-valuemax={planSpec.bandwidthLimitGb || 200}
                       >
                         <div
                           style={{
@@ -638,14 +699,16 @@ export default function AccountSettingsModal({
                       <div className="flex flex-wrap items-center justify-between gap-[10px]">
                         <div className="flex items-center gap-[10px]">
                           <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
-                          <span className="text-[13px] font-medium text-white">{paymentLabel}</span>
+                          <span className="text-[13px] font-medium text-white">
+                            {paymentLabel || 'Chưa liên kết thẻ'}
+                          </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => setEditingPayment((v) => !v)}
                           className={zBtnClass}
                         >
-                          {editingPayment ? 'Đóng' : 'Đổi thẻ'}
+                          {editingPayment ? 'Đóng' : 'Thêm / Đổi thẻ'}
                         </button>
                       </div>
 
@@ -667,12 +730,16 @@ export default function AccountSettingsModal({
                         </form>
                       )}
 
-                      <div className="pt-[10px] border-t border-white/8 text-[12.5px]">
-                        <div className="flex items-center justify-between py-[5px] text-[#b0aeaa]">
-                          <span>#INV-2026-12 · Gói {currentPlan}</span>
-                          <span className="text-[#7dd3fc]">Đã thanh toán</span>
+                      {(userProfile?.invoices || []).length > 0 && (
+                        <div className="pt-[10px] border-t border-white/8 text-[12.5px] space-y-[4px]">
+                          {userProfile.invoices.map((inv) => (
+                            <div key={inv.id} className="flex items-center justify-between py-[4px] text-[#b0aeaa]">
+                              <span>#{inv.id} · Gói {inv.plan} ({inv.amount})</span>
+                              <span className="text-[#7dd3fc]">{inv.status}</span>
+                            </div>
+                          ))}
                         </div>
-                      </div>
+                      )}
                     </div>
                   </section>
                 </div>
@@ -922,31 +989,40 @@ export default function AccountSettingsModal({
                   </div>
 
                   <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[10px]">
-                    <div className="text-[13.5px] font-semibold text-white">Thiết bị đang đăng nhập ({sessions.length})</div>
-                    {sessions.map((s) => (
-                      <div key={s.id} className="flex items-center justify-between py-[6px] border-t border-white/8 text-[13px]">
-                        <div>
-                          <div className="text-white">{s.device}</div>
-                          <div className="text-[11.5px] text-[#7d7b78]">{s.location}</div>
-                        </div>
-                        {s.current ? (
-                          <span className="text-[11px] font-semibold px-[7px] py-[2px] rounded-[4px] bg-[#38bdf8]/15 text-[#7dd3fc]">
-                            Đang dùng
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSessions((prev) => prev.filter((x) => x.id !== s.id));
-                              setFeedback({ type: 'success', text: `Đã đăng xuất khỏi ${s.device}.` });
-                            }}
-                            className={zBtnClass}
-                          >
-                            Đăng xuất
-                          </button>
-                        )}
+                    <div className="flex items-center justify-between">
+                      <div className="text-[13.5px] font-semibold text-white">
+                        Thiết bị định danh HWID ({registeredDevices.length}/{planSpec.maxDevices})
                       </div>
-                    ))}
+                      <span className="text-[11.5px] text-[#9a9aa5]">
+                        Gói {currentPlan} · Tối đa {planSpec.maxDevices} thiết bị
+                      </span>
+                    </div>
+                    {registeredDevices.map((dev) => {
+                      const isCurrent = dev.hwid === currentHwid;
+                      return (
+                        <div key={dev.hwid} className="flex items-center justify-between gap-[10px] py-[8px] border-t border-white/8 text-[13px]">
+                          <div className="min-w-0">
+                            <div className="text-white truncate">{dev.label}</div>
+                            <div className="text-[11.5px] font-mono text-[#7d7b78] truncate">
+                              HWID: {dev.hwid}
+                            </div>
+                          </div>
+                          {isCurrent ? (
+                            <span className="text-[11px] font-semibold px-[7px] py-[2px] rounded-[4px] bg-[#38bdf8]/15 text-[#7dd3fc] shrink-0">
+                              Thiết bị này
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveHwid(dev.hwid)}
+                              className={zBtnClass}
+                            >
+                              Gỡ HWID
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}

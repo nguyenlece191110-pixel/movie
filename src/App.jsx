@@ -11,7 +11,7 @@ import ProfileGate from './components/ProfileGate';
 import AccountSettingsModal from './components/AccountSettingsModal';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
-import { getInitialFromName } from './utils/authStorage';
+import { getInitialFromName, recordBandwidthUsage } from './utils/authStorage';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
@@ -240,6 +240,19 @@ export default function App() {
     await resolveMovieEpisodes(movie);
   };
 
+  const checkAndTrackStreamBandwidth = () => {
+    const res = recordBandwidthUsage({ email: userAccount?.email, addGb: 0.35 });
+    if (!res.allowed) {
+      showToast(res.error);
+      setIsAccountOpen(true);
+      return false;
+    }
+    if (userAccount) {
+      handleUpdateUser({ ...userAccount, bandwidthUsedGb: res.bandwidthUsedGb });
+    }
+    return true;
+  };
+
   const handleQuickPlayMovie = async (movie) => {
     setSelectedMovieId(movie.id);
     const eps = await resolveMovieEpisodes(movie);
@@ -259,6 +272,7 @@ export default function App() {
       showToast('Phim này đang cập nhật nguồn phát.');
       return;
     }
+    if (!checkAndTrackStreamBandwidth()) return;
     setActivePlaylist(list);
     setActivePlayerItem(list[0]);
   };
@@ -285,6 +299,7 @@ export default function App() {
   };
 
   const handlePlayRailItem = (item) => {
+    if (!checkAndTrackStreamBandwidth()) return;
     setActivePlaylist(railItems);
     setActivePlayerItem(item);
   };

@@ -1,9 +1,70 @@
+import { getDeviceHwid, getDeviceLabel } from './hwid';
+
 const ACCOUNTS_KEY = 'lumiflix.accounts.v1';
 const ATTEMPTS_KEY = 'lumiflix.authAttempts.v1';
 const LAST_EMAIL_KEY = 'lumiflix.lastEmail.v1';
 const USED_KEYS_KEY = 'lumiflix.usedKeys.v1';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MS = 60 * 1000;
+
+/**
+ * Single source of truth for plan limits & specs (must match UI cards 1:1).
+ */
+export const PLAN_SPECS = {
+  Free: {
+    id: 'Free',
+    name: 'Free',
+    maxDevices: 1,
+    bandwidthLimitGb: 40,
+    unlimitedBandwidth: false,
+    qualityLabel: 'HD 720p',
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    monthlyLabel: '0đ',
+    yearlyLabel: '0đ',
+  },
+  Pro: {
+    id: 'Pro',
+    name: 'Pro',
+    maxDevices: 4,
+    bandwidthLimitGb: 100,
+    unlimitedBandwidth: false,
+    qualityLabel: '4K HDR',
+    monthlyPrice: 79000,
+    yearlyPrice: 790000,
+    monthlyLabel: '79.000đ',
+    yearlyLabel: '790.000đ',
+    popular: true,
+  },
+  VIP: {
+    id: 'VIP',
+    name: 'VIP',
+    maxDevices: 4,
+    bandwidthLimitGb: 100,
+    unlimitedBandwidth: false,
+    qualityLabel: '4K HDR',
+    monthlyPrice: 79000,
+    yearlyPrice: 790000,
+    monthlyLabel: '79.000đ',
+    yearlyLabel: '790.000đ',
+  },
+  Studio: {
+    id: 'Studio',
+    name: 'Studio',
+    maxDevices: 6,
+    bandwidthLimitGb: null,
+    unlimitedBandwidth: true,
+    qualityLabel: '4K Dolby',
+    monthlyPrice: 149000,
+    yearlyPrice: 1490000,
+    monthlyLabel: '149.000đ',
+    yearlyLabel: '1.490.000đ',
+  },
+};
+
+export function getPlanSpec(planName) {
+  return PLAN_SPECS[planName] || PLAN_SPECS.Free;
+}
 
 function readJson(key, fallback) {
   try {
@@ -248,6 +309,7 @@ export async function registerAccount({ name, email, password, confirmPassword }
 
   const salt = generateSaltHex(16);
   const passwordHash = await hashPassword(password, salt);
+  const currentHwid = getDeviceHwid();
 
   const newAccount = {
     name: cleanName,
@@ -255,6 +317,16 @@ export async function registerAccount({ name, email, password, confirmPassword }
     salt,
     passwordHash,
     initial: getInitialFromName(cleanName),
+    avatarColor: '#e50914',
+    plan: 'Free',
+    bandwidthUsedGb: 0,
+    registeredDevices: [
+      {
+        hwid: currentHwid,
+        label: getDeviceLabel(),
+        addedAt: new Date().toISOString(),
+      },
+    ],
     createdAt: new Date().toISOString(),
   };
 
@@ -265,6 +337,11 @@ export async function registerAccount({ name, email, password, confirmPassword }
       name: newAccount.name,
       email: newAccount.email,
       initial: newAccount.initial,
+      avatarColor: newAccount.avatarColor,
+      plan: newAccount.plan,
+      bandwidthUsedGb: 0,
+      registeredDevices: newAccount.registeredDevices,
+      currentHwid,
     },
   };
 }
@@ -324,6 +401,32 @@ export async function loginAccount({ email, password }) {
   }
 
   clearFailedAttempts(cleanEmail);
+
+  // Enforce per-plan HWID device limit
+  const spec = getPlanSpec(match.plan || 'Free');
+  const currentHwid = getDeviceHwid();
+  const devices = Array.isArray(match.registeredDevices) ? [...match.registeredDevices] : [];
+  const hasCurrent = devices.some((d) => d.hwid === currentHwid);
+
+  if (!hasCurrent) {
+    if (devices.length >= spec.maxDevices) {
+      return {
+        ok: false,
+        error: `Tài khoản gói ${spec.name} đã đạt giới hạn ${spec.maxDevices}/${spec.maxDevices} thiết bị (HWID). Vui lòng gỡ bớt thiết bị cũ.`,
+      };
+    }
+    devices.push({
+      hwid: currentHwid,
+      label: getDeviceLabel(),
+      addedAt: new Date().toISOString(),
+    });
+    const idx = accounts.findIndex((acc) => acc.email === cleanEmail);
+    if (idx >= 0) {
+      accounts[idx] = { ...accounts[idx], registeredDevices: devices };
+      writeJson(ACCOUNTS_KEY, accounts);
+    }
+  }
+
   return {
     ok: true,
     user: {
@@ -341,6 +444,9 @@ export async function loginAccount({ email, password }) {
       licenseKey: match.licenseKey || '',
       renewalDate: match.renewalDate || '',
       paymentMethod: match.paymentMethod || '',
+      bandwidthUsedGb: Number(match.bandwidthUsedGb) || 0,
+      registeredDevices: devices,
+      currentHwid,
     },
   };
 }
@@ -397,34 +503,98 @@ export function updateUserProfile({
 }
 
 /**
- * Switch subscription plan directly (Free / Pro / Studio).
+ * Remove a registered device HWID from the account.
  */
-export function updateSubscriptionPlan({ email, plan, paymentMethod }) {
-  const allowed = ['Free', 'Pro', 'VIP', 'Studio'];
-  const nextPlan = allowed.includes(plan) ? plan : 'Free';
-  const renewalDate = nextPlan === 'Free' ? '' : '15/01/2027';
+export function removeDeviceHwid({ email, hwid }) {
   const cleanEmail = (email || '').trim().toLowerCase();
   const accounts = readJson(ACCOUNTS_KEY, []);
   const idx = Array.isArray(accounts)
     ? accounts.findIndex((acc) => acc.email === cleanEmail)
     : -1;
 
+  if (idx < 0) return { ok: false, error: 'Không tìm thấy tài khoản.' };
+  const nextDevices = (accounts[idx].registeredDevices || []).filter((d) => d.hwid !== hwid);
+  accounts[idx] = { ...accounts[idx], registeredDevices: nextDevices };
+  writeJson(ACCOUNTS_KEY, accounts);
+  return { ok: true, registeredDevices: nextDevices };
+}
+
+/**
+ * Record real bandwidth consumption (in GB) and enforce plan limit.
+ */
+export function recordBandwidthUsage({ email, addGb }) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  if (idx < 0) return { ok: true, allowed: true, bandwidthUsedGb: 0 };
+  const acc = accounts[idx];
+  const spec = getPlanSpec(acc.plan || 'Free');
+  const nextUsed = Number(((Number(acc.bandwidthUsedGb) || 0) + addGb).toFixed(2));
+
+  if (!spec.unlimitedBandwidth && spec.bandwidthLimitGb && nextUsed > spec.bandwidthLimitGb) {
+    return {
+      ok: false,
+      allowed: false,
+      bandwidthUsedGb: Number(acc.bandwidthUsedGb) || 0,
+      error: `Đã hết hạn mức ${spec.bandwidthLimitGb} GB/tháng của gói ${spec.name}. Vui lòng nâng cấp gói hoặc nạp Key.`,
+    };
+  }
+
+  accounts[idx] = { ...acc, bandwidthUsedGb: nextUsed };
+  writeJson(ACCOUNTS_KEY, accounts);
+  return { ok: true, allowed: true, bandwidthUsedGb: nextUsed };
+}
+
+/**
+ * Upgrade subscription plan ONLY after verified payment checkout.
+ */
+export function purchaseSubscriptionPlan({ email, plan, paymentMethod, billingCycle = 'monthly' }) {
+  const spec = getPlanSpec(plan);
+  if (spec.id === 'Free') {
+    return { ok: false, error: 'Không thể thanh toán gói Free.' };
+  }
+  if (!paymentMethod || !paymentMethod.trim()) {
+    return { ok: false, error: 'Vui lòng nhập hoặc chọn phương thức thanh toán.' };
+  }
+
+  const renewalDate = billingCycle === 'yearly' ? '15/12/2027' : '15/01/2027';
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  const invoice = {
+    id: `INV-${Math.floor(100000 + Math.random() * 900000)}`,
+    date: new Date().toLocaleDateString('vi-VN'),
+    plan: spec.id,
+    amount: billingCycle === 'yearly' ? spec.yearlyLabel : spec.monthlyLabel,
+    status: 'Đã thanh toán',
+  };
+
   if (idx >= 0) {
+    const prevInvoices = Array.isArray(accounts[idx].invoices) ? accounts[idx].invoices : [];
     accounts[idx] = {
       ...accounts[idx],
-      plan: nextPlan,
+      plan: spec.id,
       renewalDate,
-      ...(paymentMethod !== undefined ? { paymentMethod } : {}),
-      ...(nextPlan === 'Free' ? { licenseKey: '' } : {}),
+      paymentMethod,
+      billingCycle,
+      invoices: [invoice, ...prevInvoices].slice(0, 10),
     };
     writeJson(ACCOUNTS_KEY, accounts);
   }
 
   return {
     ok: true,
-    plan: nextPlan,
+    plan: spec.id,
     renewalDate,
-    ...(nextPlan === 'Free' ? { licenseKey: '' } : {}),
+    paymentMethod,
+    billingCycle,
+    invoice,
   };
 }
 

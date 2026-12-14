@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  PLAN_SPECS,
   activateLicenseKey,
   changeUserPassword,
   evaluatePasswordStrength,
   loginAccount,
+  purchaseSubscriptionPlan,
+  recordBandwidthUsage,
   registerAccount,
+  removeDeviceHwid,
   sanitizeDisplayName,
   updateUserProfile,
 } from './authStorage';
@@ -105,5 +109,50 @@ describe('authStorage security', () => {
       confirmPassword: 'NewPassword123',
     });
     expect(pwRes.ok).toBe(true);
+  });
+
+  it('enforces HWID device limit and bandwidth quota per plan', async () => {
+    expect(PLAN_SPECS.Free.maxDevices).toBe(1);
+    expect(PLAN_SPECS.Pro.maxDevices).toBe(4);
+    expect(PLAN_SPECS.Studio.maxDevices).toBe(6);
+    expect(PLAN_SPECS.Studio.unlimitedBandwidth).toBe(true);
+
+    await registerAccount({
+      name: 'Hùng',
+      email: 'hung@lumiflix.vn',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+
+    // Simulate a second device HWID attempting login on Free plan (max 1)
+    window.localStorage.setItem('lumiflix.deviceHwid.v1', 'HW-9999-8888-7777');
+    const blocked = await loginAccount({ email: 'hung@lumiflix.vn', password: 'Password123' });
+    expect(blocked.ok).toBe(false);
+    expect(blocked.error).toContain('HWID');
+
+    // Upgrade via paid checkout to Pro (4 devices, 100 GB)
+    const paid = purchaseSubscriptionPlan({
+      email: 'hung@lumiflix.vn',
+      plan: 'Pro',
+      paymentMethod: 'Visa •••• 4242',
+    });
+    expect(paid.ok).toBe(true);
+    expect(paid.plan).toBe('Pro');
+
+    // Now 2nd HWID succeeds
+    const allowed = await loginAccount({ email: 'hung@lumiflix.vn', password: 'Password123' });
+    expect(allowed.ok).toBe(true);
+    expect(allowed.user.registeredDevices).toHaveLength(2);
+
+    // Bandwidth quota enforcement
+    const okUsage = recordBandwidthUsage({ email: 'hung@lumiflix.vn', addGb: 50 });
+    expect(okUsage.ok).toBe(true);
+    const overUsage = recordBandwidthUsage({ email: 'hung@lumiflix.vn', addGb: 60 });
+    expect(overUsage.ok).toBe(false);
+
+    // Removing device HWID works
+    const rm = removeDeviceHwid({ email: 'hung@lumiflix.vn', hwid: 'HW-9999-8888-7777' });
+    expect(rm.ok).toBe(true);
+    expect(rm.registeredDevices).toHaveLength(1);
   });
 });
