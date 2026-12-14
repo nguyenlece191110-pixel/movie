@@ -1,5 +1,6 @@
 import React from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
+import LumiflixLogo from './LumiflixLogo';
 
 export default function TopBar({
   activeNav,
@@ -52,9 +53,9 @@ export default function TopBar({
           e.preventDefault();
           onSelectNav('all');
         }}
-        className="absolute left-1/2 top-[18px] min-[621px]:top-[22px] -translate-x-1/2 flex items-baseline text-[19px] min-[621px]:text-[23px] font-black tracking-[0.08em] uppercase text-[#e50914]"
+        className="absolute left-1/2 top-[15px] min-[621px]:top-[19px] -translate-x-1/2 flex items-center"
       >
-        {BRAND.name}
+        <LumiflixLogo size="md" />
       </a>
 
       {/* Right actions */}

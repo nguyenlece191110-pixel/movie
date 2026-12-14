@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ArtworkPoster from './ArtworkPoster';
+import LumiflixLogo from './LumiflixLogo';
 import { BRAND } from '../data/catalog';
 
 export default function HeroSection({
@@ -43,12 +44,9 @@ export default function HeroSection({
       {/* Hero foreground content */}
       <div className="hero-text-shadow relative z-[3] w-full pt-[96px] px-[20px] pb-[36px] min-[621px]:px-[56px] min-[621px]:pb-[52px]">
         {/* Origin lockup */}
-        <div className="flex flex-col gap-[1px] mb-[14px]">
-          <span className="text-[19px] font-extrabold tracking-[-0.02em] leading-none text-[var(--text)]">
-            {BRAND.name}
-            <span className="text-[var(--accent)]">.</span>
-          </span>
-          <span className="text-[9.5px] font-bold tracking-[0.24em] text-[var(--text-2)] uppercase">
+        <div className="flex flex-col gap-[4px] mb-[14px]">
+          <LumiflixLogo size="sm" />
+          <span className="text-[9.5px] font-bold tracking-[0.24em] text-[var(--text-2)] uppercase pl-[32px]">
             {BRAND.subLabel}
           </span>
         </div>

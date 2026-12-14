@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
 import MovieAvatar from './MovieAvatar';
+import LumiflixLogo from './LumiflixLogo';
 
 export default function NavDrawer({
   isOpen,
@@ -35,10 +36,7 @@ export default function NavDrawer({
       <div className="w-[300px] max-w-[85vw] h-full bg-[var(--surface)] border-r border-[var(--hairline)] p-[24px] flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between pb-[20px] border-b border-[var(--hairline-soft)]">
-            <span className="text-[18px] font-extrabold tracking-[0.16em] uppercase text-[var(--text)]">
-              {BRAND.name}
-              <span className="text-[var(--accent)]">.</span>
-            </span>
+            <LumiflixLogo size="sm" />
             <button
               type="button"
               onClick={onClose}

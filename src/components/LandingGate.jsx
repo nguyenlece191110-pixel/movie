@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MOVIES_CATALOG } from '../data/catalog';
+import LumiflixLogo from './LumiflixLogo';
 
 export default function LandingGate({ onEnterApp }) {
   const [email, setEmail] = useState('');
@@ -69,9 +70,7 @@ export default function LandingGate({ onEnterApp }) {
 
       {/* Top Landing Header */}
       <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[24px]">
-        <span className="text-[24px] min-[621px]:text-[28px] font-black tracking-[0.06em] uppercase text-[#e50914] select-none">
-          LUMIFLIX
-        </span>
+        <LumiflixLogo size="lg" />
 
         <button
           type="button"
