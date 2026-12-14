@@ -306,6 +306,7 @@ export default function App() {
         initial: activeProfile.initial,
         gradient: activeProfile.gradient,
         avatar: activeProfile.avatar || 'initial',
+        customImage: activeProfile.customImage || '',
       }
     : userAccount;
 

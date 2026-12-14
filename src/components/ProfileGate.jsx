@@ -110,10 +110,25 @@ export function ProfileAvatar({
   initial = 'L',
   gradient = 'crimson',
   avatar = 'initial',
+  customImage = '',
   sizeClass = 'w-[36px] h-[36px] text-[15px]',
   radiusClass = 'rounded-[4px]',
   className = '',
 }) {
+  if (customImage) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center shrink-0 overflow-hidden bg-[#1b1b1f] ${sizeClass} ${radiusClass} ${className}`}
+      >
+        <img
+          src={customImage}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       className={`inline-flex items-center justify-center shrink-0 font-extrabold text-white bg-gradient-to-br ${getGradientClass(gradient)} ${sizeClass} ${radiusClass} ${className}`}
@@ -121,6 +136,39 @@ export function ProfileAvatar({
       <AvatarGlyph avatarId={avatar} initial={initial} />
     </span>
   );
+}
+
+/**
+ * Resize an uploaded image file to a compact 256x256 square JPEG data URL
+ * so it stores cleanly inside localStorage.
+ */
+function resizeAvatarFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      reject(new Error('Vui lòng chọn đúng định dạng ảnh (PNG, JPG, WebP...).'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Không thể đọc file ảnh.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Ảnh không hợp lệ hoặc bị lỗi.'));
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function loadAccountProfiles(userAccount) {
@@ -183,6 +231,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       name: '',
       gradient: nextColor,
       avatar: nextAvatar,
+      customImage: '',
       isKids: false,
     });
   };
@@ -195,8 +244,23 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       name: profile.name,
       gradient: profile.gradient || 'crimson',
       avatar: profile.avatar || 'initial',
+      customImage: profile.customImage || '',
       isKids: Boolean(profile.isKids),
     });
+  };
+
+  const handleUploadImage = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg('');
+    try {
+      const dataUrl = await resizeAvatarFile(file);
+      setEditing((prev) => ({ ...prev, customImage: dataUrl }));
+    } catch (err) {
+      setErrorMsg(err?.message || 'Không thể tải ảnh lên.');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const handleSave = (e) => {
@@ -214,6 +278,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
         initial: cleanName[0].toUpperCase(),
         gradient: editing.gradient,
         avatar: editing.avatar,
+        customImage: editing.customImage || '',
         isKids: editing.isKids,
       };
       persist([...profiles, nextProfile]);
@@ -226,6 +291,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
               initial: cleanName[0].toUpperCase(),
               gradient: editing.gradient,
               avatar: editing.avatar,
+              customImage: editing.customImage || '',
               isKids: editing.isKids,
             }
           : p
@@ -244,9 +310,15 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#141414] text-white flex flex-col">
-      {/* Minimal Netflix top bar */}
-      <header className="flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[22px]">
+    <div
+      className="relative min-h-screen w-full text-white flex flex-col overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 55% at 50% 42%, rgba(229, 9, 20, 0.14) 0%, rgba(20, 20, 24, 0.96) 55%, #09090b 100%), linear-gradient(180deg, rgba(0,0,0,0.88) 0%, #141414 24%, #141414 78%, #070709 100%)',
+      }}
+    >
+      {/* Subtle Netflix top-fade vignette header */}
+      <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[22px]">
         <LumiflixLogo size="md" />
         {onSignOut && (
           <button
@@ -297,6 +369,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   initial={(editing.name.trim()[0] || 'L').toUpperCase()}
                   gradient={editing.gradient}
                   avatar={editing.avatar}
+                  customImage={editing.customImage}
                   sizeClass="w-[108px] h-[108px] text-[46px]"
                   radiusClass="rounded-[8px]"
                   className="shadow-[0_14px_30px_rgba(0,0,0,0.65)] ring-2 ring-white/15"
@@ -333,6 +406,33 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   )}
                 </div>
 
+                <div className="flex flex-wrap items-center gap-[12px]">
+                  <label className="inline-flex items-center gap-[7px] px-[12px] py-[6px] rounded-[4px] border border-white/25 bg-white/8 hover:bg-white/15 text-[12.5px] font-medium text-white cursor-pointer transition-colors">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Tải ảnh từ máy
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleUploadImage}
+                      className="hidden"
+                    />
+                  </label>
+
+                  {editing.customImage && (
+                    <button
+                      type="button"
+                      onClick={() => setEditing((prev) => ({ ...prev, customImage: '' }))}
+                      className="bg-transparent border-0 p-0 text-[12.5px] text-white/60 hover:text-white underline cursor-pointer"
+                    >
+                      Gỡ ảnh riêng
+                    </button>
+                  )}
+                </div>
+
                 <label className="inline-flex items-center gap-[10px] text-[13.5px] text-white/80 cursor-pointer select-none">
                   <input
                     type="checkbox"
@@ -357,7 +457,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                     <button
                       key={preset.id}
                       type="button"
-                      onClick={() => setEditing((prev) => ({ ...prev, avatar: preset.id }))}
+                      onClick={() => setEditing((prev) => ({ ...prev, avatar: preset.id, customImage: '' }))}
                       aria-label={preset.label}
                       title={preset.label}
                       className={`group flex items-center justify-center aspect-square rounded-[6px] bg-transparent p-0 border-0 cursor-pointer transition-transform duration-150 ${
@@ -450,6 +550,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                       initial={profile.initial}
                       gradient={profile.gradient}
                       avatar={profile.avatar || 'initial'}
+                      customImage={profile.customImage || ''}
                       sizeClass="w-full h-full text-[46px] sm:text-[58px]"
                       radiusClass="rounded-[3px]"
                       className={managing ? 'opacity-45' : ''}

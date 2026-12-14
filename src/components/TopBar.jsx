@@ -100,6 +100,7 @@ export default function TopBar({
             initial={displayInitial}
             gradient={userProfile?.gradient}
             avatar={userProfile?.avatar || 'initial'}
+            customImage={userProfile?.customImage || ''}
             sizeClass="w-[32px] h-[32px] text-[14px]"
             radiusClass="rounded-[4px]"
             className="shadow-sm"

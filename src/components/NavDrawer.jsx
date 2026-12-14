@@ -63,6 +63,7 @@ export default function NavDrawer({
                 initial={displayInitial}
                 gradient={userProfile?.gradient}
                 avatar={userProfile?.avatar || 'initial'}
+                customImage={userProfile?.customImage || ''}
                 sizeClass="w-[36px] h-[36px] text-[15px]"
                 radiusClass="rounded-[4px]"
               />
