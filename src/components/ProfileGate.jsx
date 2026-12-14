@@ -120,11 +120,7 @@ export function ProfileAvatar({
       <span
         className={`inline-flex items-center justify-center shrink-0 overflow-hidden bg-[#1b1b1f] ${sizeClass} ${radiusClass} ${className}`}
       >
-        <img
-          src={customImage}
-          alt=""
-          className="w-full h-full object-cover"
-        />
+        <img src={customImage} alt="" className="w-full h-full object-cover" />
       </span>
     );
   }
@@ -138,10 +134,6 @@ export function ProfileAvatar({
   );
 }
 
-/**
- * Resize an uploaded image file to a compact 256x256 square JPEG data URL
- * so it stores cleanly inside localStorage.
- */
 function resizeAvatarFile(file) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) {
@@ -169,6 +161,30 @@ function resizeAvatarFile(file) {
     };
     reader.readAsDataURL(file);
   });
+}
+
+async function hashProfilePin(pin, salt) {
+  const input = `${salt}:${pin}`;
+  if (globalThis.crypto?.subtle) {
+    const enc = new TextEncoder();
+    const buf = await globalThis.crypto.subtle.digest('SHA-256', enc.encode(input));
+    return `sha256$${Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')}`;
+  }
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `fnv$${(h >>> 0).toString(16)}`;
+}
+
+function makePinSalt() {
+  if (globalThis.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(8);
+    globalThis.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return Math.random().toString(16).slice(2, 10);
 }
 
 function loadAccountProfiles(userAccount) {
@@ -207,35 +223,11 @@ function saveAccountProfiles(userAccount, profiles) {
   }
 }
 
-async function hashProfilePin(pin, salt) {
-  const input = `${salt}:${pin}`;
-  if (globalThis.crypto?.subtle) {
-    const enc = new TextEncoder();
-    const buf = await globalThis.crypto.subtle.digest('SHA-256', enc.encode(input));
-    return `sha256$${Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('')}`;
-  }
-  let h = 2166136261;
-  for (let i = 0; i < input.length; i += 1) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return `fnv$${(h >>> 0).toString(16)}`;
-}
-
-function makePinSalt() {
-  if (globalThis.crypto?.getRandomValues) {
-    const bytes = new Uint8Array(8);
-    globalThis.crypto.getRandomValues(bytes);
-    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-  }
-  return Math.random().toString(16).slice(2, 10);
-}
-
 export default function ProfileGate({ userAccount, onSelectProfile, onSignOut }) {
   const [profiles, setProfiles] = useState(() => loadAccountProfiles(userAccount));
   const [managing, setManaging] = useState(false);
   const [editing, setEditing] = useState(null);
-  const [pinPrompt, setPinPrompt] = useState(null); // null | { profile, intent: 'enter' | 'edit', digits: string, error: string }
+  const [pinPrompt, setPinPrompt] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -406,78 +398,68 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       className="relative min-h-screen w-full text-white flex flex-col overflow-hidden"
       style={{
         background:
-          'radial-gradient(ellipse 80% 55% at 50% 42%, rgba(229, 9, 20, 0.14) 0%, rgba(20, 20, 24, 0.96) 55%, #09090b 100%), linear-gradient(180deg, rgba(0,0,0,0.88) 0%, #141414 24%, #141414 78%, #070709 100%)',
+          'radial-gradient(ellipse 75% 50% at 50% 42%, rgba(229, 9, 20, 0.11) 0%, rgba(20, 20, 22, 0.96) 56%, #0c0c0e 100%), linear-gradient(180deg, rgba(0,0,0,0.86) 0%, #141414 22%, #141414 80%, #09090b 100%)',
       }}
     >
-      {/* Subtle Netflix top-fade vignette header */}
+      {/* Minimal Netflix top bar */}
       <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[22px]">
         <LumiflixLogo size="md" />
         {onSignOut && (
           <button
             type="button"
             onClick={onSignOut}
-            className="bg-transparent border border-white/20 hover:border-white/50 px-[14px] py-[6px] rounded-[4px] text-[13px] text-white/70 hover:text-white cursor-pointer transition-colors"
+            className="bg-transparent border border-white/20 hover:border-white/55 px-[14px] py-[6px] rounded-[2px] text-[13px] text-white/65 hover:text-white cursor-pointer transition-colors"
           >
             Đăng xuất
           </button>
         )}
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-[20px] pb-[64px]">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-[20px] pb-[64px]">
         {editing ? (
-          /* Polished Netflix Create / Edit Profile Card */
-          <form
-            onSubmit={handleSave}
-            className="w-full max-w-[600px] rounded-[10px] border border-white/12 bg-[#1c1c20]/95 p-[24px] sm:p-[36px] shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
-          >
-            <div className="flex items-start justify-between gap-[12px] mb-[22px]">
-              <div>
-                <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.015em] text-white m-0 leading-[1.2]">
-                  {editing.mode === 'create' ? 'Thêm hồ sơ' : 'Chỉnh sửa hồ sơ'}
-                </h1>
-                <p className="text-[13.5px] text-white/55 m-0 mt-[6px]">
-                  Chọn nhân vật đại diện, màu nền và tên hiển thị của bạn.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditing(null);
-                  setErrorMsg('');
-                }}
-                aria-label="Đóng"
-                className="w-[34px] h-[34px] rounded-full bg-transparent border-0 text-white/55 hover:text-white hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors shrink-0"
-              >
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
+          /* Authentic Netflix seamless flat Create / Edit Profile screen */
+          <form onSubmit={handleSave} className="w-full max-w-[660px]">
+            <h1 className="text-[38px] sm:text-[52px] font-normal tracking-[-0.02em] text-white m-0 pb-[14px] border-b border-white/20">
+              {editing.mode === 'create' ? 'Thêm hồ sơ' : 'Chỉnh sửa hồ sơ'}
+            </h1>
 
-            {/* Top preview + Name input */}
-            <div className="border-t border-white/10 pt-[22px] flex flex-col sm:flex-row gap-[22px] items-center sm:items-start">
-              <div className="relative shrink-0">
+            <div className="py-[26px] flex flex-col sm:flex-row gap-[26px] items-center sm:items-start">
+              {/* Avatar preview with bottom-left Netflix edit badge */}
+              <label
+                title="Bấm để tải ảnh avatar từ máy"
+                className="group relative shrink-0 cursor-pointer"
+              >
                 <ProfileAvatar
                   initial={(editing.name.trim()[0] || 'L').toUpperCase()}
                   gradient={editing.gradient}
                   avatar={editing.avatar}
                   customImage={editing.customImage}
-                  sizeClass="w-[108px] h-[108px] text-[46px]"
-                  radiusClass="rounded-[8px]"
-                  className="shadow-[0_14px_30px_rgba(0,0,0,0.65)] ring-2 ring-white/15"
+                  sizeClass="w-[128px] h-[128px] text-[54px]"
+                  radiusClass="rounded-[4px]"
+                  className="shadow-[0_14px_30px_rgba(0,0,0,0.65)] transition-transform duration-150 group-hover:scale-[1.02]"
                 />
+                <span className="absolute bottom-[8px] left-[8px] w-[30px] h-[30px] rounded-full bg-black/80 border border-white/75 flex items-center justify-center text-white shadow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </span>
                 {editing.isKids && (
-                  <span className="absolute bottom-[6px] right-[6px] px-[6px] py-[1px] rounded-[3px] bg-white text-[#141414] text-[9.5px] font-black uppercase tracking-[0.04em]">
+                  <span className="absolute bottom-[8px] right-[8px] px-[6px] py-[1px] rounded-[2px] bg-white text-[#141414] text-[9.5px] font-black uppercase tracking-[0.04em]">
                     Kids
                   </span>
                 )}
-              </div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleUploadImage}
+                  className="hidden"
+                />
+              </label>
 
-              <div className="flex-1 w-full space-y-[14px]">
+              {/* Right fields column */}
+              <div className="flex-1 w-full space-y-[18px]">
                 <div>
-                  <label htmlFor="profile-name" className="block text-[12.5px] font-medium text-white/65 mb-[6px]">
-                    Tên hồ sơ
-                  </label>
                   <input
                     id="profile-name"
                     type="text"
@@ -488,18 +470,20 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                       setEditing((prev) => ({ ...prev, name: e.target.value }));
                       setErrorMsg('');
                     }}
-                    placeholder="VD: Nguyên, Mẹ, Bé Bo..."
-                    className="w-full h-[46px] px-[14px] rounded-[5px] border border-white/22 bg-[#2b2b31] text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
+                    placeholder="Tên hồ sơ"
+                    aria-label="Tên hồ sơ"
+                    className="w-full h-[42px] px-[14px] rounded-[2px] border-0 bg-[#666]/55 text-[16px] text-white placeholder:text-white/55 focus:outline-none focus:bg-[#777]/65 transition-colors"
                   />
                   {errorMsg && (
-                    <p role="alert" className="text-[12.5px] text-[#ff7b7b] mt-[6px] m-0">
+                    <p role="alert" className="text-[12.5px] text-[#ffb86b] mt-[8px] m-0">
                       {errorMsg}
                     </p>
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-[12px]">
-                  <label className="inline-flex items-center gap-[7px] px-[12px] py-[6px] rounded-[4px] border border-white/25 bg-white/8 hover:bg-white/15 text-[12.5px] font-medium text-white cursor-pointer transition-colors">
+                {/* Upload & Reset photo row */}
+                <div className="flex flex-wrap items-center gap-[14px]">
+                  <label className="inline-flex items-center gap-[7px] text-[13px] font-medium text-white/80 hover:text-white cursor-pointer underline-offset-4 hover:underline">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                       <polyline points="17 8 12 3 7 8" />
@@ -513,140 +497,134 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                       className="hidden"
                     />
                   </label>
-
                   {editing.customImage && (
                     <button
                       type="button"
                       onClick={() => setEditing((prev) => ({ ...prev, customImage: '' }))}
-                      className="bg-transparent border-0 p-0 text-[12.5px] text-white/60 hover:text-white underline cursor-pointer"
+                      className="bg-transparent border-0 p-0 text-[13px] text-white/55 hover:text-white underline cursor-pointer"
                     >
                       Gỡ ảnh riêng
                     </button>
                   )}
                 </div>
 
-                <label className="inline-flex items-center gap-[10px] text-[13.5px] text-white/80 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={editing.isKids}
-                    onChange={(e) => setEditing((prev) => ({ ...prev, isKids: e.target.checked }))}
-                    className="w-[16px] h-[16px] accent-white cursor-pointer"
-                  />
-                  Hồ sơ trẻ em (Kids)
-                </label>
+                {/* Avatar preset gallery */}
+                <div className="pt-[14px] border-t border-white/15">
+                  <div className="text-[13px] text-white/60 mb-[10px]">Biểu tượng đại diện</div>
+                  <div className="grid grid-cols-4 sm:grid-cols-8 gap-[8px]">
+                    {AVATAR_PRESETS.map((preset) => {
+                      const isActive = !editing.customImage && editing.avatar === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => setEditing((prev) => ({ ...prev, avatar: preset.id, customImage: '' }))}
+                          aria-label={preset.label}
+                          title={preset.label}
+                          className={`flex items-center justify-center aspect-square rounded-[4px] bg-transparent p-0 border-0 cursor-pointer transition-transform ${
+                            isActive ? 'scale-105' : 'opacity-70 hover:opacity-100 hover:scale-105'
+                          }`}
+                        >
+                          <ProfileAvatar
+                            initial={(editing.name.trim()[0] || 'L').toUpperCase()}
+                            gradient={editing.gradient}
+                            avatar={preset.id}
+                            sizeClass="w-full h-full text-[18px]"
+                            radiusClass="rounded-[4px]"
+                            className={isActive ? 'ring-2 ring-white' : ''}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                {/* Profile PIN Lock toggle */}
-                <div className="space-y-[8px] pt-[4px]">
-                  <label className="inline-flex items-center gap-[10px] text-[13.5px] text-white/80 cursor-pointer select-none">
+                  {/* Color swatches */}
+                  <div className="flex flex-wrap gap-[8px] mt-[12px]">
+                    {AVATAR_GRADIENTS.map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => setEditing((prev) => ({ ...prev, gradient: g.id }))}
+                        aria-label={g.label}
+                        title={g.label}
+                        className={`w-[26px] h-[26px] rounded-full bg-gradient-to-br ${g.className} cursor-pointer transition-transform ${
+                          editing.gradient === g.id
+                            ? 'ring-2 ring-white ring-offset-2 ring-offset-[#141414] scale-110 border-0'
+                            : 'border border-white/15 hover:scale-105'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Kids & Profile Lock rows */}
+                <div className="pt-[14px] border-t border-white/15 space-y-[12px]">
+                  <label className="flex items-center gap-[10px] text-[14px] text-white/80 cursor-pointer select-none">
                     <input
                       type="checkbox"
-                      checked={editing.lockEnabled}
-                      onChange={(e) => {
-                        setEditing((prev) => ({
-                          ...prev,
-                          lockEnabled: e.target.checked,
-                          pinInput: '',
-                        }));
-                        setErrorMsg('');
-                      }}
-                      className="w-[16px] h-[16px] accent-[#e50914] cursor-pointer"
+                      checked={editing.isKids}
+                      onChange={(e) => setEditing((prev) => ({ ...prev, isKids: e.target.checked }))}
+                      className="w-[16px] h-[16px] accent-white cursor-pointer"
                     />
-                    <span className="inline-flex items-center gap-[6px]">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="3" y="11" width="18" height="11" rx="2" />
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                      </svg>
-                      Khóa hồ sơ bằng mã PIN (4 chữ số)
-                    </span>
+                    Hồ sơ trẻ em (Kids)
                   </label>
 
-                  {editing.lockEnabled && (
-                    <input
-                      type="password"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={editing.pinInput}
-                      onChange={(e) => {
-                        setEditing((prev) => ({
-                          ...prev,
-                          pinInput: e.target.value.replace(/\D/g, '').slice(0, 4),
-                        }));
-                        setErrorMsg('');
-                      }}
-                      placeholder={
-                        editing.hasExistingPin
-                          ? 'Để trống nếu giữ nguyên PIN cũ'
-                          : 'Nhập 4 chữ số PIN (VD: 1234)'
-                      }
-                      aria-label="Mã PIN khóa hồ sơ"
-                      className="w-full h-[42px] px-[14px] rounded-[5px] border border-white/22 bg-[#2b2b31] text-[14.5px] tracking-[0.22em] text-white placeholder:text-white/40 placeholder:tracking-normal focus:outline-none focus:border-white transition-colors tabular-nums"
-                    />
-                  )}
+                  <div className="space-y-[8px]">
+                    <label className="flex items-center gap-[10px] text-[14px] text-white/80 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={editing.lockEnabled}
+                        onChange={(e) => {
+                          setEditing((prev) => ({
+                            ...prev,
+                            lockEnabled: e.target.checked,
+                            pinInput: '',
+                          }));
+                          setErrorMsg('');
+                        }}
+                        className="w-[16px] h-[16px] accent-[#e50914] cursor-pointer"
+                      />
+                      <span className="inline-flex items-center gap-[6px]">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect x="3" y="11" width="18" height="11" rx="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Khóa hồ sơ (Mã PIN 4 số)
+                      </span>
+                    </label>
+
+                    {editing.lockEnabled && (
+                      <input
+                        type="password"
+                        inputMode="numeric"
+                        maxLength={4}
+                        value={editing.pinInput}
+                        onChange={(e) => {
+                          setEditing((prev) => ({
+                            ...prev,
+                            pinInput: e.target.value.replace(/\D/g, '').slice(0, 4),
+                          }));
+                          setErrorMsg('');
+                        }}
+                        placeholder={
+                          editing.hasExistingPin
+                            ? 'Để trống nếu giữ nguyên PIN cũ'
+                            : 'Nhập 4 chữ số PIN (VD: 1234)'
+                        }
+                        aria-label="Mã PIN khóa hồ sơ"
+                        className="w-full max-w-[260px] h-[40px] px-[12px] rounded-[2px] border border-white/25 bg-[#26262a] text-[14px] tracking-[0.22em] text-white placeholder:text-white/40 placeholder:tracking-normal focus:outline-none focus:border-white tabular-nums"
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Illustrated Avatar Picker */}
-            <div className="mt-[22px] pt-[18px] border-t border-white/10">
-              <div className="text-[12.5px] font-medium text-white/65 mb-[10px]">
-                Chọn avatar
-              </div>
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-[8px]">
-                {AVATAR_PRESETS.map((preset) => {
-                  const isActive = editing.avatar === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => setEditing((prev) => ({ ...prev, avatar: preset.id, customImage: '' }))}
-                      aria-label={preset.label}
-                      title={preset.label}
-                      className={`group flex items-center justify-center aspect-square rounded-[6px] bg-transparent p-0 border-0 cursor-pointer transition-transform duration-150 ${
-                        isActive ? 'scale-105' : 'hover:scale-105 opacity-75 hover:opacity-100'
-                      }`}
-                    >
-                      <ProfileAvatar
-                        initial={(editing.name.trim()[0] || 'L').toUpperCase()}
-                        gradient={editing.gradient}
-                        avatar={preset.id}
-                        sizeClass="w-full h-full text-[20px]"
-                        radiusClass="rounded-[6px]"
-                        className={isActive ? 'ring-2 ring-white shadow-lg' : 'ring-1 ring-white/15'}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Background Gradient Swatches */}
-            <div className="mt-[18px]">
-              <div className="text-[12.5px] font-medium text-white/65 mb-[10px]">
-                Màu nền avatar
-              </div>
-              <div className="flex flex-wrap gap-[10px]">
-                {AVATAR_GRADIENTS.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setEditing((prev) => ({ ...prev, gradient: g.id }))}
-                    aria-label={g.label}
-                    title={g.label}
-                    className={`w-[32px] h-[32px] rounded-full bg-gradient-to-br ${g.className} cursor-pointer transition-transform ${
-                      editing.gradient === g.id
-                        ? 'ring-2 ring-white ring-offset-2 ring-offset-[#1c1c20] scale-110 border-0'
-                        : 'border border-white/15 hover:scale-105'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="flex flex-wrap items-center gap-[12px] mt-[26px] pt-[20px] border-t border-white/10">
+            {/* Netflix flat bottom action bar */}
+            <div className="flex flex-wrap items-center gap-[14px] pt-[24px] border-t border-white/20">
               <button
                 type="submit"
-                className="px-[28px] h-[44px] rounded-[4px] border-0 bg-white text-[#141414] text-[14.5px] font-bold tracking-[0.04em] uppercase cursor-pointer hover:bg-[#e50914] hover:text-white transition-colors"
+                className="px-[28px] h-[42px] rounded-[2px] border-0 bg-white text-[#141414] text-[15px] font-bold tracking-[0.06em] uppercase cursor-pointer hover:bg-[#e50914] hover:text-white transition-colors"
               >
                 Lưu
               </button>
@@ -656,7 +634,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   setEditing(null);
                   setErrorMsg('');
                 }}
-                className="px-[24px] h-[44px] rounded-[4px] bg-transparent border border-white/35 text-white/75 text-[14.5px] font-medium tracking-[0.04em] uppercase cursor-pointer hover:border-white hover:text-white transition-colors"
+                className="px-[24px] h-[42px] rounded-[2px] bg-transparent border border-white/35 text-white/60 text-[15px] font-medium tracking-[0.06em] uppercase cursor-pointer hover:border-white hover:text-white transition-colors"
               >
                 Hủy
               </button>
@@ -664,7 +642,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                 <button
                   type="button"
                   onClick={handleDelete}
-                  className="sm:ml-auto px-[18px] h-[44px] rounded-[4px] bg-transparent border border-white/20 text-white/60 text-[13.5px] uppercase tracking-[0.04em] cursor-pointer hover:border-[#e50914] hover:text-[#ff7b7b] transition-colors"
+                  className="sm:ml-auto px-[22px] h-[42px] rounded-[2px] bg-transparent border border-white/35 text-white/60 text-[14px] tracking-[0.06em] uppercase cursor-pointer hover:border-[#e50914] hover:text-[#ff7b7b] transition-colors"
                 >
                   Xóa hồ sơ
                 </button>
@@ -672,52 +650,51 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
             </div>
           </form>
         ) : (
-          /* Who's watching? Profile Picker */
-          <div className="w-full max-w-[920px] flex flex-col items-center text-center">
-            <h1 className="text-[34px] sm:text-[48px] font-medium tracking-[-0.015em] text-white m-0 mb-[36px]">
-              Ai đang xem?
+          /* Authentic Netflix "Ai đang xem?" / "Quản lý hồ sơ:" Picker */
+          <div className="w-full max-w-[1000px] flex flex-col items-center text-center">
+            <h1 className="text-[36px] sm:text-[52px] font-normal tracking-[-0.015em] text-white m-0 mb-[36px]">
+              {managing ? 'Quản lý hồ sơ:' : 'Ai đang xem?'}
             </h1>
 
-            <div className="flex flex-wrap items-start justify-center gap-[20px] sm:gap-[32px] mb-[48px]">
+            <div className="flex flex-wrap items-start justify-center gap-[20px] sm:gap-[32px] mb-[52px]">
               {profiles.map((profile) => (
                 <button
                   key={profile.id}
                   type="button"
                   onClick={() => handleProfileClick(profile)}
-                  className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[112px] sm:w-[144px]"
+                  className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[124px] sm:w-[156px]"
                 >
-                  <div className="relative w-[112px] h-[112px] sm:w-[144px] sm:h-[144px] rounded-[6px] border-[3px] border-transparent group-hover:border-white transition-all duration-150 shadow-[0_14px_32px_rgba(0,0,0,0.6)] overflow-hidden">
+                  <div className="relative w-[124px] h-[124px] sm:w-[156px] sm:h-[156px] rounded-[4px] border-[3px] border-transparent group-hover:border-white transition-all duration-150 shadow-[0_14px_32px_rgba(0,0,0,0.65)] overflow-hidden">
                     <ProfileAvatar
                       initial={profile.initial}
                       gradient={profile.gradient}
                       avatar={profile.avatar || 'initial'}
                       customImage={profile.customImage || ''}
-                      sizeClass="w-full h-full text-[46px] sm:text-[58px]"
-                      radiusClass="rounded-[3px]"
+                      sizeClass="w-full h-full text-[50px] sm:text-[62px]"
+                      radiusClass="rounded-[2px]"
                       className={managing ? 'opacity-45' : ''}
                     />
 
                     {profile.isKids && (
-                      <span className="absolute bottom-[8px] right-[8px] px-[6px] py-[1px] rounded-[3px] bg-white text-[#141414] text-[10px] font-black uppercase tracking-[0.04em]">
+                      <span className="absolute bottom-[8px] right-[8px] px-[6px] py-[1px] rounded-[2px] bg-white text-[#141414] text-[10px] font-black uppercase tracking-[0.04em]">
                         Kids
                       </span>
                     )}
 
                     {managing && (
                       <span className="absolute inset-0 flex items-center justify-center bg-black/45">
-                        <span className="w-[44px] h-[44px] rounded-full border-2 border-white flex items-center justify-center text-white">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M12 20h9" />
-                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                          </svg>
-                        </span>
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-white drop-shadow-lg">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
                       </span>
                     )}
                   </div>
 
-                  <span className="text-[15px] sm:text-[17px] text-white/60 group-hover:text-white transition-colors truncate max-w-full">
+                  <span className="text-[15px] sm:text-[18px] text-white/55 group-hover:text-white transition-colors truncate max-w-full">
                     {profile.name}
                   </span>
+
                   {profile.pinHash && (
                     <span
                       title="Hồ sơ đã khóa bằng PIN"
@@ -738,16 +715,16 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                 <button
                   type="button"
                   onClick={openCreate}
-                  className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[112px] sm:w-[144px]"
+                  className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[124px] sm:w-[156px]"
                 >
-                  <div className="w-[112px] h-[112px] sm:w-[144px] sm:h-[144px] rounded-[6px] bg-transparent group-hover:bg-white/10 flex items-center justify-center border-[3px] border-white/15 group-hover:border-white transition-all duration-150">
-                    <span className="w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] rounded-full bg-white/18 group-hover:bg-white flex items-center justify-center text-white/80 group-hover:text-[#141414] transition-colors">
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <div className="w-[124px] h-[124px] sm:w-[156px] sm:h-[156px] rounded-[4px] bg-transparent group-hover:bg-white flex items-center justify-center border-[3px] border-transparent transition-all duration-150">
+                    <span className="w-[62px] h-[62px] sm:w-[74px] sm:h-[74px] rounded-full bg-[#808080]/50 group-hover:bg-[#808080]/30 flex items-center justify-center text-[#141414] transition-colors">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
                       </svg>
                     </span>
                   </div>
-                  <span className="text-[15px] sm:text-[17px] text-white/60 group-hover:text-white transition-colors">
+                  <span className="text-[15px] sm:text-[18px] text-white/55 group-hover:text-white transition-colors">
                     Thêm hồ sơ
                   </span>
                 </button>
@@ -757,10 +734,10 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
             <button
               type="button"
               onClick={() => setManaging((m) => !m)}
-              className={`px-[26px] py-[9px] bg-transparent border text-[15px] tracking-[0.06em] uppercase cursor-pointer transition-colors ${
+              className={`px-[28px] py-[9px] rounded-[2px] border text-[15px] tracking-[0.1em] uppercase cursor-pointer transition-colors ${
                 managing
                   ? 'border-white bg-white text-[#141414] font-bold hover:bg-[#e50914] hover:border-[#e50914] hover:text-white'
-                  : 'border-white/40 text-white/60 hover:border-white hover:text-white'
+                  : 'bg-transparent border-white/40 text-white/55 hover:border-white hover:text-white'
               }`}
             >
               {managing ? 'Xong' : 'Quản lý hồ sơ'}
@@ -782,7 +759,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
         >
           <form
             onSubmit={handlePinSubmit}
-            className="w-full max-w-[400px] rounded-[8px] border border-white/15 bg-[#141414] p-[32px] text-center shadow-[0_28px_80px_rgba(0,0,0,0.92)]"
+            className="w-full max-w-[400px] rounded-[4px] border border-white/15 bg-[#141414] p-[32px] text-center shadow-[0_28px_80px_rgba(0,0,0,0.92)]"
           >
             <div className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-[10px]">
               Khóa hồ sơ đang bật
@@ -806,11 +783,11 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
               }}
               placeholder="••••"
               aria-label="Mã PIN 4 chữ số"
-              className="w-[180px] h-[58px] mx-auto block rounded-[6px] border border-white/30 bg-[#222228] text-center text-[30px] font-bold tracking-[0.45em] text-white placeholder:text-white/25 focus:outline-none focus:border-white tabular-nums"
+              className="w-[180px] h-[58px] mx-auto block rounded-[2px] border border-white/30 bg-[#222228] text-center text-[30px] font-bold tracking-[0.45em] text-white placeholder:text-white/25 focus:outline-none focus:border-white tabular-nums"
             />
 
             {pinPrompt.error && (
-              <p role="alert" className="text-[13px] text-[#ff7b7b] mt-[12px] m-0">
+              <p role="alert" className="text-[13px] text-[#ffb86b] mt-[12px] m-0">
                 {pinPrompt.error}
               </p>
             )}
@@ -818,14 +795,14 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
             <div className="flex items-center justify-center gap-[10px] mt-[24px]">
               <button
                 type="submit"
-                className="px-[26px] h-[42px] rounded-[4px] border-0 bg-[#e50914] text-[14px] font-bold text-white cursor-pointer hover:bg-[#c11119] transition-colors"
+                className="px-[26px] h-[42px] rounded-[2px] border-0 bg-[#e50914] text-[14px] font-bold text-white cursor-pointer hover:bg-[#c11119] transition-colors"
               >
                 Mở khóa
               </button>
               <button
                 type="button"
                 onClick={() => setPinPrompt(null)}
-                className="px-[20px] h-[42px] rounded-[4px] bg-transparent border border-white/30 text-[14px] text-white/75 cursor-pointer hover:border-white hover:text-white transition-colors"
+                className="px-[20px] h-[42px] rounded-[2px] bg-transparent border border-white/30 text-[14px] text-white/75 cursor-pointer hover:border-white hover:text-white transition-colors"
               >
                 Hủy
               </button>
