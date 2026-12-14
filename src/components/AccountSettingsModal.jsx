@@ -10,7 +10,6 @@ const NAV_GROUPS = [
     title: 'Tài khoản',
     items: [
       { id: 'profile', label: 'Hồ sơ', icon: 'user' },
-      { id: 'experience', label: 'Trải nghiệm', icon: 'layout' },
       {
         id: 'linked',
         label: 'Liên kết',
@@ -39,8 +38,6 @@ const NAV_GROUPS = [
     ],
   },
 ];
-
-const SAMPLE_KEYS = ['LUMI-PRO-2026', 'LUMI-VIP-8888', 'LUMI-STUDIO-2026'];
 
 function SmallIcon({ name, size = 15 }) {
   const p = {
@@ -110,8 +107,6 @@ export default function AccountSettingsModal({
   userProfile,
   onUpdateUser,
   onSignOut,
-  autoPlayTrailer,
-  onToggleAutoPlayTrailer,
   watchlistCount,
 }) {
   const [activeTab, setActiveTab] = useState('billing');
@@ -308,29 +303,6 @@ export default function AccountSettingsModal({
               </div>
             ))}
 
-            {/* Footer switch matching Zircon "Advanced" switch */}
-            <div className="mt-auto mb-[2px] pt-[24px] flex items-center gap-[10px] relative pl-[8px]">
-              <span aria-hidden="true" className="absolute -left-[8px] top-[calc(50%+12px)] -translate-y-1/2 w-[5px] h-[5px] rounded-full bg-[#1f6f8b]" />
-              <span className="text-[13.5px] text-[#43434f] tracking-[-0.006em]">
-                Trailer tự động
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={autoPlayTrailer}
-                aria-label="Tự động phát Trailer 30s"
-                onClick={() => onToggleAutoPlayTrailer(!autoPlayTrailer)}
-                className={`ml-auto w-[36px] h-[20px] rounded-full border-0 relative cursor-pointer transition-colors duration-200 shadow-[inset_0_1px_2px_rgba(20,20,32,0.16)] ${
-                  autoPlayTrailer ? 'bg-[#1f6f8b]' : 'bg-[rgba(20,20,32,0.22)]'
-                }`}
-              >
-                <span
-                  className={`block absolute top-[2px] w-[16px] h-[16px] rounded-full bg-[#fdfdfe] shadow-[0_1px_2px_rgba(20,20,32,0.28)] transition-all duration-200 ${
-                    autoPlayTrailer ? 'left-[18px]' : 'left-[2px]'
-                  }`}
-                />
-              </button>
-            </div>
           </nav>
         </div>
 
@@ -611,24 +583,6 @@ export default function AccountSettingsModal({
                       />
                     </div>
 
-                    <div>
-                      <span className="block text-[12px] text-[#9a9aa5] mb-[6px]">
-                        Key dùng thử nhanh:
-                      </span>
-                      <div className="flex flex-wrap gap-[8px]">
-                        {SAMPLE_KEYS.map((k) => (
-                          <button
-                            key={k}
-                            type="button"
-                            onClick={() => setLicenseInput(k)}
-                            className="px-[9px] py-[4px] rounded-[5px] border border-[#e4e4ea] bg-[#f1f1f4] font-mono text-[12px] text-[#43434f] cursor-pointer hover:border-[#1f6f8b] hover:text-[#16161c]"
-                          >
-                            {k}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
                     <button
                       type="submit"
                       className="h-[34px] px-[14px] rounded-[8px] border-0 bg-[#1f6f8b] text-[13px] font-medium text-white cursor-pointer hover:bg-[#175a72]"
@@ -670,28 +624,6 @@ export default function AccountSettingsModal({
                     Lưu hồ sơ
                   </button>
                 </form>
-              )}
-
-              {/* TAB: Trải nghiệm */}
-              {activeTab === 'experience' && (
-                <div className="border border-[#e4e4ea] rounded-[8px] p-[16px]">
-                  <label className="flex items-center justify-between gap-[16px] cursor-pointer">
-                    <div>
-                      <div className="text-[13.5px] font-semibold text-[#16161c]">
-                        Tự động phát Trailer 30s trên Hero
-                      </div>
-                      <div className="text-[12.5px] text-[#75757f] mt-[2px]">
-                        Tự phát đoạn xem trước 30 giây tắt tiếng khi chọn phim.
-                      </div>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={autoPlayTrailer}
-                      onChange={(e) => onToggleAutoPlayTrailer(e.target.checked)}
-                      className="accent-[#1f6f8b] w-[16px] h-[16px] cursor-pointer"
-                    />
-                  </label>
-                </div>
               )}
 
               {/* TAB: Bảo mật */}
