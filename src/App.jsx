@@ -308,9 +308,19 @@ export default function App() {
     document.getElementById('media-rail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handleGoHome = () => {
+    setActiveNav('all');
+    setCatalogFilter('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavChange = (navId) => {
     setActiveNav(navId);
     setCatalogFilter(navId);
+    if (navId === 'all') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -362,6 +372,7 @@ export default function App() {
       <TopBar
         activeNav={activeNav}
         onSelectNav={handleNavChange}
+        onGoHome={handleGoHome}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
         userProfile={currentProfile}

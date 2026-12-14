@@ -6,6 +6,7 @@ import { ProfileAvatar } from './ProfileGate';
 export default function TopBar({
   activeNav,
   onSelectNav,
+  onGoHome,
   onOpenDrawer,
   onOpenSearch,
   userProfile,
@@ -26,14 +27,20 @@ export default function TopBar({
         <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
       </button>
 
-      {/* Left-aligned animated LUMIFLIX brandmark */}
+      {/* Left-aligned animated LUMIFLIX brandmark (clicks to go Home) */}
       <a
         href="#top"
+        aria-label="Về trang chủ LUMIFLIX"
+        title="Trang chủ"
         onClick={(e) => {
           e.preventDefault();
-          onSelectNav('all');
+          if (onGoHome) {
+            onGoHome();
+          } else {
+            onSelectNav('all');
+          }
         }}
-        className="shrink-0 flex items-center"
+        className="shrink-0 flex items-center cursor-pointer"
       >
         <LumiflixLogo size="md" />
       </a>
