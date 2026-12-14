@@ -125,11 +125,9 @@ export default function AccountSettingsModal({
 
   // Billing & Key state (never pre-fill already-used key)
   const [licenseInput, setLicenseInput] = useState('');
-  const [paymentLabel, setPaymentLabel] = useState(userProfile?.paymentMethod || '');
   const [checkoutPlan, setCheckoutPlan] = useState(null); // null | 'Pro' | 'Studio'
-  const [checkoutMethod, setCheckoutMethod] = useState('MoMo •••• 9901');
-  const [editingPayment, setEditingPayment] = useState(false);
-  const [cardInput, setCardInput] = useState('');
+  const [transferOrderId, setTransferOrderId] = useState('');
+  const [copiedTransfer, setCopiedTransfer] = useState(false);
 
   // Security & HWID devices state
   const [currentPw, setCurrentPw] = useState('');
@@ -221,10 +219,16 @@ export default function AccountSettingsModal({
     setFeedback({ type: 'success', text: 'Đã lưu đầy đủ thông tin hồ sơ tài khoản.' });
   };
 
+  const handleOpenCheckout = (planId) => {
+    setCheckoutPlan(planId);
+    setTransferOrderId(`LF${Math.floor(100000 + Math.random() * 900000)}`);
+    setCopiedTransfer(false);
+  };
+
   const handleConfirmCheckout = (e) => {
     e.preventDefault();
     if (!checkoutPlan) return;
-    const methodToUse = paymentLabel || checkoutMethod;
+    const methodToUse = `VietQR · ${transferOrderId}`;
     const res = purchaseSubscriptionPlan({
       email: userProfile?.email,
       plan: checkoutPlan,
@@ -235,7 +239,6 @@ export default function AccountSettingsModal({
       setFeedback({ type: 'error', text: res.error });
       return;
     }
-    setPaymentLabel(res.paymentMethod);
     setCheckoutPlan(null);
     onUpdateUser({
       ...userProfile,
@@ -246,7 +249,7 @@ export default function AccountSettingsModal({
     });
     setFeedback({
       type: 'success',
-      text: `Thanh toán thành công (${res.invoice.amount})! Tài khoản đang sử dụng gói ${res.plan}.`,
+      text: `Đã xác nhận chuyển khoản (${res.invoice.amount})! Tài khoản đang sử dụng gói ${res.plan}.`,
     });
   };
 
@@ -260,20 +263,14 @@ export default function AccountSettingsModal({
     setFeedback({ type: 'success', text: `Đã gỡ thiết bị (${hwid}).` });
   };
 
-  const handleSavePayment = (e) => {
-    e.preventDefault();
-    const digits = cardInput.replace(/\D/g, '');
-    if (digits.length < 4) {
-      setFeedback({ type: 'error', text: 'Vui lòng nhập ít nhất 4 số cuối thẻ.' });
-      return;
+  const handleCopyTransferMemo = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedTransfer(true);
+      setTimeout(() => setCopiedTransfer(false), 1800);
+    } catch {
+      // Ignore clipboard errors
     }
-    const last4 = digits.slice(-4);
-    const nextLabel = `Mastercard •••• ${last4}`;
-    setPaymentLabel(nextLabel);
-    setCardInput('');
-    setEditingPayment(false);
-    onUpdateUser({ ...userProfile, paymentMethod: nextLabel });
-    setFeedback({ type: 'success', text: `Đã cập nhật phương thức thanh toán (${nextLabel}).` });
   };
 
   const handleActivateKey = (e) => {
@@ -597,7 +594,7 @@ export default function AccountSettingsModal({
                             ) : canUpgrade ? (
                               <button
                                 type="button"
-                                onClick={() => setCheckoutPlan(plan.id)}
+                                onClick={() => handleOpenCheckout(plan.id)}
                                 className="w-full h-[32px] rounded-[6px] text-[12.5px] font-semibold border-0 bg-[#e50914] text-white cursor-pointer hover:bg-[#c11119] transition-colors"
                               >
                                 Nạp gói {plan.name}
@@ -612,47 +609,82 @@ export default function AccountSettingsModal({
                       })}
                     </div>
 
-                    {/* Checkout confirmation form when upgrading */}
+                    {/* VietQR Transfer Checkout Box (No Visa/Card) */}
                     {checkoutPlan && (
                       <form
                         onSubmit={handleConfirmCheckout}
-                        className="mt-[14px] rounded-[8px] border border-[#e50914]/45 bg-[#14151c] p-[16px] space-y-[12px]"
+                        className="mt-[14px] rounded-[10px] border border-[#e50914]/45 bg-[#14151c] p-[18px] space-y-[14px]"
                       >
-                        <div className="flex items-center justify-between">
-                          <div className="text-[14px] font-semibold text-white">
-                            Thanh toán nâng cấp gói {checkoutPlan} ({yearlyBilling ? PLAN_SPECS[checkoutPlan].yearlyLabel : PLAN_SPECS[checkoutPlan].monthlyLabel})
+                        <div className="flex items-center justify-between gap-[10px]">
+                          <div>
+                            <div className="text-[14px] font-bold text-white">
+                              Quét mã QR chuyển khoản · Gói {checkoutPlan}
+                            </div>
+                            <div className="text-[12px] text-[#9a9aa5] mt-[2px]">
+                              Chuyển khoản đúng nội dung bên dưới để kích hoạt gói tự động (không hỗ trợ thẻ Visa/Mastercard)
+                            </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => setCheckoutPlan(null)}
-                            className="bg-transparent border-0 text-[12px] text-[#9a9aa5] hover:text-white cursor-pointer"
+                            className="bg-transparent border-0 text-[12px] text-[#9a9aa5] hover:text-white cursor-pointer shrink-0"
                           >
-                            Hủy
+                            Đóng
                           </button>
                         </div>
 
-                        <div>
-                          <label htmlFor="checkout-method" className="block text-[12px] text-[#9a9aa5] mb-[6px]">
-                            Chọn phương thức thanh toán
-                          </label>
-                          <select
-                            id="checkout-method"
-                            value={paymentLabel || checkoutMethod}
-                            onChange={(e) => setCheckoutMethod(e.target.value)}
-                            className={inputClass}
-                          >
-                            {paymentLabel && <option value={paymentLabel}>{paymentLabel}</option>}
-                            <option value="MoMo •••• 9901">Ví MoMo •••• 9901</option>
-                            <option value="ZaloPay •••• 3120">Ví ZaloPay •••• 3120</option>
-                            <option value="VietQR Chuyển khoản">Chuyển khoản VietQR</option>
-                          </select>
+                        <div className="flex flex-col sm:flex-row items-center gap-[16px] rounded-[8px] border border-white/10 bg-[#0c0d12] p-[14px]">
+                          {/* Crisp QR Code Block */}
+                          <div className="w-[132px] h-[132px] shrink-0 rounded-[8px] bg-white p-[8px] flex items-center justify-center">
+                            <svg viewBox="0 0 33 33" className="w-full h-full" aria-label="Mã QR thanh toán VietQR">
+                              <rect width="33" height="33" fill="#fff" />
+                              <path
+                                d="M2 2h9v9H2V2zm2 2v5h5V4H4zm2 2h1v1H6V6zM22 2h9v9h-9V2zm2 2v5h5V4h-5zm2 2h1v1h-1V6zM2 22h9v9H2v-9zm2 2v5h5v-5H4zm2 2h1v1H6v-1zM13 2h2v3h-2V2zm4 0h3v2h-3V2zm-4 5h4v2h-4V7zm6 2h2v4h-2V9zm-4 3h3v2h-3v-2zM2 13h3v2H2v-2zm5 0h4v3H7v-3zm6 2h2v4h-2v-4zm4 1h4v2h-4v-2zm6-2h3v3h-3v-3zm5 0h3v2h-3v-2zM13 21h3v2h-3v-2zm5 0h2v4h-2v-4zm4 2h3v2h-3v-2zm5-2h4v3h-4v-3zm-9 5h3v3h-3v-3zm5 1h4v2h-4v-2zm-10 2h3v2h-3v-2zm15 0h3v2h-3v-2z"
+                                fill="#111"
+                              />
+                            </svg>
+                          </div>
+
+                          <div className="flex-1 w-full space-y-[7px] text-[13px]">
+                            <div className="flex items-center justify-between gap-[8px]">
+                              <span className="text-[#9a9aa5]">Ngân hàng</span>
+                              <span className="font-semibold text-white">MB Bank · VietQR</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-[8px]">
+                              <span className="text-[#9a9aa5]">Số tài khoản</span>
+                              <span className="font-mono font-semibold text-white">0909 888 668</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-[8px]">
+                              <span className="text-[#9a9aa5]">Chủ tài khoản</span>
+                              <span className="font-semibold text-white">LUMIFLIX MEDIA</span>
+                            </div>
+                            <div className="flex items-center justify-between gap-[8px]">
+                              <span className="text-[#9a9aa5]">Số tiền</span>
+                              <span className="font-bold text-[#ff6b6b]">
+                                {yearlyBilling ? PLAN_SPECS[checkoutPlan].yearlyLabel : PLAN_SPECS[checkoutPlan].monthlyLabel}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between gap-[8px] pt-[4px] border-t border-white/10">
+                              <span className="text-[#9a9aa5]">Nội dung CK</span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyTransferMemo(`LUMIFLIX ${checkoutPlan.toUpperCase()} ${transferOrderId}`)}
+                                className="inline-flex items-center gap-[6px] px-[8px] py-[3px] rounded-[5px] border border-white/15 bg-white/8 font-mono text-[12px] font-bold text-[#7dd3fc] cursor-pointer hover:border-[#7dd3fc]"
+                              >
+                                <span>{`LUMIFLIX ${checkoutPlan.toUpperCase()} ${transferOrderId}`}</span>
+                                <span className="text-[10.5px] font-sans font-normal text-white/80">
+                                  {copiedTransfer ? '✓ Đã copy' : 'Copy'}
+                                </span>
+                              </button>
+                            </div>
+                          </div>
                         </div>
 
                         <button
                           type="submit"
                           className="h-[36px] px-[18px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-bold text-white cursor-pointer hover:bg-[#c11119]"
                         >
-                          Xác nhận thanh toán &amp; Kích hoạt {checkoutPlan}
+                          Tôi đã chuyển khoản · Kích hoạt gói {checkoutPlan}
                         </button>
                       </form>
                     )}
@@ -690,47 +722,22 @@ export default function AccountSettingsModal({
                     </div>
                   </section>
 
-                  {/* Payment Method & Invoices */}
+                  {/* Lịch sử nạp gói & Hóa đơn (Không dùng Visa/thẻ) */}
                   <section>
                     <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
-                      Phương thức thanh toán &amp; Hóa đơn
+                      Lịch sử nạp gói &amp; Hóa đơn
                     </h2>
-                    <div className="mt-[12px] border border-white/10 rounded-[8px] bg-[#14151c] p-[14px] space-y-[12px]">
-                      <div className="flex flex-wrap items-center justify-between gap-[10px]">
-                        <div className="flex items-center gap-[10px]">
-                          <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
-                          <span className="text-[13px] font-medium text-white">
-                            {paymentLabel || 'Chưa liên kết thẻ'}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setEditingPayment((v) => !v)}
-                          className={zBtnClass}
-                        >
-                          {editingPayment ? 'Đóng' : 'Thêm / Đổi thẻ'}
-                        </button>
+                    <div className="mt-[12px] border border-white/10 rounded-[8px] bg-[#14151c] p-[14px] space-y-[10px]">
+                      <div className="flex items-center gap-[10px] text-[13px] text-[#b0aeaa]">
+                        <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
+                        <span>Chỉ hỗ trợ chuyển khoản VietQR / Mã kích hoạt (không hỗ trợ thẻ Visa/Mastercard)</span>
                       </div>
 
-                      {editingPayment && (
-                        <form onSubmit={handleSavePayment} className="flex gap-[8px] pt-[6px]">
-                          <input
-                            type="text"
-                            value={cardInput}
-                            onChange={(e) => setCardInput(e.target.value)}
-                            placeholder="Nhập 4–16 số thẻ"
-                            className={inputClass}
-                          />
-                          <button
-                            type="submit"
-                            className="h-[38px] px-[14px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white shrink-0 cursor-pointer hover:bg-[#c11119]"
-                          >
-                            Lưu thẻ
-                          </button>
-                        </form>
-                      )}
-
-                      {(userProfile?.invoices || []).length > 0 && (
+                      {(userProfile?.invoices || []).length === 0 ? (
+                        <p className="text-[12.5px] text-[#7d7b78] m-0 pt-[6px] border-t border-white/8">
+                          Chưa có giao dịch nạp gói nào.
+                        </p>
+                      ) : (
                         <div className="pt-[10px] border-t border-white/8 text-[12.5px] space-y-[4px]">
                           {userProfile.invoices.map((inv) => (
                             <div key={inv.id} className="flex items-center justify-between py-[4px] text-[#b0aeaa]">
