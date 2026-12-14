@@ -11,7 +11,7 @@ import ProfileGate from './components/ProfileGate';
 import AccountSettingsModal from './components/AccountSettingsModal';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
-import { getInitialFromName, recordBandwidthUsage } from './utils/authStorage';
+import { getInitialFromName, getPlanSpec, recordBandwidthUsage } from './utils/authStorage';
 import {
   getWatchHistory,
   recordWatchProgress,
