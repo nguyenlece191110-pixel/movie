@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import MovieAvatar from './MovieAvatar';
-import { parseStreamUrl } from '../utils/streamParser';
+import { useHlsPreview } from '../utils/useHlsPreview';
 
-const HOVER_DELAY_MS = 350;
+const HOVER_DELAY_MS = 220;
 
 export default function HoverPreviewCard({
   movie,
@@ -12,18 +12,14 @@ export default function HoverPreviewCard({
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const [previewActive, setPreviewActive] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [previewFailed, setPreviewFailed] = useState(false);
 
   const hoverTimerRef = useRef(null);
   const videoRef = useRef(null);
-  const hlsRef = useRef(null);
 
   const displayTitle = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
   const streamUrl = movie.streamUrl || movie.episodes?.[0]?.streamUrl || '';
 
-  // Debounce hover so fast mouse sweeps don't spawn unnecessary HLS streams
   useEffect(() => {
     if (!isHovered) {
       if (hoverTimerRef.current) {
@@ -31,8 +27,6 @@ export default function HoverPreviewCard({
         hoverTimerRef.current = null;
       }
       setPreviewActive(false);
-      setIsPlaying(false);
-      setPreviewFailed(false);
       return;
     }
 
@@ -50,123 +44,18 @@ export default function HoverPreviewCard({
     };
   }, [isHovered, streamUrl]);
 
-  // Attach muted HLS / direct video stream when preview becomes active
-  useEffect(() => {
-    if (!previewActive || !streamUrl || !videoRef.current) return;
-
-    const video = videoRef.current;
-    const parsed = parseStreamUrl(streamUrl);
-    if (!parsed?.ok || parsed.mode === 'iframe') {
-      setPreviewFailed(true);
-      return;
-    }
-
-    let cancelled = false;
-    video.muted = isMuted;
-
-    const trySeekAndPlay = () => {
-      if (cancelled) return;
-      try {
-        if (video.duration && Number.isFinite(video.duration) && video.duration > 30) {
-          video.currentTime = Math.min(12, video.duration * 0.08);
-        }
-      } catch {
-        // Ignore seek errors on live/unbuffered streams
-      }
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (!cancelled) setPreviewFailed(true);
-        });
-      }
-    };
-
-    const handlePlaying = () => {
-      if (!cancelled) setIsPlaying(true);
-    };
-
-    const handleError = () => {
-      if (!cancelled) setPreviewFailed(true);
-    };
-
-    video.addEventListener('playing', handlePlaying);
-    video.addEventListener('error', handleError);
-
-    if (parsed.mode === 'hls') {
-      if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = parsed.url;
-        video.addEventListener('loadedmetadata', trySeekAndPlay, { once: true });
-      } else {
-        import('hls.js')
-          .then(({ default: Hls }) => {
-            if (cancelled || !videoRef.current) return;
-            if (!Hls.isSupported()) {
-              setPreviewFailed(true);
-              return;
-            }
-            const hls = new Hls({
-              enableWorker: true,
-              lowLatencyMode: false,
-              maxBufferLength: 10,
-              maxMaxBufferLength: 20,
-            });
-            hlsRef.current = hls;
-            hls.loadSource(parsed.url);
-            hls.attachMedia(video);
-            hls.on(Hls.Events.MANIFEST_PARSED, () => {
-              // Start with lowest/medium quality for snappy hover preview
-              if (hls.levels?.length > 1) {
-                hls.currentLevel = 0;
-              }
-              trySeekAndPlay();
-            });
-            hls.on(Hls.Events.ERROR, (_event, data) => {
-              if (data?.fatal && !cancelled) {
-                setPreviewFailed(true);
-              }
-            });
-          })
-          .catch(() => {
-            if (!cancelled) setPreviewFailed(true);
-          });
-      }
-    } else {
-      video.src = parsed.url;
-      video.addEventListener('loadedmetadata', trySeekAndPlay, { once: true });
-    }
-
-    return () => {
-      cancelled = true;
-      video.removeEventListener('playing', handlePlaying);
-      video.removeEventListener('error', handleError);
-      if (hlsRef.current) {
-        try {
-          hlsRef.current.destroy();
-        } catch {
-          // Ignore destroy errors
-        }
-        hlsRef.current = null;
-      }
-      try {
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-      } catch {
-        // Ignore cleanup errors
-      }
-    };
-  }, [previewActive, streamUrl]);
-
-  // Keep video element mute state in sync
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = isMuted;
-    }
-  }, [isMuted]);
+  const { isPlaying, failed: previewFailed } = useHlsPreview({
+    videoRef,
+    streamUrl,
+    active: previewActive,
+    isMuted,
+    seekOffsetSeconds: 25,
+    preferLowQuality: true,
+  });
 
   return (
     <article
-      className="media-card group relative transition-[z-index] hover:z-30 focus-within:z-30"
+      className="media-card group relative transition-transform duration-300 ease-cinema hover:-translate-y-[6px] hover:scale-[1.03] hover:z-30 focus-within:z-30"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -176,7 +65,7 @@ export default function HoverPreviewCard({
         className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
       >
         <div
-          className={`relative aspect-[2/3] rounded-[6px] overflow-hidden bg-[#141414] border transition-all duration-300 ease-cinema origin-center shadow-[0_10px_28px_-12px_rgba(0,0,0,0.8)] group-hover:scale-[1.05] group-hover:-translate-y-[6px] group-hover:shadow-[0_24px_50px_-14px_rgba(0,0,0,0.92)] ${
+          className={`relative aspect-[2/3] rounded-[6px] overflow-hidden bg-[#141414] border transition-all duration-300 ease-cinema shadow-[0_10px_28px_-12px_rgba(0,0,0,0.8)] group-hover:shadow-[0_24px_50px_-14px_rgba(0,0,0,0.92)] ${
             isCurrent
               ? 'border-[#e50914]/90 ring-1 ring-[#e50914]/70'
               : 'border-white/8 group-hover:border-white/25'
@@ -190,7 +79,7 @@ export default function HoverPreviewCard({
             posterTheme={movie.posterTheme}
           />
 
-          {/* Auto-playing muted video preview on hover */}
+          {/* Auto-playing muted trailer preview on hover */}
           {previewActive && !previewFailed && (
             <video
               ref={videoRef}
@@ -222,30 +111,30 @@ export default function HoverPreviewCard({
           </span>
 
           {/* Currently viewing indicator */}
-          {isCurrent && (
+          {isCurrent && !isPlaying && (
             <span className="absolute bottom-[8px] left-[8px] z-[2] px-[7px] py-[2px] rounded-[3px] bg-[#e50914] text-white text-[10px] font-bold tracking-[0.06em] uppercase shadow">
               Đang xem
             </span>
           )}
 
-          {/* Live preview loading pill */}
+          {/* Loading trailer indicator */}
           {previewActive && !isPlaying && !previewFailed && (
-            <span className="absolute bottom-[8px] right-[8px] z-[2] px-[7px] py-[2px] rounded-[3px] bg-black/75 backdrop-blur-sm border border-white/15 text-[10px] font-medium text-white/85 flex items-center gap-[5px]">
+            <span className="absolute bottom-[8px] right-[8px] z-[2] px-[7px] py-[2px] rounded-[3px] bg-black/75 backdrop-blur-sm border border-white/15 text-[10px] font-medium text-white/90 flex items-center gap-[5px]">
               <span className="w-[6px] h-[6px] rounded-full bg-[#e50914] animate-pulse" />
-              Preview
+              Đang phát...
             </span>
           )}
 
           {/* Live indicator when video is actively playing */}
           {isPlaying && (
-            <span className="absolute bottom-[8px] left-[8px] z-[2] px-[6px] py-[2px] rounded-[3px] bg-black/70 backdrop-blur-sm border border-white/15 text-[9.5px] font-semibold tracking-[0.05em] uppercase text-white/90 flex items-center gap-[4px]">
+            <span className="absolute bottom-[8px] left-[8px] z-[2] px-[6px] py-[2px] rounded-[3px] bg-black/75 backdrop-blur-sm border border-white/15 text-[9.5px] font-semibold tracking-[0.05em] uppercase text-white/95 flex items-center gap-[4px]">
               <span className="w-[5px] h-[5px] rounded-full bg-[#e50914]" />
-              Đang phát
+              Trailer
             </span>
           )}
         </div>
 
-        {/* Clean balanced metadata block below poster */}
+        {/* Clean metadata block — scales together with poster so it never clips */}
         <div className="pt-[10px] px-[2px]">
           <h3
             title={displayTitle}
@@ -263,7 +152,7 @@ export default function HoverPreviewCard({
         </div>
       </button>
 
-      {/* Center Play Button (shown when not yet playing preview) */}
+      {/* Center Play Button (shown before preview video starts) */}
       {!isPlaying && (
         <button
           type="button"
@@ -273,7 +162,7 @@ export default function HoverPreviewCard({
           }}
           aria-label={`Phát ngay ${movie.seriesName}`}
           title="Phát ngay"
-          className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[4] w-[46px] h-[46px] rounded-full border border-white/85 bg-black/65 backdrop-blur-sm text-white flex items-center justify-center cursor-pointer opacity-0 pointer-events-none scale-90 transition-all duration-200 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 focus:opacity-100 focus:pointer-events-auto hover:bg-[#e50914] hover:border-[#e50914]"
+          className="absolute top-[39%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[4] w-[46px] h-[46px] rounded-full border border-white/85 bg-black/65 backdrop-blur-sm text-white flex items-center justify-center cursor-pointer opacity-0 pointer-events-none scale-90 transition-all duration-200 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 focus:opacity-100 focus:pointer-events-auto hover:bg-[#e50914] hover:border-[#e50914]"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7 4.6 19 12 7 19.4z" />
@@ -281,9 +170,9 @@ export default function HoverPreviewCard({
         </button>
       )}
 
-      {/* Preview action buttons (Mute / Full Play) while preview is active */}
+      {/* Preview action buttons (Mute / Full Play) while trailer is playing */}
       {isPlaying && (
-        <div className="absolute bottom-[56px] right-[8px] z-[4] flex items-center gap-[6px]">
+        <div className="absolute bottom-[58px] right-[8px] z-[4] flex items-center gap-[6px]">
           <button
             type="button"
             onClick={(e) => {
