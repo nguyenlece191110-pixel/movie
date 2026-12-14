@@ -1,10 +1,8 @@
 import React from 'react';
-import ArtworkPoster from './ArtworkPoster';
 import MovieAvatar from './MovieAvatar';
 
 const TABS = [
-  { id: 'extras', label: 'Extras' },
-  { id: 'episodes', label: 'Episodes' },
+  { id: 'episodes', label: 'Tập phim' },
   { id: 'links', label: 'Link đã dán' },
 ];
 
@@ -12,17 +10,14 @@ export default function MediaRail({
   activeTab,
   onTabChange,
   items,
+  fallbackPoster = '',
   onPlayItem,
   onRemoveCustomLink,
   onOpenPasteModal,
   savedCount,
 }) {
   const activeHeading =
-    activeTab === 'extras'
-      ? 'Extras'
-      : activeTab === 'episodes'
-        ? 'Episodes'
-        : 'Link đã dán';
+    activeTab === 'episodes' ? 'Tập phim' : 'Link đã dán';
 
   return (
     <section
@@ -106,15 +101,11 @@ export default function MediaRail({
                 className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
               >
                 <div className="media-card-shot card-shadow relative aspect-[16/9] rounded-[5px] overflow-hidden bg-[var(--surface-2)] transition-transform duration-[450ms] ease-cinema group-hover:-translate-y-[4px]">
-                  {item.posterUrl ? (
-                    <MovieAvatar
-                      title={item.title}
-                      posterUrl={item.posterUrl}
-                      compact
-                    />
-                  ) : (
-                    <ArtworkPoster variant={item.artworkVariant || 'card-custom-link'} />
-                  )}
+                  <MovieAvatar
+                    title={item.title}
+                    posterUrl={item.posterUrl || fallbackPoster}
+                    compact
+                  />
 
                   {/* Subtle center play glyph on hover */}
                   <div className="absolute inset-0 z-[1] flex items-center justify-center bg-[rgba(6,6,8,0.18)] opacity-0 transition-opacity duration-300 ease-cinema group-hover:opacity-100">

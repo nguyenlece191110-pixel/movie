@@ -6,7 +6,7 @@ import MovieCatalogGrid from './components/MovieCatalogGrid';
 import PasteLinkModal from './components/PasteLinkModal';
 import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
-import { EXTRAS_ITEMS, MOVIES_CATALOG } from './data/catalog';
+import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
@@ -27,7 +27,7 @@ export default function App() {
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
   const [activeNav, setActiveNav] = useState('all');
   const [catalogFilter, setCatalogFilter] = useState('all');
-  const [activeRailTab, setActiveRailTab] = useState('extras');
+  const [activeRailTab, setActiveRailTab] = useState('episodes');
   const [customLinks, setCustomLinks] = useState(() => readStorage(STORAGE_LINKS_KEY, []));
   const [watchlistIds, setWatchlistIds] = useState(() => readStorage(STORAGE_WATCHLIST_KEY, []));
 
@@ -136,9 +136,8 @@ export default function App() {
   }, [catalogFilter]);
 
   const railItems = useMemo(() => {
-    if (activeRailTab === 'episodes') return selectedMovie.episodes || [];
     if (activeRailTab === 'links') return customLinks;
-    return EXTRAS_ITEMS;
+    return selectedMovie.episodes || [];
   }, [activeRailTab, customLinks, selectedMovie]);
 
   const allSearchable = useMemo(() => {
@@ -154,7 +153,7 @@ export default function App() {
       isCatalogMovie: true,
       movieRef: movie,
     }));
-    return [...customLinks, ...catalogEntries, ...EXTRAS_ITEMS];
+    return [...customLinks, ...catalogEntries];
   }, [customLinks]);
 
   const searchResults = useMemo(() => {
@@ -324,6 +323,7 @@ export default function App() {
           activeTab={activeRailTab}
           onTabChange={setActiveRailTab}
           items={railItems}
+          fallbackPoster={selectedMovie.backdropUrl || selectedMovie.posterUrl}
           onPlayItem={handlePlayRailItem}
           onRemoveCustomLink={handleRemoveCustomLink}
           onOpenPasteModal={() => setIsPasteModalOpen(true)}
