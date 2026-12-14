@@ -111,10 +111,13 @@ describe('authStorage security', () => {
     expect(pwRes.ok).toBe(true);
   });
 
-  it('enforces HWID device limit and bandwidth quota per plan', async () => {
+  it('enforces HWID device limit, 720p Free quality cap, and bandwidth quota per plan', async () => {
     expect(PLAN_SPECS.Free.maxDevices).toBe(1);
+    expect(PLAN_SPECS.Free.maxQualityHeight).toBe(720);
     expect(PLAN_SPECS.Pro.maxDevices).toBe(4);
+    expect(PLAN_SPECS.Pro.maxQualityHeight).toBeNull();
     expect(PLAN_SPECS.Studio.maxDevices).toBe(6);
+    expect(PLAN_SPECS.Studio.maxQualityHeight).toBeNull();
     expect(PLAN_SPECS.Studio.unlimitedBandwidth).toBe(true);
 
     await registerAccount({

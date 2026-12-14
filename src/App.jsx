@@ -493,6 +493,8 @@ export default function App() {
             playlist={activePlaylist}
             onSelectItem={setActivePlayerItem}
             onProgressUpdate={handlePlayerProgress}
+            maxQualityHeight={getPlanSpec(userAccount?.plan || 'Free').maxQualityHeight}
+            planName={userAccount?.plan || 'Free'}
             onClose={() => setActivePlayerItem(null)}
           />
         </Suspense>

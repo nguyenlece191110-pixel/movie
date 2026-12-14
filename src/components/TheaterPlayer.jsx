@@ -33,7 +33,15 @@ function saveProgress(url, time, duration) {
   }
 }
 
-export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClose, onProgressUpdate }) {
+export default function TheaterPlayer({
+  item,
+  playlist = [],
+  onSelectItem,
+  onClose,
+  onProgressUpdate,
+  maxQualityHeight = null,
+  planName = 'Free',
+}) {
   const onProgressUpdateRef = useRef(onProgressUpdate);
   onProgressUpdateRef.current = onProgressUpdate;
   const lastReportedRef = useRef(0);
@@ -140,7 +148,29 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
         hls.attachMedia(video);
 
         hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-          setLevels(data.levels || []);
+          const parsedLevels = data.levels || [];
+          setLevels(parsedLevels);
+          if (maxQualityHeight && parsedLevels.length > 0) {
+            let capIdx = -1;
+            parsedLevels.forEach((lvl, idx) => {
+              if ((lvl.height || 0) <= maxQualityHeight) {
+                if (capIdx === -1 || (lvl.height || 0) >= (parsedLevels[capIdx]?.height || 0)) {
+                  capIdx = idx;
+                }
+              }
+            });
+            if (capIdx === -1) {
+              // Fallback to lowest available level if stream has no <=720p variant
+              capIdx = parsedLevels.reduce(
+                (minIdx, lvl, idx) =>
+                  (lvl.height || Infinity) < (parsedLevels[minIdx]?.height || Infinity) ? idx : minIdx,
+                0
+              );
+            }
+            hls.autoLevelCapping = capIdx;
+            hls.currentLevel = -1;
+            setSelectedLevel(-1);
+          }
           setStatus('ready');
           if (resumeAt > 5) {
             video.currentTime = resumeAt;
@@ -335,6 +365,9 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
   };
 
   const handleQualitySelect = (levelIdx) => {
+    if (levelIdx !== -1 && maxQualityHeight && (levels[levelIdx]?.height || 0) > maxQualityHeight) {
+      return;
+    }
     setSelectedLevel(levelIdx);
     if (hlsRef.current) {
       hlsRef.current.currentLevel = levelIdx;
@@ -902,16 +935,24 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
 
               {/* Popover: Quality */}
               {openMenu === 'quality' && (
-                <div className="absolute right-0 bottom-[52px] w-[220px] rounded-[6px] border border-white/12 bg-[rgba(20,20,20,0.95)] backdrop-blur-md p-[8px] card-shadow z-40">
+                <div className="absolute right-0 bottom-[52px] w-[240px] rounded-[6px] border border-white/12 bg-[rgba(20,20,20,0.95)] backdrop-blur-md p-[8px] card-shadow z-40">
                   <div className="px-[10px] py-[6px] flex items-center justify-between text-[11px] font-bold tracking-[0.08em] uppercase text-white/50">
                     <span>Chất lượng phim</span>
                     <span className="normal-case tracking-normal text-white/80 font-medium">
-                      {levels.length > 0 ? activeQualityLabel : 'HD'}
+                      {levels.length > 0 ? activeQualityLabel : maxQualityHeight ? `${maxQualityHeight}p` : 'HD'}
                     </span>
                   </div>
+                  {maxQualityHeight && (
+                    <div className="mx-[6px] mb-[6px] px-[8px] py-[5px] rounded-[4px] bg-white/[0.06] border border-white/10 text-[11px] text-white/75 flex items-center justify-between">
+                      <span>Gói {planName}</span>
+                      <span className="font-semibold text-[#ff7b82]">Tối đa {maxQualityHeight}p</span>
+                    </div>
+                  )}
                   {levels.length === 0 ? (
                     <div className="px-[10px] py-[8px] text-[12.5px] text-white/75">
-                      Nguồn phát trực tiếp (1 độ phân giải gốc)
+                      {maxQualityHeight
+                        ? `Giới hạn tối đa ${maxQualityHeight}p (Gói ${planName})`
+                        : 'Nguồn phát trực tiếp (1 độ phân giải gốc)'}
                     </div>
                   ) : (
                     <div className="space-y-[2px]">
@@ -926,31 +967,48 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                       >
                         <span>Tự động (Auto)</span>
                         {activeAutoHeight && (
-                          <span className="text-[11px] text-white/55">{activeAutoHeight}p</span>
+                          <span className="text-[11px] text-white/55">
+                            {maxQualityHeight && activeAutoHeight > maxQualityHeight
+                              ? `${maxQualityHeight}p`
+                              : `${activeAutoHeight}p`}
+                          </span>
                         )}
                       </button>
                       {[...levels]
                         .map((lvl, idx) => ({ lvl, idx }))
                         .sort((a, b) => (b.lvl.height || 0) - (a.lvl.height || 0))
-                        .map(({ lvl, idx }) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => handleQualitySelect(idx)}
-                            className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border-0 text-[13px] cursor-pointer flex items-center justify-between tabular-nums transition-colors ${
-                              selectedLevel === idx
-                                ? 'bg-white/12 text-white font-semibold'
-                                : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white'
-                            }`}
-                          >
-                            <span>{lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`}</span>
-                            {lvl.height >= 1080 && (
-                              <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] bg-white/12 text-white">
-                                FHD
-                              </span>
-                            )}
-                          </button>
-                        ))}
+                        .map(({ lvl, idx }) => {
+                          const isLocked = Boolean(maxQualityHeight && (lvl.height || 0) > maxQualityHeight);
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              disabled={isLocked}
+                              onClick={() => handleQualitySelect(idx)}
+                              title={isLocked ? `Nâng cấp lên gói Pro để xem ${lvl.height}p` : undefined}
+                              className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border-0 text-[13px] flex items-center justify-between tabular-nums transition-colors ${
+                                isLocked
+                                  ? 'bg-transparent text-white/35 cursor-not-allowed'
+                                  : selectedLevel === idx
+                                    ? 'bg-white/12 text-white font-semibold cursor-pointer'
+                                    : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white cursor-pointer'
+                              }`}
+                            >
+                              <span>{lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`}</span>
+                              {isLocked ? (
+                                <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] bg-[#e50914]/25 border border-[#e50914]/40 text-[#ff868c]">
+                                  Pro
+                                </span>
+                              ) : (
+                                lvl.height >= 1080 && (
+                                  <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] bg-white/12 text-white">
+                                    FHD
+                                  </span>
+                                )
+                              )}
+                            </button>
+                          );
+                        })}
                     </div>
                   )}
                 </div>
