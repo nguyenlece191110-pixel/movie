@@ -329,21 +329,40 @@ export async function loginAccount({ email, password }) {
       name: match.name,
       email: match.email,
       initial: match.initial || getInitialFromName(match.name),
+      avatarColor: match.avatarColor || '#e50914',
+      phone: match.phone || '',
+      birthday: match.birthday || '',
+      country: match.country || 'Việt Nam',
+      language: match.language || 'Tiếng Việt',
+      bio: match.bio || '',
+      createdAt: match.createdAt || new Date().toISOString(),
       plan: match.plan || 'Free',
       licenseKey: match.licenseKey || '',
       renewalDate: match.renewalDate || '',
+      paymentMethod: match.paymentMethod || '',
     },
   };
 }
 
 /**
- * Update display name for a registered account.
+ * Update extended profile fields for an account.
  */
-export function updateUserProfile({ email, name }) {
+export function updateUserProfile({
+  email,
+  name,
+  phone = '',
+  birthday = '',
+  country = 'Việt Nam',
+  language = 'Tiếng Việt',
+  avatarColor = '#e50914',
+  bio = '',
+}) {
   const cleanName = sanitizeDisplayName(name);
   if (!cleanName || cleanName.length < 2) {
     return { ok: false, error: 'Tên hiển thị phải có ít nhất 2 ký tự.' };
   }
+  const cleanPhone = (phone || '').replace(/[^\d+\-\s()]/g, '').trim().slice(0, 20);
+  const cleanBio = sanitizeDisplayName(bio).slice(0, 120);
   const cleanEmail = (email || '').trim().toLowerCase();
   const accounts = readJson(ACCOUNTS_KEY, []);
   const idx = Array.isArray(accounts)
@@ -351,18 +370,60 @@ export function updateUserProfile({ email, name }) {
     : -1;
 
   const initial = getInitialFromName(cleanName);
+  const updatedFields = {
+    name: cleanName,
+    initial,
+    phone: cleanPhone,
+    birthday: (birthday || '').slice(0, 10),
+    country: country || 'Việt Nam',
+    language: language || 'Tiếng Việt',
+    avatarColor: avatarColor || '#e50914',
+    bio: cleanBio,
+  };
+
   if (idx >= 0) {
-    accounts[idx] = { ...accounts[idx], name: cleanName, initial };
+    accounts[idx] = { ...accounts[idx], ...updatedFields };
     writeJson(ACCOUNTS_KEY, accounts);
   }
 
   return {
     ok: true,
     user: {
-      name: cleanName,
       email: cleanEmail,
-      initial,
+      ...updatedFields,
     },
+  };
+}
+
+/**
+ * Switch subscription plan directly (Free / Pro / Studio).
+ */
+export function updateSubscriptionPlan({ email, plan, paymentMethod }) {
+  const allowed = ['Free', 'Pro', 'VIP', 'Studio'];
+  const nextPlan = allowed.includes(plan) ? plan : 'Free';
+  const renewalDate = nextPlan === 'Free' ? '' : '15/01/2027';
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  if (idx >= 0) {
+    accounts[idx] = {
+      ...accounts[idx],
+      plan: nextPlan,
+      renewalDate,
+      ...(paymentMethod !== undefined ? { paymentMethod } : {}),
+      ...(nextPlan === 'Free' ? { licenseKey: '' } : {}),
+    };
+    writeJson(ACCOUNTS_KEY, accounts);
+  }
+
+  return {
+    ok: true,
+    plan: nextPlan,
+    renewalDate,
+    ...(nextPlan === 'Free' ? { licenseKey: '' } : {}),
   };
 }
 

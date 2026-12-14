@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   activateLicenseKey,
   changeUserPassword,
+  evaluatePasswordStrength,
+  updateSubscriptionPlan,
   updateUserProfile,
 } from '../utils/authStorage';
 
@@ -15,8 +17,8 @@ const NAV_GROUPS = [
         label: 'Liên kết',
         icon: 'at',
         children: [
-          { id: 'emails', label: 'Email', icon: 'mail' },
-          { id: 'watchlist_info', label: 'Watchlist', icon: 'calendar' },
+          { id: 'emails', label: 'Thông báo Email', icon: 'mail' },
+          { id: 'watchlist_info', label: 'Dữ liệu & Lịch sử', icon: 'calendar' },
         ],
       },
     ],
@@ -26,16 +28,46 @@ const NAV_GROUPS = [
     items: [
       { id: 'billing', label: 'Gói & Thanh toán', icon: 'currency' },
       { id: 'key', label: 'Mã kích hoạt (Key)', icon: 'key', badge: 'New', dot: true },
-      { id: 'security', label: 'Bảo mật', icon: 'shield' },
+      { id: 'security', label: 'Bảo mật & Thiết bị', icon: 'shield' },
     ],
   },
   {
     title: 'Khác',
     items: [
-      { id: 'updates', label: 'Cập nhật', icon: 'sparkle' },
+      { id: 'updates', label: 'Nhật ký cập nhật', icon: 'sparkle' },
       { id: 'support', label: 'Hỗ trợ', icon: 'chat' },
       { id: 'logout', label: 'Đăng xuất', icon: 'logout' },
     ],
+  },
+];
+
+const AVATAR_COLORS = ['#e50914', '#1f6f8b', '#6366f1', '#10b981', '#f59e0b'];
+
+const PLANS = [
+  {
+    id: 'Free',
+    name: 'Free',
+    monthly: '0đ',
+    yearly: '0đ',
+    quality: 'HD 720p · 1 thiết bị',
+    bandwidth: '40 GB / tháng',
+  },
+  {
+    id: 'Pro',
+    name: 'Pro',
+    monthly: '79.000đ',
+    yearly: '790.000đ',
+    quality: '4K HDR · 4 thiết bị',
+    bandwidth: '100 GB / tháng',
+    popular: true,
+  },
+  {
+    id: 'Studio',
+    name: 'Studio',
+    monthly: '149.000đ',
+    yearly: '1.490.000đ',
+    quality: '4K Dolby · 6 thiết bị',
+    bandwidth: 'Không giới hạn',
   },
 ];
 
@@ -86,12 +118,6 @@ function SmallIcon({ name, size = 15 }) {
       return <svg {...p} width={14} height={14}><circle cx="10" cy="10" r="6.5" /><path d="M15.4 5.6A6.5 6.5 0 1 1 14 18.4" /></svg>;
     case 'arrowUp':
       return <svg {...p} width={14} height={14} strokeWidth={1.9}><path d="M12 19.5v-15M5.5 11 12 4.5 18.5 11" /></svg>;
-    case 'bars':
-      return <svg {...p} width={14} height={14} strokeWidth={1.8}><path d="M5 19V9M12 19V5M19 19v-7" /></svg>;
-    case 'extLink':
-      return <svg {...p} width={14} height={14} strokeWidth={1.8}><path d="M13.5 4.5H19.5V10.5" /><path d="M19.5 4.5 11 13" /><path d="M18 14.4v4.1a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4.1" /></svg>;
-    case 'chevronDown':
-      return <svg {...p} width={15} height={15} strokeWidth={1.8}><path d="m6.5 9.5 5.5 5.5 5.5-5.5" /></svg>;
     case 'card':
       return <svg {...p} width={14} height={14}><rect x="2.8" y="5" width="18.4" height="14" rx="2.2" /><path d="M2.8 9.6h18.4M6.4 14.4h3.4" /></svg>;
     default:
@@ -109,19 +135,59 @@ export default function AccountSettingsModal({
 }) {
   const [activeTab, setActiveTab] = useState('billing');
   const [yearlyBilling, setYearlyBilling] = useState(false);
+
+  // Profile form state
   const [displayName, setDisplayName] = useState(userProfile?.name || '');
+  const [phone, setPhone] = useState(userProfile?.phone || '');
+  const [birthday, setBirthday] = useState(userProfile?.birthday || '');
+  const [country, setCountry] = useState(userProfile?.country || 'Việt Nam');
+  const [language, setLanguage] = useState(userProfile?.language || 'Tiếng Việt');
+  const [avatarColor, setAvatarColor] = useState(userProfile?.avatarColor || '#e50914');
+  const [bio, setBio] = useState(userProfile?.bio || '');
+
+  // Billing & Key state
   const [licenseInput, setLicenseInput] = useState(userProfile?.licenseKey || '');
+  const [paymentLabel, setPaymentLabel] = useState(userProfile?.paymentMethod || 'Visa •••• 4242');
+  const [editingPayment, setEditingPayment] = useState(false);
+  const [cardInput, setCardInput] = useState('');
+  const [copiedKey, setCopiedKey] = useState(false);
+
+  // Security & devices state
   const [currentPw, setCurrentPw] = useState('');
   const [newPw, setNewPw] = useState('');
   const [confirmPw, setConfirmPw] = useState('');
+  const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const [sessions, setSessions] = useState([
+    { id: 'cur', device: 'Trình duyệt hiện tại · Windows', location: 'Việt Nam', current: true },
+    { id: 'tv', device: 'Smart TV LG WebOS', location: 'Phòng khách', current: false },
+  ]);
+
+  // Email & Linked prefs
+  const [emailPrefs, setEmailPrefs] = useState({
+    newReleases: true,
+    securityAlerts: true,
+    billingReceipts: true,
+  });
+  const [linkedApps, setLinkedApps] = useState({ google: true, apple: false });
+
+  // Support ticket
+  const [supportTopic, setSupportTopic] = useState('Lỗi phát phim / Sub');
+  const [supportMsg, setSupportMsg] = useState('');
+
   const [feedback, setFeedback] = useState({ type: '', text: '' });
-  const [copiedKey, setCopiedKey] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
     setDisplayName(userProfile?.name || '');
+    setPhone(userProfile?.phone || '');
+    setBirthday(userProfile?.birthday || '');
+    setCountry(userProfile?.country || 'Việt Nam');
+    setLanguage(userProfile?.language || 'Tiếng Việt');
+    setAvatarColor(userProfile?.avatarColor || '#e50914');
+    setBio(userProfile?.bio || '');
     setLicenseInput(userProfile?.licenseKey || '');
     setFeedback({ type: '', text: '' });
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -133,9 +199,10 @@ export default function AccountSettingsModal({
 
   const currentPlan = userProfile?.plan || 'Free';
   const isPro = currentPlan !== 'Free';
-  const creditsTotal = isPro ? 100 : 40;
-  const creditsUsed = isPro ? 12.4 : 26.4;
+  const creditsTotal = currentPlan === 'Studio' ? 500 : isPro ? 100 : 40;
+  const creditsUsed = currentPlan === 'Studio' ? 18.2 : isPro ? 12.4 : 26.4;
   const creditsPct = Math.min(100, Math.round((creditsUsed / creditsTotal) * 100));
+  const pwStrength = evaluatePasswordStrength(newPw);
 
   const activeLabel =
     NAV_GROUPS.flatMap((g) => g.items)
@@ -154,13 +221,59 @@ export default function AccountSettingsModal({
 
   const handleProfileSave = (e) => {
     e.preventDefault();
-    const res = updateUserProfile({ email: userProfile?.email, name: displayName });
+    const res = updateUserProfile({
+      email: userProfile?.email,
+      name: displayName,
+      phone,
+      birthday,
+      country,
+      language,
+      avatarColor,
+      bio,
+    });
     if (!res.ok) {
       setFeedback({ type: 'error', text: res.error });
       return;
     }
     onUpdateUser({ ...userProfile, ...res.user });
-    setFeedback({ type: 'success', text: 'Đã cập nhật tên hiển thị thành công.' });
+    setFeedback({ type: 'success', text: 'Đã lưu đầy đủ thông tin hồ sơ tài khoản.' });
+  };
+
+  const handleSelectPlan = (planId) => {
+    const res = updateSubscriptionPlan({
+      email: userProfile?.email,
+      plan: planId,
+      paymentMethod: paymentLabel,
+    });
+    onUpdateUser({
+      ...userProfile,
+      plan: res.plan,
+      renewalDate: res.renewalDate,
+      ...(res.licenseKey !== undefined ? { licenseKey: res.licenseKey } : {}),
+    });
+    setFeedback({
+      type: 'success',
+      text:
+        planId === 'Free'
+          ? 'Đã chuyển tài khoản về gói Free.'
+          : `Đã chuyển sang gói LUMIFLIX ${planId} (${yearlyBilling ? 'Theo năm' : 'Hàng tháng'}).`,
+    });
+  };
+
+  const handleSavePayment = (e) => {
+    e.preventDefault();
+    const digits = cardInput.replace(/\D/g, '');
+    if (digits.length < 4) {
+      setFeedback({ type: 'error', text: 'Vui lòng nhập ít nhất 4 số cuối thẻ.' });
+      return;
+    }
+    const last4 = digits.slice(-4);
+    const nextLabel = `Mastercard •••• ${last4}`;
+    setPaymentLabel(nextLabel);
+    setCardInput('');
+    setEditingPayment(false);
+    onUpdateUser({ ...userProfile, paymentMethod: nextLabel });
+    setFeedback({ type: 'success', text: `Đã cập nhật phương thức thanh toán (${nextLabel}).` });
   };
 
   const handleActivateKey = (e) => {
@@ -211,8 +324,25 @@ export default function AccountSettingsModal({
     }
   };
 
+  const handleSendSupport = (e) => {
+    e.preventDefault();
+    if (!supportMsg.trim()) {
+      setFeedback({ type: 'error', text: 'Vui lòng nhập nội dung cần hỗ trợ.' });
+      return;
+    }
+    const ticketId = `LF-${Math.floor(1000 + Math.random() * 9000)}`;
+    setSupportMsg('');
+    setFeedback({
+      type: 'success',
+      text: `Đã tiếp nhận yêu cầu #${ticketId} (${supportTopic}). Chúng tôi sẽ phản hồi qua email.`,
+    });
+  };
+
   const zBtnClass =
     'inline-flex items-center gap-[8px] h-[32px] px-[12px] border border-white/15 rounded-[8px] bg-[#16171f] text-[#f3f2f0] text-[13px] font-medium tracking-[-0.006em] shadow-[0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer transition-all duration-150 hover:bg-[#1e202b] hover:border-white/25 active:translate-y-[1px]';
+
+  const inputClass =
+    'w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13.5px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]';
 
   return (
     <div
@@ -222,8 +352,8 @@ export default function AccountSettingsModal({
       className="fixed inset-0 z-50 overflow-y-auto bg-[#060608] text-[#f3f2f0] [font-variant-numeric:tabular-nums]"
     >
       <div className="flex flex-col min-[881px]:flex-row items-stretch min-h-screen">
-        {/* Left Navigation Column (Dark Zircon layout) */}
-        <div className="flex-none min-[881px]:w-[300px] min-[1181px]:w-[545px] flex justify-start min-[881px]:justify-end p-[20px] min-[881px]:pt-[20px] min-[881px]:pr-[30px] min-[881px]:pb-[28px] min-[881px]:pl-[20px] min-[1181px]:pl-[24px]">
+        {/* Left Navigation Column */}
+        <div className="flex-none min-[881px]:w-[300px] min-[1181px]:w-[500px] flex justify-start min-[881px]:justify-end p-[20px] min-[881px]:pt-[20px] min-[881px]:pr-[30px] min-[881px]:pb-[28px] min-[881px]:pl-[20px] min-[1181px]:pl-[24px]">
           <nav aria-label="Cài đặt tài khoản" className="w-full min-[881px]:w-[232px] flex flex-col h-full min-[881px]:sticky min-[881px]:top-[20px]">
             <button
               type="button"
@@ -319,8 +449,8 @@ export default function AccountSettingsModal({
           </div>
 
           <div className="flex-1 bg-[#101014] border border-white/10 rounded-[12px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] pt-[36px] px-[24px] sm:px-[34px] pb-[56px]">
-            <div className="max-w-[512px]">
-              <h1 className="text-[20px] font-semibold tracking-[-0.022em] m-0 mb-[32px] leading-[1.2] text-white">
+            <div className="max-w-[660px]">
+              <h1 className="text-[20px] font-semibold tracking-[-0.022em] m-0 mb-[28px] leading-[1.2] text-white">
                 {activeLabel}
               </h1>
 
@@ -339,206 +469,211 @@ export default function AccountSettingsModal({
 
               {/* TAB: Gói & Thanh toán */}
               {activeTab === 'billing' && (
-                <div>
+                <div className="space-y-[32px]">
                   <section>
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
-                      Gói thành viên
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
+                      Gói thành viên hiện tại
                     </h2>
-                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
-                      Thông tin gói xem phim hiện tại của bạn
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0">
+                      Thông tin gói xem phim, chu kỳ và hạn mức thiết bị
                     </p>
 
-                    <div className="mt-[16px]">
-                      <div className="border border-white/10 rounded-[8px] py-[12px] px-[14px] bg-[#14151c]">
-                        <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
-                            <span className="text-[#7d7b78]"><SmallIcon name="tag" /></span>
-                            Gói hiện tại
+                    <div className="mt-[16px] border border-white/10 rounded-[8px] py-[12px] px-[14px] bg-[#14151c]">
+                      <div className="flex items-center gap-[16px] h-[29px]">
+                        <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                          <span className="text-[#7d7b78]"><SmallIcon name="tag" /></span>
+                          Gói hiện tại
+                        </span>
+                        <span className="text-[13px] text-[#f3f2f0] flex items-center gap-[7px]">
+                          <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-[#e50914]/20 text-[#ff6b6b] shadow-[inset_0_0_0_1px_rgba(229,9,20,0.4)]">
+                            {currentPlan}
                           </span>
-                          <span className="text-[13px] text-[#f3f2f0] flex items-center gap-[7px]">
-                            <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-[#e50914]/20 text-[#ff6b6b] shadow-[inset_0_0_0_1px_rgba(229,9,20,0.4)]">
-                              {currentPlan}
+                          {!isPro && (
+                            <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-white/8 text-[#b0aeaa]">
+                              Trial
                             </span>
-                            {!isPro && (
-                              <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-white/8 text-[#b0aeaa]">
-                                Trial
-                              </span>
-                            )}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
-                            <span className="text-[#7d7b78]"><SmallIcon name="calSimple" /></span>
-                            Chu kỳ thanh toán
-                          </span>
-                          <span className="text-[13px] text-[#f3f2f0]">
-                            {yearlyBilling || isPro ? 'Theo năm' : 'Hàng tháng'}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
-                            <span className="text-[#7d7b78]"><SmallIcon name="calCheck" /></span>
-                            Ngày gia hạn
-                          </span>
-                          <span className="text-[13px] text-[#f3f2f0]">
-                            {userProfile?.renewalDate || '15/01/2027'}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
-                            <span className="text-[#7d7b78]"><SmallIcon name="users" /></span>
-                            Thiết bị đồng thời
-                          </span>
-                          <span className="text-[13px] text-[#f3f2f0]">{isPro ? '4' : '1'}</span>
-                        </div>
-
-                        <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
-                            <span className="text-[#7d7b78]"><SmallIcon name="coin" /></span>
-                            Băng thông / kỳ
-                          </span>
-                          <span className="text-[13px] text-[#f3f2f0]">{creditsTotal} GB</span>
-                        </div>
+                          )}
+                        </span>
                       </div>
-
-                      <div className="flex flex-wrap gap-[10px] mt-[16px]">
-                        <button type="button" onClick={() => setActiveTab('key')} className={zBtnClass}>
-                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
-                          {isPro ? 'Đổi mã Key' : 'Kích hoạt Key Pro'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setYearlyBilling((v) => !v)}
-                          className={zBtnClass}
-                        >
-                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
-                          {yearlyBilling ? 'Chuyển sang tháng' : 'Chuyển sang năm'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab('profile')}
-                          className={zBtnClass}
-                        >
-                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
-                          Hồ sơ tài khoản
-                        </button>
+                      <div className="flex items-center gap-[16px] h-[29px]">
+                        <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                          <span className="text-[#7d7b78]"><SmallIcon name="calSimple" /></span>
+                          Chu kỳ thanh toán
+                        </span>
+                        <span className="text-[13px] text-[#f3f2f0]">
+                          {yearlyBilling || isPro ? 'Theo năm' : 'Hàng tháng'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-[16px] h-[29px]">
+                        <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                          <span className="text-[#7d7b78]"><SmallIcon name="calCheck" /></span>
+                          Ngày gia hạn
+                        </span>
+                        <span className="text-[13px] text-[#f3f2f0]">
+                          {userProfile?.renewalDate || '15/01/2027'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-[16px] h-[29px]">
+                        <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                          <span className="text-[#7d7b78]"><SmallIcon name="users" /></span>
+                          Thiết bị đồng thời
+                        </span>
+                        <span className="text-[13px] text-[#f3f2f0]">
+                          {currentPlan === 'Studio' ? '6' : isPro ? '4' : '1'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-[16px] h-[29px]">
+                        <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                          <span className="text-[#7d7b78]"><SmallIcon name="coin" /></span>
+                          Băng thông / kỳ
+                        </span>
+                        <span className="text-[13px] text-[#f3f2f0]">{creditsTotal} GB</span>
                       </div>
                     </div>
-                  </section>
 
-                  {/* Usage meter */}
-                  <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
-                      Mức sử dụng băng thông
-                    </h2>
-                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
-                      Theo dõi dung lượng phát 4K &amp; HLS trong chu kỳ hiện tại.
-                    </p>
-
-                    <div className="mt-[16px]">
-                      <div className="border border-white/10 rounded-[8px] bg-[#14151c] pt-[13px] px-[14px] pb-[15px]">
-                        <div className="flex items-baseline justify-between gap-[16px]">
-                          <span className="text-[13px] text-[#9a9aa5]">Đã sử dụng</span>
-                          <span className="text-[13px] text-[#f3f2f0]">
-                            {creditsUsed}/{creditsTotal} GB
-                          </span>
-                        </div>
-                        <div
-                          className="mt-[11px] h-[6px] rounded-full bg-white/10 overflow-hidden"
-                          role="progressbar"
-                          aria-valuenow={creditsUsed}
-                          aria-valuemin={0}
-                          aria-valuemax={creditsTotal}
-                        >
-                          <div
-                            style={{
-                              width: `${creditsPct}%`,
-                              background: 'linear-gradient(90deg, #b20710, #e50914)',
-                            }}
-                            className="h-full rounded-full transition-all duration-300"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-[10px] mt-[16px]">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setFeedback({
-                              type: 'success',
-                              text: `Bạn đã lưu ${watchlistCount} phim trong Watchlist.`,
-                            })
-                          }
-                          className={zBtnClass}
-                        >
-                          <span className="text-[#9a9aa5]"><SmallIcon name="bars" /></span>
-                          Xem chi tiết
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab('key')}
-                          className={zBtnClass}
-                        >
-                          <span className="text-[#9a9aa5]"><SmallIcon name="extLink" /></span>
-                          Cách hoạt động của Key
-                        </button>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* Resource select */}
-                  <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
-                      Hạn mức băng thông
-                    </h2>
-                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
-                      Dung lượng được cấp mới vào đầu mỗi chu kỳ xem phim
-                    </p>
-                    <div className="mt-[16px]">
-                      <div
-                        aria-disabled={!isPro}
-                        className={`flex items-center justify-between gap-[16px] h-[38px] px-[12px] border border-white/10 rounded-[8px] bg-[#14151c] text-[13px] ${
-                          isPro ? 'text-[#f3f2f0]' : 'text-[#7d7b78] cursor-not-allowed'
-                        }`}
-                      >
-                        <span>{isPro ? '100 GB 4K HDR — Đã kích hoạt Key' : '40 GB HD — 0đ'}</span>
-                        <span className="text-[#7d7b78]"><SmallIcon name="chevronDown" /></span>
-                      </div>
-                      <p className="mt-[7px] mb-0 text-[12.5px] text-[#7d7b78]">
-                        {isPro
-                          ? 'Gói Pro đang hoạt động qua mã Key của bạn'
-                          : 'Nhập Key kích hoạt để mở khóa băng thông 4K'}
-                      </p>
-                    </div>
-                  </section>
-
-                  {/* Manage billing */}
-                  <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
-                      Quản lý thanh toán
-                    </h2>
-                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
-                      Cập nhật phương thức thanh toán hoặc xem lịch sử kích hoạt Key
-                    </p>
-                    <div className="mt-[16px]">
+                    <div className="flex flex-wrap gap-[10px] mt-[14px]">
                       <button type="button" onClick={() => setActiveTab('key')} className={zBtnClass}>
-                        <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
-                        Quản lý Key &amp; Hóa đơn
+                        <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
+                        {isPro ? 'Đổi mã Key' : 'Kích hoạt Key'}
+                      </button>
+                      <button type="button" onClick={() => setYearlyBilling((v) => !v)} className={zBtnClass}>
+                        <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
+                        {yearlyBilling ? 'Xem giá theo tháng' : 'Tiết kiệm 17% theo năm'}
                       </button>
                     </div>
                   </section>
 
-                  {/* Cancel */}
-                  <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
-                      Hủy gói thành viên
+                  {/* Chọn & nâng cấp gói trực tiếp */}
+                  <section>
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
+                      Chọn gói dịch vụ
                     </h2>
-                    <p className="text-[13px] text-[#7d7b78] mt-[5px] mb-0 leading-[1.5]">
-                      Tài khoản sẽ quay về gói miễn phí khi kết thúc chu kỳ hiện tại
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-[14px]">
+                      Nâng cấp hoặc chuyển đổi gói bất cứ lúc nào
                     </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px]">
+                      {PLANS.map((plan) => {
+                        const isSelected = currentPlan === plan.id;
+                        return (
+                          <div
+                            key={plan.id}
+                            className={`rounded-[8px] border p-[14px] flex flex-col justify-between ${
+                              isSelected
+                                ? 'border-[#e50914] bg-[#e50914]/10'
+                                : 'border-white/10 bg-[#14151c]'
+                            }`}
+                          >
+                            <div>
+                              <div className="flex items-center justify-between mb-[6px]">
+                                <span className="text-[14px] font-bold text-white">{plan.name}</span>
+                                {plan.popular && (
+                                  <span className="text-[10px] font-bold px-[6px] py-[1px] rounded-[4px] bg-[#e50914] text-white">
+                                    Phổ biến
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[18px] font-extrabold text-white mb-[8px]">
+                                {yearlyBilling ? plan.yearly : plan.monthly}
+                                <span className="text-[11px] font-normal text-[#9a9aa5]">
+                                  {plan.id === 'Free' ? '' : yearlyBilling ? ' /năm' : ' /tháng'}
+                                </span>
+                              </div>
+                              <p className="text-[12px] text-[#b0aeaa] m-0 mb-[3px]">{plan.quality}</p>
+                              <p className="text-[12px] text-[#7d7b78] m-0 mb-[14px]">{plan.bandwidth}</p>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={isSelected}
+                              onClick={() => handleSelectPlan(plan.id)}
+                              className={`w-full h-[32px] rounded-[6px] text-[12.5px] font-semibold border-0 transition-colors ${
+                                isSelected
+                                  ? 'bg-white/10 text-[#9a9aa5] cursor-default'
+                                  : 'bg-[#e50914] text-white cursor-pointer hover:bg-[#c11119]'
+                              }`}
+                            >
+                              {isSelected ? 'Đang sử dụng' : `Chọn ${plan.name}`}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Usage meter */}
+                  <section>
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
+                      Mức sử dụng băng thông
+                    </h2>
+                    <div className="mt-[12px] border border-white/10 rounded-[8px] bg-[#14151c] pt-[13px] px-[14px] pb-[15px]">
+                      <div className="flex items-baseline justify-between gap-[16px]">
+                        <span className="text-[13px] text-[#9a9aa5]">Đã sử dụng</span>
+                        <span className="text-[13px] text-[#f3f2f0]">
+                          {creditsUsed}/{creditsTotal} GB
+                        </span>
+                      </div>
+                      <div
+                        className="mt-[11px] h-[6px] rounded-full bg-white/10 overflow-hidden"
+                        role="progressbar"
+                        aria-valuenow={creditsUsed}
+                        aria-valuemin={0}
+                        aria-valuemax={creditsTotal}
+                      >
+                        <div
+                          style={{
+                            width: `${creditsPct}%`,
+                            background: 'linear-gradient(90deg, #b20710, #e50914)',
+                          }}
+                          className="h-full rounded-full transition-all duration-300"
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Payment Method & Invoices */}
+                  <section>
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 text-white">
+                      Phương thức thanh toán &amp; Hóa đơn
+                    </h2>
+                    <div className="mt-[12px] border border-white/10 rounded-[8px] bg-[#14151c] p-[14px] space-y-[12px]">
+                      <div className="flex flex-wrap items-center justify-between gap-[10px]">
+                        <div className="flex items-center gap-[10px]">
+                          <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
+                          <span className="text-[13px] font-medium text-white">{paymentLabel}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditingPayment((v) => !v)}
+                          className={zBtnClass}
+                        >
+                          {editingPayment ? 'Đóng' : 'Đổi thẻ'}
+                        </button>
+                      </div>
+
+                      {editingPayment && (
+                        <form onSubmit={handleSavePayment} className="flex gap-[8px] pt-[6px]">
+                          <input
+                            type="text"
+                            value={cardInput}
+                            onChange={(e) => setCardInput(e.target.value)}
+                            placeholder="Nhập 4–16 số thẻ"
+                            className={inputClass}
+                          />
+                          <button
+                            type="submit"
+                            className="h-[38px] px-[14px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white shrink-0 cursor-pointer hover:bg-[#c11119]"
+                          >
+                            Lưu thẻ
+                          </button>
+                        </form>
+                      )}
+
+                      <div className="pt-[10px] border-t border-white/8 text-[12.5px]">
+                        <div className="flex items-center justify-between py-[5px] text-[#b0aeaa]">
+                          <span>#INV-2026-12 · Gói {currentPlan}</span>
+                          <span className="text-[#7dd3fc]">Đã thanh toán</span>
+                        </div>
+                      </div>
+                    </div>
                   </section>
                 </div>
               )}
@@ -576,7 +711,7 @@ export default function AccountSettingsModal({
                           setFeedback({ type: '', text: '' });
                         }}
                         placeholder="Nhập mã kích hoạt"
-                        className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] font-mono text-[13.5px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
+                        className={`${inputClass} font-mono`}
                       />
                     </div>
 
@@ -590,85 +725,344 @@ export default function AccountSettingsModal({
                 </div>
               )}
 
-              {/* TAB: Hồ sơ */}
+              {/* TAB: Hồ sơ đầy đủ */}
               {activeTab === 'profile' && (
-                <form onSubmit={handleProfileSave} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[14px]">
-                  <div className="flex items-center gap-[12px]">
-                    <span className="w-[44px] h-[44px] rounded-[8px] flex items-center justify-center text-[18px] font-bold text-white bg-gradient-to-br from-[#e50914] to-[#b20710]">
-                      {userProfile?.initial || 'L'}
-                    </span>
-                    <div>
-                      <div className="text-[14px] font-semibold text-white">{userProfile?.name}</div>
-                      <div className="text-[12.5px] text-[#9a9aa5]">{userProfile?.email || 'Chưa có email'}</div>
+                <form onSubmit={handleProfileSave} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[18px] space-y-[16px]">
+                  <div className="flex flex-wrap items-center justify-between gap-[14px] pb-[14px] border-b border-white/8">
+                    <div className="flex items-center gap-[12px]">
+                      <span
+                        style={{ backgroundColor: avatarColor }}
+                        className="w-[48px] h-[48px] rounded-[8px] flex items-center justify-center text-[20px] font-bold text-white"
+                      >
+                        {userProfile?.initial || 'L'}
+                      </span>
+                      <div>
+                        <div className="text-[15px] font-semibold text-white">{displayName || userProfile?.name}</div>
+                        <div className="text-[12.5px] text-[#9a9aa5]">
+                          {userProfile?.email || 'Chưa có email'} · Gói {currentPlan}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-[6px]">
+                      {AVATAR_COLORS.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setAvatarColor(c)}
+                          aria-label={`Chọn màu avatar ${c}`}
+                          style={{ backgroundColor: c }}
+                          className={`w-[20px] h-[20px] rounded-full cursor-pointer border-2 ${
+                            avatarColor === c ? 'border-white scale-110' : 'border-transparent'
+                          }`}
+                        />
+                      ))}
                     </div>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
+                    <div>
+                      <label htmlFor="profile-name-input" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Tên hiển thị
+                      </label>
+                      <input
+                        id="profile-name-input"
+                        type="text"
+                        value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="profile-email-ro" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Email tài khoản
+                      </label>
+                      <input
+                        id="profile-email-ro"
+                        type="text"
+                        disabled
+                        value={userProfile?.email || 'Chưa liên kết'}
+                        className={`${inputClass} opacity-65 cursor-not-allowed`}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="profile-phone" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Số điện thoại
+                      </label>
+                      <input
+                        id="profile-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Nhập số điện thoại"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="profile-birthday" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Ngày sinh
+                      </label>
+                      <input
+                        id="profile-birthday"
+                        type="date"
+                        value={birthday}
+                        onChange={(e) => setBirthday(e.target.value)}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="profile-country" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Quốc gia / Khu vực
+                      </label>
+                      <select
+                        id="profile-country"
+                        value={country}
+                        onChange={(e) => setCountry(e.target.value)}
+                        className={inputClass}
+                      >
+                        <option value="Việt Nam">Việt Nam</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Nhật Bản">Nhật Bản</option>
+                        <option value="Hoa Kỳ">Hoa Kỳ</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="profile-lang" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                        Ngôn ngữ phụ đề ưu tiên
+                      </label>
+                      <select
+                        id="profile-lang"
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                        className={inputClass}
+                      >
+                        <option value="Tiếng Việt">Tiếng Việt</option>
+                        <option value="English">English</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div>
-                    <label htmlFor="profile-name-input" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
-                      Tên hiển thị
+                    <label htmlFor="profile-bio" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
+                      Ghi chú hồ sơ
                     </label>
                     <input
-                      id="profile-name-input"
+                      id="profile-bio"
                       type="text"
-                      value={displayName}
-                      onChange={(e) => setDisplayName(e.target.value)}
-                      className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13.5px] text-white focus:outline-none focus:border-[#e50914]"
+                      value={bio}
+                      onChange={(e) => setBio(e.target.value)}
+                      placeholder="Thể loại phim yêu thích..."
+                      className={inputClass}
                     />
                   </div>
+
                   <button
                     type="submit"
                     className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
                   >
-                    Lưu hồ sơ
+                    Lưu toàn bộ hồ sơ
                   </button>
                 </form>
               )}
 
-              {/* TAB: Bảo mật */}
+              {/* TAB: Bảo mật & Thiết bị */}
               {activeTab === 'security' && (
-                <form onSubmit={handlePasswordChange} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
-                  <p className="text-[12.5px] text-[#9a9aa5] m-0">
-                    Đổi mật khẩu tài khoản (mã hóa PBKDF2-SHA256). Yêu cầu ≥ 8 ký tự, chữ hoa, chữ thường và số.
-                  </p>
-                  <input
-                    type="password"
-                    value={currentPw}
-                    onChange={(e) => setCurrentPw(e.target.value)}
-                    placeholder="Mật khẩu hiện tại"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
-                  />
-                  <input
-                    type="password"
-                    value={newPw}
-                    onChange={(e) => setNewPw(e.target.value)}
-                    placeholder="Mật khẩu mới"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
-                  />
-                  <input
-                    type="password"
-                    value={confirmPw}
-                    onChange={(e) => setConfirmPw(e.target.value)}
-                    placeholder="Nhập lại mật khẩu mới"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
-                  />
-                  <button
-                    type="submit"
-                    className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
-                  >
-                    Cập nhật mật khẩu
-                  </button>
-                </form>
+                <div className="space-y-[24px]">
+                  <form onSubmit={handlePasswordChange} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
+                    <h2 className="text-[14px] font-semibold text-white m-0">Đổi mật khẩu (PBKDF2-SHA256)</h2>
+                    <input
+                      type="password"
+                      value={currentPw}
+                      onChange={(e) => setCurrentPw(e.target.value)}
+                      placeholder="Mật khẩu hiện tại"
+                      className={inputClass}
+                    />
+                    <input
+                      type="password"
+                      value={newPw}
+                      onChange={(e) => setNewPw(e.target.value)}
+                      placeholder="Mật khẩu mới (≥ 8 ký tự, Hoa, thường, số)"
+                      className={inputClass}
+                    />
+                    {newPw.length > 0 && (
+                      <div className="text-[12px] text-[#9a9aa5]">
+                        Độ mạnh: <span className={pwStrength.isValid ? 'text-[#4ade80] font-semibold' : 'text-[#fbbf24] font-semibold'}>{pwStrength.label}</span>
+                      </div>
+                    )}
+                    <input
+                      type="password"
+                      value={confirmPw}
+                      onChange={(e) => setConfirmPw(e.target.value)}
+                      placeholder="Nhập lại mật khẩu mới"
+                      className={inputClass}
+                    />
+                    <button
+                      type="submit"
+                      className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
+                    >
+                      Cập nhật mật khẩu
+                    </button>
+                  </form>
+
+                  <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] flex items-center justify-between gap-[12px]">
+                    <div>
+                      <div className="text-[13.5px] font-semibold text-white">Xác thực 2 bước (2FA)</div>
+                      <div className="text-[12.5px] text-[#9a9aa5]">Bảo vệ tài khoản khi đăng nhập thiết bị lạ</div>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={twoFactorEnabled}
+                      onClick={() => {
+                        setTwoFactorEnabled((v) => !v);
+                        setFeedback({ type: 'success', text: !twoFactorEnabled ? 'Đã bật xác thực 2 bước.' : 'Đã tắt xác thực 2 bước.' });
+                      }}
+                      className={`w-[36px] h-[20px] rounded-full border-0 relative cursor-pointer transition-colors ${
+                        twoFactorEnabled ? 'bg-[#e50914]' : 'bg-white/20'
+                      }`}
+                    >
+                      <span className={`block absolute top-[2px] w-[16px] h-[16px] rounded-full bg-white transition-all ${twoFactorEnabled ? 'left-[18px]' : 'left-[2px]'}`} />
+                    </button>
+                  </div>
+
+                  <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[10px]">
+                    <div className="text-[13.5px] font-semibold text-white">Thiết bị đang đăng nhập ({sessions.length})</div>
+                    {sessions.map((s) => (
+                      <div key={s.id} className="flex items-center justify-between py-[6px] border-t border-white/8 text-[13px]">
+                        <div>
+                          <div className="text-white">{s.device}</div>
+                          <div className="text-[11.5px] text-[#7d7b78]">{s.location}</div>
+                        </div>
+                        {s.current ? (
+                          <span className="text-[11px] font-semibold px-[7px] py-[2px] rounded-[4px] bg-[#38bdf8]/15 text-[#7dd3fc]">
+                            Đang dùng
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSessions((prev) => prev.filter((x) => x.id !== s.id));
+                              setFeedback({ type: 'success', text: `Đã đăng xuất khỏi ${s.device}.` });
+                            }}
+                            className={zBtnClass}
+                          >
+                            Đăng xuất
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
 
-              {/* Secondary tabs empty states */}
-              {['linked', 'emails', 'watchlist_info', 'updates', 'support'].includes(activeTab) && (
-                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px]">
-                  <p className="text-[13px] text-[#9a9aa5] m-0 mb-[14px]">
-                    Mục {activeLabel} hiện chưa có cấu hình bổ sung. Quay lại Gói &amp; Thanh toán để quản lý gói thành viên.
-                  </p>
-                  <button type="button" onClick={() => setActiveTab('billing')} className={zBtnClass}>
-                    Quay lại Gói &amp; Thanh toán
+              {/* TAB: Liên kết */}
+              {activeTab === 'linked' && (
+                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
+                  {[
+                    { key: 'google', name: 'Tài khoản Google', desc: 'Đồng bộ đăng nhập nhanh' },
+                    { key: 'apple', name: 'Apple ID', desc: 'Xem trên iPhone / Apple TV' },
+                  ].map((app) => (
+                    <div key={app.key} className="flex items-center justify-between py-[6px]">
+                      <div>
+                        <div className="text-[13.5px] font-semibold text-white">{app.name}</div>
+                        <div className="text-[12px] text-[#9a9aa5]">{app.desc}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setLinkedApps((p) => ({ ...p, [app.key]: !p[app.key] }))}
+                        className={zBtnClass}
+                      >
+                        {linkedApps[app.key] ? 'Đã liên kết' : 'Liên kết'}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* TAB: Thông báo Email */}
+              {activeTab === 'emails' && (
+                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
+                  {[
+                    { key: 'newReleases', label: 'Thông báo phim & tập mới phát hành' },
+                    { key: 'securityAlerts', label: 'Cảnh báo đăng nhập từ thiết bị mới' },
+                    { key: 'billingReceipts', label: 'Gửi hóa đơn thanh toán & gia hạn Key' },
+                  ].map((item) => (
+                    <label key={item.key} className="flex items-center justify-between gap-[12px] text-[13px] text-white cursor-pointer">
+                      <span>{item.label}</span>
+                      <input
+                        type="checkbox"
+                        checked={emailPrefs[item.key]}
+                        onChange={(e) => setEmailPrefs((p) => ({ ...p, [item.key]: e.target.checked }))}
+                        className="accent-[#e50914] w-[16px] h-[16px]"
+                      />
+                    </label>
+                  ))}
+                </div>
+              )}
+
+              {/* TAB: Dữ liệu & Lịch sử */}
+              {activeTab === 'watchlist_info' && (
+                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[14px]">
+                  <div className="text-[13.5px] text-white">
+                    Hiện có <span className="font-bold text-[#ff6b6b]">{watchlistCount}</span> phim trong Watchlist của bạn.
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        window.localStorage.removeItem('kinolink.playbackProgress.v1');
+                      } catch {
+                        // Ignore
+                      }
+                      setFeedback({ type: 'success', text: 'Đã xóa lịch sử mốc thời gian xem dở.' });
+                    }}
+                    className={zBtnClass}
+                  >
+                    Xóa lịch sử tiến độ xem phim
                   </button>
                 </div>
+              )}
+
+              {/* TAB: Nhật ký cập nhật */}
+              {activeTab === 'updates' && (
+                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px] text-[13px]">
+                  <div className="pb-[10px] border-b border-white/8">
+                    <div className="font-semibold text-white">v2.4 — Trình phát Netflix &amp; Trailer 30s</div>
+                    <div className="text-[#9a9aa5] mt-[2px]">Hỗ trợ chọn chất lượng HLS, tua ±10s, xem trước thời gian và giới hạn trailer 30s.</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">v2.3 — Bảo mật PBKDF2 &amp; Liquid Glass</div>
+                    <div className="text-[#9a9aa5] mt-[2px]">Mã hóa mật khẩu PBKDF2-SHA256, khóa chống dò mật khẩu và giao diện lọc Liquid Glass.</div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB: Hỗ trợ */}
+              {activeTab === 'support' && (
+                <form onSubmit={handleSendSupport} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
+                  <select
+                    value={supportTopic}
+                    onChange={(e) => setSupportTopic(e.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="Lỗi phát phim / Sub">Lỗi phát phim / Phụ đề</option>
+                    <option value="Kích hoạt Key & Thanh toán">Kích hoạt Key &amp; Thanh toán</option>
+                    <option value="Yêu cầu thêm phim mới">Yêu cầu thêm phim mới</option>
+                  </select>
+                  <textarea
+                    rows={3}
+                    value={supportMsg}
+                    onChange={(e) => setSupportMsg(e.target.value)}
+                    placeholder="Mô tả vấn đề bạn gặp phải..."
+                    className="w-full p-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
+                  />
+                  <button
+                    type="submit"
+                    className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
+                  >
+                    Gửi yêu cầu hỗ trợ
+                  </button>
+                </form>
               )}
             </div>
           </div>
