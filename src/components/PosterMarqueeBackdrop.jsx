@@ -6,7 +6,7 @@ export default function PosterMarqueeBackdrop() {
     const valid = MOVIES_CATALOG.filter((m) => m.posterUrl);
     if (valid.length === 0) return [];
     const perRow = 10;
-    const durations = [28, 34, 24, 38, 30];
+    const durations = [115, 140, 100, 155, 125];
     return [0, 1, 2, 3, 4].map((rowIdx) => {
       const start = (rowIdx * 7) % valid.length;
       const items = [];
