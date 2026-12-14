@@ -1,5 +1,6 @@
 const ACCOUNTS_KEY = 'lumiflix.accounts.v1';
 const ATTEMPTS_KEY = 'lumiflix.authAttempts.v1';
+const LAST_EMAIL_KEY = 'lumiflix.lastEmail.v1';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MS = 60 * 1000;
 
@@ -28,6 +29,24 @@ export function getInitialFromName(nameOrEmail) {
 
 export function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim());
+}
+
+export function getLastEmail() {
+  try {
+    return (window.localStorage.getItem(LAST_EMAIL_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+export function saveLastEmail(email) {
+  const clean = (email || '').trim().toLowerCase();
+  if (!clean) return;
+  try {
+    window.localStorage.setItem(LAST_EMAIL_KEY, clean);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export function sanitizeDisplayName(name) {

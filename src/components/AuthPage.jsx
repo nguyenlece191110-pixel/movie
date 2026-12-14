@@ -3,8 +3,10 @@ import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
 import {
   evaluatePasswordStrength,
+  getLastEmail,
   loginAccount,
   registerAccount,
+  saveLastEmail,
 } from '../utils/authStorage';
 
 export default function AuthPage({
@@ -15,7 +17,7 @@ export default function AuthPage({
 }) {
   const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState(initialEmail);
+  const [email, setEmail] = useState(() => initialEmail || (initialMode === 'login' ? getLastEmail() : ''));
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -54,6 +56,7 @@ export default function AuthPage({
           setErrorMsg(res.error);
           return;
         }
+        if (rememberMe) saveLastEmail(res.user.email);
         onSuccess(res.user, rememberMe);
       } else {
         const res = await loginAccount({ email, password });
@@ -61,6 +64,7 @@ export default function AuthPage({
           setErrorMsg(res.error);
           return;
         }
+        if (rememberMe) saveLastEmail(res.user.email);
         onSuccess(res.user, rememberMe);
       }
     } finally {
@@ -132,7 +136,7 @@ export default function AuthPage({
               : 'Đăng nhập bằng tài khoản LUMIFLIX của bạn để xem phim.'}
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-[14px]">
+          <form onSubmit={handleSubmit} autoComplete="on" className="space-y-[14px]">
             {isRegister && (
               <div>
                 <label
@@ -143,7 +147,9 @@ export default function AuthPage({
                 </label>
                 <input
                   id="auth-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   autoFocus={isRegister}
                   value={name}
                   onChange={(e) => {
@@ -165,8 +171,10 @@ export default function AuthPage({
               </label>
               <input
                 id="auth-email"
+                name="email"
                 type="email"
-                autoFocus={!isRegister}
+                autoComplete="username"
+                autoFocus={!isRegister && !email}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -187,7 +195,10 @@ export default function AuthPage({
               <div className="relative">
                 <input
                   id="auth-password"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete={isRegister ? 'new-password' : 'current-password'}
+                  autoFocus={!isRegister && Boolean(email)}
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
@@ -270,7 +281,9 @@ export default function AuthPage({
                 </label>
                 <input
                   id="auth-confirm-password"
+                  name="confirmPassword"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => {
                     setConfirmPassword(e.target.value);
