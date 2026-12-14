@@ -16,26 +16,22 @@ export const LOL_AVATARS = [
 ];
 
 export const DORAEMON_AVATARS = [
-  { id: 'doraemon', label: 'Doraemon', bg: 'from-[#0096d6] to-[#005f99]' },
-  { id: 'nobita', label: 'Nobita', bg: 'from-[#facc15] to-[#ca8a04]' },
-  { id: 'shizuka', label: 'Shizuka', bg: 'from-[#ec4899] to-[#be185d]' },
-  { id: 'dorami', label: 'Dorami', bg: 'from-[#fbbf24] to-[#d97706]' },
+  { id: 'doraemon', name: 'Doraemon', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b4304-4eXX8C1O4Pda.png' },
+  { id: 'nobita', name: 'Nobita', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/4303.jpg' },
+  { id: 'shizuka', name: 'Shizuka', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b8260-Hz17eZuElZ7U.png' },
+  { id: 'chaien', name: 'Chaien', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b8262-N2Lsf46EjZBf.png' },
+  { id: 'suneo', name: 'Suneo', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b8261-qGxKWau5iZrf.png' },
 ];
 
 export const CONAN_AVATARS = [
-  { id: 'conan', label: 'Conan', bg: 'from-[#1d4ed8] to-[#0f172a]' },
-  { id: 'kaito', label: 'Kaito Kid', bg: 'from-[#e2e8f0] to-[#475569]' },
-  { id: 'ran', label: 'Ran', bg: 'from-[#9333ea] to-[#3b0764]' },
-  { id: 'haibara', label: 'Haibara', bg: 'from-[#b45309] to-[#451a03]' },
+  { id: 'conan', name: 'Conan', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b1742-NiV278NBFOvZ.png' },
+  { id: 'kaito', name: 'Kaito Kid', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b1747-LYyYIvIZIdnE.jpg' },
+  { id: 'ran', name: 'Ran', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b1748-j3PdfbQruuOV.png' },
+  { id: 'haibara', name: 'Haibara', imageUrl: 'https://s4.anilist.co/file/anilistcdn/character/large/b1743-yw1FloPUI7jO.png' },
 ];
 
-export const CLASSIC_AVATARS = [
-  { id: 'initial', label: 'Chữ cái' },
-  { id: 'smile', label: 'Cười tươi' },
-  { id: 'cool', label: 'Kính râm' },
-  { id: 'cat', label: 'Mèo' },
-  { id: 'robot', label: 'Robot' },
-  { id: 'bear', label: 'Gấu' },
-  { id: 'star', label: 'Ngôi sao' },
-  { id: 'ninja', label: 'Ninja' },
+export const AVATAR_COLLECTIONS = [
+  { id: 'lol', label: 'LMHT', items: LOL_AVATARS },
+  { id: 'doraemon', label: 'Doraemon', items: DORAEMON_AVATARS },
+  { id: 'conan', label: 'Conan', items: CONAN_AVATARS },
 ];
