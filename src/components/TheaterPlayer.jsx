@@ -366,51 +366,61 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
     >
       {/* Top Overlay Header (auto-hides with HUD) */}
       <div
-        className={`absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-[12px] px-[20px] min-[621px]:px-[36px] py-[18px] transition-opacity duration-300 ${
+        className={`absolute top-0 left-0 right-0 z-30 flex items-center justify-between gap-[16px] px-[20px] min-[621px]:px-[36px] pt-[20px] pb-[44px] transition-opacity duration-300 ${
           hudVisible || isIframe ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         style={{
-          background: 'linear-gradient(180deg, rgba(6,6,8,0.88) 0%, rgba(6,6,8,0) 100%)',
+          background: 'linear-gradient(180deg, rgba(0,0,0,0.84) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0) 100%)',
         }}
       >
-        <div className="flex items-center gap-[12px] min-w-0">
+        <div className="flex items-center gap-[14px] min-w-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Quay lại"
-            className="w-[36px] h-[36px] rounded-full border border-[var(--hairline)] bg-[rgba(16,16,20,0.65)] text-[var(--text)] flex items-center justify-center cursor-pointer transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] shrink-0"
+            title="Quay lại (Esc)"
+            className="w-[42px] h-[42px] rounded-full bg-transparent border-0 text-white/95 flex items-center justify-center cursor-pointer transition-all duration-150 hover:text-white hover:scale-110 active:scale-95 shrink-0"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
             </svg>
           </button>
-          <div className="min-w-0">
-            <div className="flex items-center gap-[8px]">
-              <span className="px-[6px] py-[1px] rounded-[3px] bg-[rgba(51,191,174,0.18)] text-[10.5px] font-bold tracking-[0.06em] uppercase text-[var(--accent)] shrink-0">
-                {parsed?.ok ? parsed.label : 'Stream'}
-              </span>
-              <h2 className="text-[15px] min-[621px]:text-[17px] font-semibold text-[var(--text)] m-0 truncate">
-                {item.title}
-              </h2>
-            </div>
-          </div>
+          <h2
+            title={parsed?.ok ? parsed.label : undefined}
+            className="text-[17px] min-[621px]:text-[20px] font-semibold tracking-[-0.01em] text-white/95 m-0 truncate drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]"
+          >
+            {item.title}
+          </h2>
         </div>
 
-        <div className="flex items-center gap-[8px]">
+        <div className="flex items-center gap-[6px] min-[621px]:gap-[10px] shrink-0">
           <button
             type="button"
             onClick={handleCopyUrl}
-            className="px-[10px] py-[6px] rounded-[4px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.6)] text-[12px] text-[var(--text-2)] cursor-pointer transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            aria-label={copied ? 'Đã sao chép liên kết' : 'Sao chép liên kết'}
+            title={copied ? 'Đã copy link' : 'Copy link'}
+            className="w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/90 flex items-center justify-center cursor-pointer transition-all duration-150 hover:text-white hover:scale-110 active:scale-95"
           >
-            {copied ? 'Đã copy link' : 'Copy link'}
+            {copied ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            )}
           </button>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng trình phát"
-            className="w-[34px] h-[34px] rounded-[4px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.6)] text-[var(--text)] flex items-center justify-center cursor-pointer transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            title="Đóng (Esc)"
+            className="w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/90 flex items-center justify-center cursor-pointer transition-all duration-150 hover:text-white hover:scale-110 active:scale-95"
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
