@@ -7,7 +7,10 @@ export default function TopBar({
   onSelectNav,
   onOpenDrawer,
   onOpenSearch,
+  userProfile,
 }) {
+  const displayName = userProfile?.name || BRAND.profileName;
+  const displayInitial = userProfile?.initial || BRAND.profileInitial;
   return (
     <header className="topbar-gradient absolute top-0 left-0 right-0 z-20 flex items-center gap-[20px] min-[621px]:gap-[36px] px-[20px] py-[16px] min-[621px]:px-[48px] min-[621px]:py-[18px]">
       {/* Mobile burger button (desktop uses inline Netflix nav) */}
@@ -88,14 +91,14 @@ export default function TopBar({
         <button
           type="button"
           onClick={onOpenDrawer}
-          aria-label={`Tài khoản ${BRAND.profileName}`}
-          title={BRAND.profileName}
+          aria-label={`Tài khoản ${displayName}`}
+          title={displayName}
           className="group flex items-center gap-[8px] bg-transparent border-0 p-0 cursor-pointer text-[14px] font-medium text-white/90 hover:text-white transition-colors"
         >
           <span className="w-[32px] h-[32px] rounded-[4px] flex items-center justify-center text-[14px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shadow-sm">
-            {BRAND.profileInitial}
+            {displayInitial}
           </span>
-          <span className="hidden min-[621px]:inline">{BRAND.profileName}</span>
+          <span className="hidden min-[621px]:inline">{displayName}</span>
           <svg
             width="12"
             height="12"

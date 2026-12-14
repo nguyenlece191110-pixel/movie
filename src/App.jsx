@@ -6,8 +6,10 @@ import MovieCatalogGrid from './components/MovieCatalogGrid';
 import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
 import LandingGate from './components/LandingGate';
+import AuthPage from './components/AuthPage';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
+import { getInitialFromName } from './utils/authStorage';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
@@ -23,8 +25,25 @@ function readStorage(key, fallback) {
   }
 }
 
+function normalizeStoredUser(rawUser) {
+  if (!rawUser) return null;
+  if (typeof rawUser === 'string') {
+    const clean = rawUser.trim();
+    if (!clean) return null;
+    return { name: clean, email: '', initial: getInitialFromName(clean) };
+  }
+  if (typeof rawUser === 'object' && rawUser.name) {
+    return rawUser;
+  }
+  return null;
+}
+
 export default function App() {
-  const [userAccount, setUserAccount] = useState(() => readStorage(STORAGE_USER_KEY, ''));
+  const [userAccount, setUserAccount] = useState(() =>
+    normalizeStoredUser(readStorage(STORAGE_USER_KEY, null))
+  );
+  const [authView, setAuthView] = useState('landing'); // 'landing' | 'login' | 'register'
+  const [prefillEmail, setPrefillEmail] = useState('');
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
   const [activeNav, setActiveNav] = useState('all');
   const [catalogFilter, setCatalogFilter] = useState('all');
@@ -80,26 +99,38 @@ export default function App() {
 
   useEffect(() => {
     if (!userAccount) {
-      document.title = 'LUMIFLIX — Phim hay, xem không giới hạn';
+      if (authView === 'login') {
+        document.title = 'Đăng nhập — LUMIFLIX';
+      } else if (authView === 'register') {
+        document.title = 'Đăng ký tài khoản — LUMIFLIX';
+      } else {
+        document.title = 'LUMIFLIX — Phim hay, xem không giới hạn';
+      }
       return;
     }
     const label = selectedMovie.category === 'series'
       ? `${selectedMovie.seriesName} — ${selectedMovie.episodeTitle}`
       : selectedMovie.episodeTitle;
     document.title = `${label} — LUMIFLIX`;
-  }, [selectedMovie, userAccount]);
+  }, [selectedMovie, userAccount, authView]);
 
-  const handleEnterApp = (accountLabel) => {
-    setUserAccount(accountLabel);
+  const handleAuthSuccess = (userObj, remember = true) => {
+    setUserAccount(userObj);
+    setAuthView('landing');
     try {
-      window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(accountLabel));
+      if (remember) {
+        window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
+      } else {
+        window.localStorage.removeItem(STORAGE_USER_KEY);
+      }
     } catch {
       // Ignore storage errors
     }
   };
 
   const handleSignOut = () => {
-    setUserAccount('');
+    setUserAccount(null);
+    setAuthView('landing');
     setIsDrawerOpen(false);
     try {
       window.localStorage.removeItem(STORAGE_USER_KEY);
@@ -247,7 +278,25 @@ export default function App() {
   };
 
   if (!userAccount) {
-    return <LandingGate onEnterApp={handleEnterApp} />;
+    if (authView === 'login' || authView === 'register') {
+      return (
+        <AuthPage
+          initialMode={authView}
+          initialEmail={prefillEmail}
+          onSuccess={handleAuthSuccess}
+          onBackToLanding={() => setAuthView('landing')}
+        />
+      );
+    }
+    return (
+      <LandingGate
+        onOpenLogin={() => setAuthView('login')}
+        onOpenRegister={(emailVal) => {
+          setPrefillEmail(emailVal || '');
+          setAuthView('register');
+        }}
+      />
+    );
   }
 
   return (
@@ -257,6 +306,7 @@ export default function App() {
         onSelectNav={handleNavChange}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
+        userProfile={userAccount}
       />
 
       <main>
