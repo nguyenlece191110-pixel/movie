@@ -5,7 +5,6 @@ import {
   changeUserPassword,
   evaluatePasswordStrength,
   getPlanSpec,
-  purchaseSubscriptionPlan,
   removeDeviceHwid,
   updateUserProfile,
 } from '../utils/authStorage';
@@ -228,28 +227,30 @@ export default function AccountSettingsModal({
   const handleConfirmCheckout = (e) => {
     e.preventDefault();
     if (!checkoutPlan) return;
-    const methodToUse = `VietQR · ${transferOrderId}`;
-    const res = purchaseSubscriptionPlan({
-      email: userProfile?.email,
+    const memo = `LUMIFLIX ${checkoutPlan.toUpperCase()} ${transferOrderId}`;
+    const amount = yearlyBilling
+      ? PLAN_SPECS[checkoutPlan].yearlyLabel
+      : PLAN_SPECS[checkoutPlan].monthlyLabel;
+
+    // Record pending bank transfer order (never self-activate without real bank verification)
+    const pendingInvoice = {
+      id: transferOrderId,
+      date: new Date().toLocaleDateString('vi-VN'),
       plan: checkoutPlan,
-      paymentMethod: methodToUse,
-      billingCycle: yearlyBilling ? 'yearly' : 'monthly',
-    });
-    if (!res.ok) {
-      setFeedback({ type: 'error', text: res.error });
-      return;
-    }
+      amount,
+      memo,
+      status: 'Chờ đối soát ngân hàng',
+    };
+
+    const nextInvoices = [pendingInvoice, ...(userProfile?.invoices || [])].slice(0, 10);
     setCheckoutPlan(null);
     onUpdateUser({
       ...userProfile,
-      plan: res.plan,
-      renewalDate: res.renewalDate,
-      paymentMethod: res.paymentMethod,
-      invoices: [res.invoice, ...(userProfile?.invoices || [])].slice(0, 10),
+      invoices: nextInvoices,
     });
     setFeedback({
       type: 'success',
-      text: `Đã xác nhận chuyển khoản (${res.invoice.amount})! Tài khoản đang sử dụng gói ${res.plan}.`,
+      text: `Đã ghi nhận yêu cầu đối soát đơn #${transferOrderId} (${amount} · ${memo}). Gói ${checkoutPlan} sẽ tự kích hoạt ngay sau khi Techcombank xác nhận giao dịch.`,
     });
   };
 
@@ -633,30 +634,28 @@ export default function AccountSettingsModal({
                           </button>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-center gap-[16px] rounded-[8px] border border-white/10 bg-[#0c0d12] p-[14px]">
-                          {/* Crisp QR Code Block */}
-                          <div className="w-[132px] h-[132px] shrink-0 rounded-[8px] bg-white p-[8px] flex items-center justify-center">
-                            <svg viewBox="0 0 33 33" className="w-full h-full" aria-label="Mã QR thanh toán VietQR">
-                              <rect width="33" height="33" fill="#fff" />
-                              <path
-                                d="M2 2h9v9H2V2zm2 2v5h5V4H4zm2 2h1v1H6V6zM22 2h9v9h-9V2zm2 2v5h5V4h-5zm2 2h1v1h-1V6zM2 22h9v9H2v-9zm2 2v5h5v-5H4zm2 2h1v1H6v-1zM13 2h2v3h-2V2zm4 0h3v2h-3V2zm-4 5h4v2h-4V7zm6 2h2v4h-2V9zm-4 3h3v2h-3v-2zM2 13h3v2H2v-2zm5 0h4v3H7v-3zm6 2h2v4h-2v-4zm4 1h4v2h-4v-2zm6-2h3v3h-3v-3zm5 0h3v2h-3v-2zM13 21h3v2h-3v-2zm5 0h2v4h-2v-4zm4 2h3v2h-3v-2zm5-2h4v3h-4v-3zm-9 5h3v3h-3v-3zm5 1h4v2h-4v-2zm-10 2h3v2h-3v-2zm15 0h3v2h-3v-2z"
-                                fill="#111"
-                              />
-                            </svg>
+                        <div className="flex flex-col sm:flex-row items-center gap-[18px] rounded-[8px] border border-white/10 bg-[#0c0d12] p-[16px]">
+                          {/* Real Techcombank VietQR Image */}
+                          <div className="w-[180px] shrink-0 rounded-[8px] overflow-hidden border border-white/15 bg-white">
+                            <img
+                              src="/vietqr-tcb.png"
+                              alt="Mã VietQR Techcombank - NGUYEN HUU TUAN ANH"
+                              className="w-full h-auto block"
+                            />
                           </div>
 
-                          <div className="flex-1 w-full space-y-[7px] text-[13px]">
+                          <div className="flex-1 w-full space-y-[8px] text-[13px]">
                             <div className="flex items-center justify-between gap-[8px]">
                               <span className="text-[#9a9aa5]">Ngân hàng</span>
-                              <span className="font-semibold text-white">MB Bank · VietQR</span>
+                              <span className="font-semibold text-white">Techcombank · Napas 247</span>
                             </div>
                             <div className="flex items-center justify-between gap-[8px]">
                               <span className="text-[#9a9aa5]">Số tài khoản</span>
-                              <span className="font-mono font-semibold text-white">0909 888 668</span>
+                              <span className="font-mono font-semibold text-white">252****789</span>
                             </div>
                             <div className="flex items-center justify-between gap-[8px]">
                               <span className="text-[#9a9aa5]">Chủ tài khoản</span>
-                              <span className="font-semibold text-white">LUMIFLIX MEDIA</span>
+                              <span className="font-semibold text-white">NGUYEN HUU TUAN ANH</span>
                             </div>
                             <div className="flex items-center justify-between gap-[8px]">
                               <span className="text-[#9a9aa5]">Số tiền</span>
@@ -664,7 +663,7 @@ export default function AccountSettingsModal({
                                 {yearlyBilling ? PLAN_SPECS[checkoutPlan].yearlyLabel : PLAN_SPECS[checkoutPlan].monthlyLabel}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between gap-[8px] pt-[4px] border-t border-white/10">
+                            <div className="flex items-center justify-between gap-[8px] pt-[6px] border-t border-white/10">
                               <span className="text-[#9a9aa5]">Nội dung CK</span>
                               <button
                                 type="button"
@@ -677,6 +676,9 @@ export default function AccountSettingsModal({
                                 </span>
                               </button>
                             </div>
+                            <p className="text-[11.5px] text-[#7d7b78] m-0 pt-[4px] leading-[1.45]">
+                              Hệ thống kiểm tra giao dịch thật qua Techcombank. Nếu dùng thử nhanh, vui lòng nhập Key tại mục Mã kích hoạt.
+                            </p>
                           </div>
                         </div>
 
@@ -684,7 +686,7 @@ export default function AccountSettingsModal({
                           type="submit"
                           className="h-[36px] px-[18px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-bold text-white cursor-pointer hover:bg-[#c11119]"
                         >
-                          Tôi đã chuyển khoản · Kích hoạt gói {checkoutPlan}
+                          Tôi đã chuyển khoản · Gửi kiểm tra giao dịch
                         </button>
                       </form>
                     )}
