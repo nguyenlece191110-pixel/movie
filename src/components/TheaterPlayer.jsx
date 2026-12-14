@@ -33,7 +33,10 @@ function saveProgress(url, time, duration) {
   }
 }
 
-export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClose }) {
+export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClose, onProgressUpdate }) {
+  const onProgressUpdateRef = useRef(onProgressUpdate);
+  onProgressUpdateRef.current = onProgressUpdate;
+  const lastReportedRef = useRef(0);
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const hlsRef = useRef(null);
@@ -178,6 +181,11 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
     return () => {
       if (video && parsed?.url) {
         saveProgress(parsed.url, video.currentTime, video.duration);
+        onProgressUpdateRef.current?.({
+          item,
+          currentTime: video.currentTime,
+          duration: video.duration,
+        });
       }
       if (hlsRef.current) {
         hlsRef.current.destroy();
@@ -494,6 +502,15 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 setCurrentTime(t);
                 if (v.buffered && v.buffered.length > 0) {
                   setBufferedEnd(v.buffered.end(v.buffered.length - 1));
+                }
+                const now = Date.now();
+                if (now - lastReportedRef.current > 4000 && v.currentTime > 1 && v.duration > 0) {
+                  lastReportedRef.current = now;
+                  onProgressUpdateRef.current?.({
+                    item,
+                    currentTime: v.currentTime,
+                    duration: v.duration,
+                  });
                 }
               }}
               onLoadedMetadata={(e) => {

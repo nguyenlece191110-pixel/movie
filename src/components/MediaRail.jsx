@@ -1,63 +1,71 @@
 import React from 'react';
 import MovieAvatar from './MovieAvatar';
+import { formatTime } from '../utils/playerTime';
 
 export default function MediaRail({
-  items,
-  fallbackPoster = '',
-  onPlayItem,
+  historyItems = [],
+  onResumeItem,
+  onRemoveItem,
 }) {
   return (
     <section
       id="media-rail"
-      aria-label="Tập phim"
-      className="relative z-[2] w-full px-[20px] pt-[8px] pb-[44px] min-[621px]:px-[56px] min-[621px]:pt-[12px] min-[621px]:pb-[60px]"
+      aria-label="Tiếp tục xem"
+      className="relative z-[2] w-full px-[20px] pt-[8px] pb-[36px] min-[621px]:px-[56px] min-[621px]:pt-[12px] min-[621px]:pb-[48px]"
     >
       <div className="flex items-baseline justify-between gap-[16px] mb-[16px]">
         <h2 className="text-[20px] font-bold tracking-[-0.012em] m-0 text-white">
-          Tập phim
-          <span className="ml-[8px] text-[14px] font-medium text-white/45 tabular-nums">
-            {items.length}
-          </span>
+          Tiếp tục xem
+          {historyItems.length > 0 && (
+            <span className="ml-[8px] text-[13.5px] font-medium text-white/45 tabular-nums">
+              {historyItems.length}
+            </span>
+          )}
         </h2>
       </div>
 
-      {items.length === 0 ? (
-        <div className="rounded-[6px] border border-white/10 bg-[#141414] px-[24px] py-[36px] text-center">
+      {historyItems.length === 0 ? (
+        <div className="rounded-[6px] border border-white/10 bg-[#141414]/80 px-[24px] py-[28px] text-center">
           <p className="text-[14px] text-white/60 m-0">
-            Đang cập nhật danh sách tập phim...
+            Chưa có phim đã xem. Bấm phát một bộ phim để tự động lưu vị trí xem dở tại đây.
           </p>
         </div>
       ) : (
         <div className="scrollbar-dark flex gap-[14px] overflow-x-auto pb-[12px] snap-x snap-mandatory">
-          {items.map((item, idx) => {
-            const epNum = String(idx + 1).padStart(2, '0');
-            const showDuration =
-              item.duration && !/^(m3u8|hls|mp4|stream)$/i.test(String(item.duration).trim());
+          {historyItems.map((entry) => {
+            const key = entry.movieId || entry.streamUrl;
+            const pct = Math.min(100, Math.max(entry.currentTime > 0 ? 4 : 0, entry.percent || 0));
+            const timeLabel =
+              entry.duration > 0
+                ? `${formatTime(entry.currentTime)} / ${formatTime(entry.duration)}`
+                : entry.currentTime > 0
+                  ? formatTime(entry.currentTime)
+                  : 'Mới bắt đầu';
 
             return (
               <article
-                key={item.id}
-                className="group relative shrink-0 w-[230px] sm:w-[258px] lg:w-[276px] snap-start"
+                key={key}
+                className="group relative shrink-0 w-[240px] sm:w-[272px] lg:w-[292px] snap-start"
               >
                 <button
                   type="button"
-                  onClick={() => onPlayItem(item)}
+                  onClick={() => onResumeItem(entry)}
                   className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
                 >
                   <div className="relative aspect-[16/9] rounded-[6px] overflow-hidden bg-[#141414] border border-white/10 transition-all duration-300 ease-cinema group-hover:scale-[1.03] group-hover:border-white/30 group-hover:shadow-[0_18px_36px_-12px_rgba(0,0,0,0.85)]">
                     <MovieAvatar
-                      title={item.title}
-                      posterUrl={item.posterUrl || fallbackPoster}
+                      title={entry.seriesName}
+                      posterUrl={entry.backdropUrl || entry.posterUrl}
                       compact
                     />
 
-                    {/* Bottom gradient scrim for episode number legibility */}
+                    {/* Bottom scrim for legibility */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/85 via-black/30 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/88 via-black/30 to-transparent"
                     />
 
-                    {/* Hover play button */}
+                    {/* Center play-to-resume button on hover */}
                     <div className="absolute inset-0 z-[1] flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       <span className="w-[44px] h-[44px] rounded-full border border-white/85 bg-black/55 backdrop-blur-sm flex items-center justify-center text-white transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#e50914] group-hover:border-[#e50914]">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -66,31 +74,58 @@ export default function MediaRail({
                       </span>
                     </div>
 
-                    {/* Episode number badge */}
-                    <span className="absolute left-[10px] bottom-[8px] z-[2] text-[18px] font-black leading-none text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] tabular-nums">
-                      {epNum}
+                    {/* Exact timestamp badge */}
+                    <span className="absolute left-[10px] bottom-[10px] z-[2] px-[7px] py-[2px] rounded-[3px] bg-black/78 backdrop-blur-sm text-[11px] font-medium text-white/95 tabular-nums">
+                      {timeLabel}
                     </span>
 
-                    {/* Show duration only when meaningful (hide technical M3U8 tag) */}
-                    {showDuration && (
-                      <span className="absolute right-[8px] bottom-[8px] z-[2] bg-black/75 backdrop-blur-sm rounded-[4px] px-[6px] py-[2px] text-[11px] font-medium text-white/90 tabular-nums">
-                        {item.duration}
+                    {/* Percentage badge */}
+                    {entry.duration > 0 && (
+                      <span className="absolute right-[10px] bottom-[10px] z-[2] text-[10.5px] font-bold text-white/85 tabular-nums">
+                        {pct}%
                       </span>
                     )}
 
-                    {/* Subtle red progress hover accent line */}
-                    <span
+                    {/* Signature Netflix red progress bar */}
+                    <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#e50914] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"
-                    />
+                      className="absolute inset-x-0 bottom-0 h-[3px] bg-white/25 z-[3]"
+                    >
+                      <div
+                        style={{ width: `${pct}%` }}
+                        className="h-full bg-[#e50914]"
+                      />
+                    </div>
                   </div>
 
-                  <div className="pt-[9px] px-[2px] flex items-center justify-between gap-[8px]">
-                    <h3 className="text-[14px] font-semibold m-0 text-white/88 group-hover:text-white truncate transition-colors duration-200">
-                      {item.title}
+                  <div className="pt-[9px] px-[2px]">
+                    <h3 className="text-[14px] font-semibold m-0 text-white/92 group-hover:text-white truncate transition-colors duration-200">
+                      {entry.seriesName}
                     </h3>
+                    <p className="text-[12px] text-white/50 m-0 mt-[2px] truncate">
+                      {entry.episodeTitle ? `${entry.episodeTitle} · ` : ''}
+                      {entry.duration > 0 ? `Đã xem ${pct}%` : 'Tiếp tục xem'}
+                    </p>
                   </div>
                 </button>
+
+                {/* Remove from history button on hover */}
+                {onRemoveItem && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onRemoveItem(entry);
+                    }}
+                    aria-label={`Xóa ${entry.seriesName} khỏi lịch sử xem`}
+                    title="Xóa khỏi Tiếp tục xem"
+                    className="absolute top-[8px] right-[8px] z-[4] w-[28px] h-[28px] rounded-full bg-black/72 border border-white/25 text-white/80 flex items-center justify-center cursor-pointer opacity-0 group-hover:opacity-100 hover:bg-[#e50914] hover:border-[#e50914] hover:text-white transition-all"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                )}
               </article>
             );
           })}

@@ -12,6 +12,11 @@ import AccountSettingsModal from './components/AccountSettingsModal';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 import { getInitialFromName, recordBandwidthUsage } from './utils/authStorage';
+import {
+  getWatchHistory,
+  recordWatchProgress,
+  removeWatchHistoryItem,
+} from './utils/watchHistory';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
@@ -62,6 +67,21 @@ export default function App() {
   const [activePlaylist, setActivePlaylist] = useState([]);
   const [toast, setToast] = useState('');
   const [remoteEpisodesMap, setRemoteEpisodesMap] = useState({});
+  const [watchHistory, setWatchHistory] = useState([]);
+
+  const historyScopeKey = useMemo(() => {
+    const emailPart = (userAccount?.email || userAccount?.name || 'default').toLowerCase();
+    const profilePart = activeProfile?.id || 'main';
+    return `${emailPart}::${profilePart}`;
+  }, [userAccount?.email, userAccount?.name, activeProfile?.id]);
+
+  useEffect(() => {
+    if (!userAccount) {
+      setWatchHistory([]);
+      return;
+    }
+    setWatchHistory(getWatchHistory(historyScopeKey));
+  }, [userAccount, historyScopeKey]);
 
   const selectedMovie = useMemo(() => {
     const base = MOVIES_CATALOG.find((m) => m.id === selectedMovieId) || MOVIES_CATALOG[0];
@@ -298,10 +318,59 @@ export default function App() {
     });
   };
 
-  const handlePlayRailItem = (item) => {
+  const handlePlayRailItem = (entry) => {
     if (!checkAndTrackStreamBandwidth()) return;
-    setActivePlaylist(railItems);
-    setActivePlayerItem(item);
+    const movie = MOVIES_CATALOG.find((m) => m.id === entry.movieId);
+    if (movie) {
+      setSelectedMovieId(movie.id);
+      const eps = movie.episodes?.length > 0 ? movie.episodes : remoteEpisodesMap[movie.id] || [];
+      setActivePlaylist(eps);
+      const matchedEp =
+        eps.find((ep) => ep.id === entry.episodeId || ep.streamUrl === entry.streamUrl) ||
+        eps[0];
+      if (matchedEp) {
+        setActivePlayerItem(matchedEp);
+        return;
+      }
+    }
+    setActivePlaylist([]);
+    setActivePlayerItem({
+      id: entry.episodeId || entry.movieId || entry.streamUrl,
+      title: entry.episodeTitle || entry.seriesName,
+      kind: 'Tiếp tục xem',
+      streamUrl: entry.streamUrl,
+      posterUrl: entry.posterUrl,
+    });
+  };
+
+  const handleRemoveHistoryItem = (entry) => {
+    const key = entry.movieId || entry.streamUrl;
+    setWatchHistory(removeWatchHistoryItem(historyScopeKey, key));
+  };
+
+  const handlePlayerProgress = ({ item: playedItem, currentTime, duration }) => {
+    if (!playedItem || playedItem.isTrailer) return;
+    const parentMovie =
+      MOVIES_CATALOG.find(
+        (m) =>
+          m.id === playedItem.id ||
+          m.id === selectedMovie.id ||
+          m.streamUrl === playedItem.streamUrl ||
+          (m.episodes || []).some((ep) => ep.id === playedItem.id || ep.streamUrl === playedItem.streamUrl)
+      ) || selectedMovie;
+
+    const updated = recordWatchProgress(historyScopeKey, {
+      movieId: parentMovie.id,
+      seriesName: parentMovie.category === 'series' ? parentMovie.seriesName : parentMovie.episodeTitle,
+      episodeId: playedItem.id,
+      episodeTitle: playedItem.title || '',
+      streamUrl: playedItem.streamUrl || parentMovie.streamUrl || '',
+      posterUrl: parentMovie.posterUrl || '',
+      backdropUrl: parentMovie.backdropUrl || parentMovie.posterUrl || '',
+      currentTime,
+      duration,
+    });
+    setWatchHistory(updated);
   };
 
   const handleSelectMoreEpisodes = () => {
@@ -391,9 +460,9 @@ export default function App() {
         />
 
         <MediaRail
-          items={railItems}
-          fallbackPoster={selectedMovie.backdropUrl || selectedMovie.posterUrl}
-          onPlayItem={handlePlayRailItem}
+          historyItems={watchHistory}
+          onResumeItem={handlePlayRailItem}
+          onRemoveItem={handleRemoveHistoryItem}
         />
 
         <MovieCatalogGrid
@@ -423,6 +492,7 @@ export default function App() {
             item={activePlayerItem}
             playlist={activePlaylist}
             onSelectItem={setActivePlayerItem}
+            onProgressUpdate={handlePlayerProgress}
             onClose={() => setActivePlayerItem(null)}
           />
         </Suspense>
