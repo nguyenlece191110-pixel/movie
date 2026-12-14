@@ -241,14 +241,14 @@
 .poster-marquee-left {
   display: flex;
   width: max-content;
-  animation: poster-marquee-left var(--marquee-duration, 28s) linear infinite;
+  animation: poster-marquee-left var(--marquee-duration, 280s) linear infinite;
   will-change: transform;
 }
 
 .poster-marquee-right {
   display: flex;
   width: max-content;
-  animation: poster-marquee-right var(--marquee-duration, 32s) linear infinite;
+  animation: poster-marquee-right var(--marquee-duration, 280s) linear infinite;
   will-change: transform;
 }
 

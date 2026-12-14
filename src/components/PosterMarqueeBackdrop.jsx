@@ -32,7 +32,10 @@ export default function PosterMarqueeBackdrop() {
           <div key={row.id} className="w-full overflow-hidden">
             <div
               className={row.direction}
-              style={{ '--marquee-duration': `${row.duration}s` }}
+              style={{
+                '--marquee-duration': `${row.duration}s`,
+                animationDuration: `${row.duration}s`,
+              }}
             >
               {[0, 1].map((dup) => (
                 <div
