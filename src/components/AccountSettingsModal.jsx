@@ -56,8 +56,6 @@ function SmallIcon({ name, size = 15 }) {
       return <svg {...p} strokeWidth={1.9}><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>;
     case 'user':
       return <svg {...p}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3" /><path d="M6.2 18.6a6.2 6.2 0 0 1 11.6 0" /></svg>;
-    case 'layout':
-      return <svg {...p}><rect x="3" y="4" width="18" height="16" rx="2.2" /><path d="M12 4v16" /></svg>;
     case 'at':
       return <svg {...p}><circle cx="12" cy="12" r="4" /><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1" /></svg>;
     case 'mail':
@@ -214,31 +212,31 @@ export default function AccountSettingsModal({
   };
 
   const zBtnClass =
-    'inline-flex items-center gap-[8px] h-[32px] px-[12px] border border-[#e4e4ea] rounded-[8px] bg-[#fcfcfd] text-[#16161c] text-[13px] font-medium tracking-[-0.006em] shadow-[0_1px_1.5px_rgba(20,20,32,0.06)] cursor-pointer transition-all duration-150 hover:bg-[#f6f6f8] hover:border-[#d7d7de] active:translate-y-[1px]';
+    'inline-flex items-center gap-[8px] h-[32px] px-[12px] border border-white/15 rounded-[8px] bg-[#16171f] text-[#f3f2f0] text-[13px] font-medium tracking-[-0.006em] shadow-[0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer transition-all duration-150 hover:bg-[#1e202b] hover:border-white/25 active:translate-y-[1px]';
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Cài đặt tài khoản LUMIFLIX"
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#f1f1f4] text-[#16161c] [font-variant-numeric:tabular-nums]"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#060608] text-[#f3f2f0] [font-variant-numeric:tabular-nums]"
     >
       <div className="flex flex-col min-[881px]:flex-row items-stretch min-h-screen">
-        {/* Left Navigation Column (Zircon layout) */}
+        {/* Left Navigation Column (Dark Zircon layout) */}
         <div className="flex-none min-[881px]:w-[300px] min-[1181px]:w-[545px] flex justify-start min-[881px]:justify-end p-[20px] min-[881px]:pt-[20px] min-[881px]:pr-[30px] min-[881px]:pb-[28px] min-[881px]:pl-[20px] min-[1181px]:pl-[24px]">
           <nav aria-label="Cài đặt tài khoản" className="w-full min-[881px]:w-[232px] flex flex-col h-full min-[881px]:sticky min-[881px]:top-[20px]">
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center gap-[10px] py-[6px] px-[8px] m-0 mb-[24px] -ml-[8px] rounded-[8px] bg-transparent border-0 text-[13.5px] font-medium tracking-[-0.006em] text-[#16161c] cursor-pointer transition-colors hover:bg-[rgba(20,20,32,0.045)]"
+              className="flex items-center gap-[10px] py-[6px] px-[8px] m-0 mb-[24px] -ml-[8px] rounded-[8px] bg-transparent border-0 text-[13.5px] font-medium tracking-[-0.006em] text-[#f3f2f0] cursor-pointer transition-colors hover:bg-white/8"
             >
-              <span className="text-[#75757f]"><SmallIcon name="close" /></span>
+              <span className="text-[#9a9aa5]"><SmallIcon name="close" /></span>
               <span>Thoát cài đặt</span>
             </button>
 
             {NAV_GROUPS.map((grp, idx) => (
               <div key={grp.title} className={idx > 0 ? 'mt-[24px]' : ''}>
-                <p className="m-0 mb-[8px] px-[8px] text-[12px] font-medium text-[#9a9aa5] tracking-[-0.002em]">
+                <p className="m-0 mb-[8px] px-[8px] text-[12px] font-medium text-[#7d7b78] tracking-[-0.002em]">
                   {grp.title}
                 </p>
                 <div>
@@ -252,21 +250,21 @@ export default function AccountSettingsModal({
                           aria-current={isActive ? 'page' : undefined}
                           className={`group relative w-full flex items-center gap-[10px] h-[30px] px-[8px] rounded-[8px] border-0 text-[13.5px] tracking-[-0.006em] cursor-pointer transition-colors ${
                             isActive
-                              ? 'bg-[rgba(20,20,32,0.06)] text-[#16161c] font-medium'
+                              ? 'bg-white/10 text-white font-medium'
                               : item.id === 'logout'
-                                ? 'bg-transparent text-[#b42318] hover:bg-[rgba(180,35,24,0.06)]'
-                                : 'bg-transparent text-[#43434f] hover:bg-[rgba(20,20,32,0.045)] hover:text-[#16161c]'
+                                ? 'bg-transparent text-[#ff6b6b] hover:bg-[#e50914]/15'
+                                : 'bg-transparent text-[#b0aeaa] hover:bg-white/6 hover:text-white'
                           }`}
                         >
                           {item.dot && (
-                            <span aria-hidden="true" className="absolute -left-[16px] top-1/2 -translate-y-1/2 w-[5px] h-[5px] rounded-full bg-[#1f6f8b]" />
+                            <span aria-hidden="true" className="absolute -left-[16px] top-1/2 -translate-y-1/2 w-[5px] h-[5px] rounded-full bg-[#e50914]" />
                           )}
-                          <span className={`shrink-0 ${isActive ? 'text-[#16161c]' : item.id === 'logout' ? 'text-[#b42318]' : 'text-[#75757f] group-hover:text-[#43434f]'}`}>
+                          <span className={`shrink-0 ${isActive ? 'text-white' : item.id === 'logout' ? 'text-[#ff6b6b]' : 'text-[#7d7b78] group-hover:text-[#b0aeaa]'}`}>
                             <SmallIcon name={item.icon} />
                           </span>
                           <span className="truncate">{item.label}</span>
                           {item.badge && (
-                            <span className="ml-auto text-[11px] text-[#9a9aa5] bg-[rgba(20,20,32,0.05)] rounded-[5px] px-[6px] py-[2px] leading-[1.3]">
+                            <span className="ml-auto text-[11px] text-[#b0aeaa] bg-white/8 rounded-[5px] px-[6px] py-[2px] leading-[1.3]">
                               {item.badge}
                             </span>
                           )}
@@ -274,7 +272,7 @@ export default function AccountSettingsModal({
 
                         {item.children && (
                           <div className="relative pl-[20px]">
-                            <span aria-hidden="true" className="absolute left-[9px] -top-[4px] bottom-[15px] w-[1px] bg-[#e4e4ea]" />
+                            <span aria-hidden="true" className="absolute left-[9px] -top-[4px] bottom-[15px] w-[1px] bg-white/12" />
                             {item.children.map((child) => {
                               const childActive = activeTab === child.id;
                               return (
@@ -284,12 +282,12 @@ export default function AccountSettingsModal({
                                   onClick={() => handleNavClick(child.id)}
                                   className={`group relative w-full flex items-center gap-[10px] h-[30px] px-[8px] rounded-[8px] border-0 text-[13.5px] tracking-[-0.006em] cursor-pointer transition-colors ${
                                     childActive
-                                      ? 'bg-[rgba(20,20,32,0.06)] text-[#16161c] font-medium'
-                                      : 'bg-transparent text-[#43434f] hover:bg-[rgba(20,20,32,0.045)] hover:text-[#16161c]'
+                                      ? 'bg-white/10 text-white font-medium'
+                                      : 'bg-transparent text-[#b0aeaa] hover:bg-white/6 hover:text-white'
                                   }`}
                                 >
-                                  <span aria-hidden="true" className="absolute -left-[11px] top-1/2 w-[8px] h-[1px] bg-[#e4e4ea]" />
-                                  <span className="shrink-0 text-[#75757f]"><SmallIcon name={child.icon} /></span>
+                                  <span aria-hidden="true" className="absolute -left-[11px] top-1/2 w-[8px] h-[1px] bg-white/12" />
+                                  <span className="shrink-0 text-[#7d7b78]"><SmallIcon name={child.icon} /></span>
                                   <span className="truncate">{child.label}</span>
                                 </button>
                               );
@@ -302,28 +300,27 @@ export default function AccountSettingsModal({
                 </div>
               </div>
             ))}
-
           </nav>
         </div>
 
         {/* Right Main Panel */}
         <div className="flex-1 min-w-0 flex flex-col px-[16px] pb-[24px] min-[881px]:px-0 min-[881px]:pr-[12px] min-[881px]:pb-0">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-[7px] pt-[24px] pb-[15px] pl-[4px] text-[13px] text-[#9a9aa5] tracking-[-0.004em]">
-            <button type="button" onClick={onClose} className="bg-transparent border-0 p-0 text-[#9a9aa5] hover:text-[#43434f] cursor-pointer">
+          <div className="flex items-center gap-[7px] pt-[24px] pb-[15px] pl-[4px] text-[13px] text-[#7d7b78] tracking-[-0.004em]">
+            <button type="button" onClick={onClose} className="bg-transparent border-0 p-0 text-[#7d7b78] hover:text-[#b0aeaa] cursor-pointer">
               LUMIFLIX
             </button>
-            <span className="text-[#e4e4ea]">/</span>
-            <button type="button" onClick={() => setActiveTab('billing')} className="bg-transparent border-0 p-0 text-[#9a9aa5] hover:text-[#43434f] cursor-pointer">
+            <span className="text-white/20">/</span>
+            <button type="button" onClick={() => setActiveTab('billing')} className="bg-transparent border-0 p-0 text-[#7d7b78] hover:text-[#b0aeaa] cursor-pointer">
               Tài khoản
             </button>
-            <span className="text-[#e4e4ea]">/</span>
-            <span className="text-[#16161c] font-medium">{activeLabel}</span>
+            <span className="text-white/20">/</span>
+            <span className="text-[#f3f2f0] font-medium">{activeLabel}</span>
           </div>
 
-          <div className="flex-1 bg-[#fcfcfd] border border-[#e4e4ea] rounded-[12px] shadow-[0_1px_1px_rgba(20,20,32,0.03),0_12px_32px_-20px_rgba(20,20,32,0.28)] pt-[36px] px-[24px] sm:px-[34px] pb-[56px]">
+          <div className="flex-1 bg-[#101014] border border-white/10 rounded-[12px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] pt-[36px] px-[24px] sm:px-[34px] pb-[56px]">
             <div className="max-w-[512px]">
-              <h1 className="text-[20px] font-semibold tracking-[-0.022em] m-0 mb-[32px] leading-[1.2] text-[#16161c]">
+              <h1 className="text-[20px] font-semibold tracking-[-0.022em] m-0 mb-[32px] leading-[1.2] text-white">
                 {activeLabel}
               </h1>
 
@@ -332,38 +329,38 @@ export default function AccountSettingsModal({
                   role="status"
                   className={`mb-[20px] px-[12px] py-[9px] rounded-[8px] border text-[13px] ${
                     feedback.type === 'error'
-                      ? 'border-[#fecdca] bg-[#fef3f2] text-[#b42318]'
-                      : 'border-[#c3dde6] bg-[#e2eef3] text-[#175a72]'
+                      ? 'border-[#e50914]/45 bg-[#e50914]/15 text-[#ff8a8a]'
+                      : 'border-[#38bdf8]/40 bg-[#38bdf8]/12 text-[#7dd3fc]'
                   }`}
                 >
                   {feedback.text}
                 </div>
               )}
 
-              {/* TAB: Gói & Thanh toán (Zircon Billing replica) */}
+              {/* TAB: Gói & Thanh toán */}
               {activeTab === 'billing' && (
                 <div>
                   <section>
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-[#16161c]">
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
                       Gói thành viên
                     </h2>
-                    <p className="text-[13px] text-[#75757f] mt-[5px] mb-0 leading-[1.5]">
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
                       Thông tin gói xem phim hiện tại của bạn
                     </p>
 
                     <div className="mt-[16px]">
-                      <div className="border border-[#e4e4ea] rounded-[8px] py-[12px] px-[14px] bg-[#fcfcfd]">
+                      <div className="border border-white/10 rounded-[8px] py-[12px] px-[14px] bg-[#14151c]">
                         <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#75757f] text-[13px]">
-                            <span className="text-[#9a9aa5]"><SmallIcon name="tag" /></span>
+                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                            <span className="text-[#7d7b78]"><SmallIcon name="tag" /></span>
                             Gói hiện tại
                           </span>
-                          <span className="text-[13px] text-[#16161c] flex items-center gap-[7px]">
-                            <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-[#e2eef3] text-[#175a72] shadow-[inset_0_0_0_1px_#c3dde6]">
+                          <span className="text-[13px] text-[#f3f2f0] flex items-center gap-[7px]">
+                            <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-[#e50914]/20 text-[#ff6b6b] shadow-[inset_0_0_0_1px_rgba(229,9,20,0.4)]">
                               {currentPlan}
                             </span>
                             {!isPro && (
-                              <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-[rgba(20,20,32,0.05)] text-[#43434f]">
+                              <span className="text-[12px] leading-[1.4] py-[2px] px-[8px] rounded-[5px] bg-white/8 text-[#b0aeaa]">
                                 Trial
                               </span>
                             )}
@@ -371,45 +368,45 @@ export default function AccountSettingsModal({
                         </div>
 
                         <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#75757f] text-[13px]">
-                            <span className="text-[#9a9aa5]"><SmallIcon name="calSimple" /></span>
+                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                            <span className="text-[#7d7b78]"><SmallIcon name="calSimple" /></span>
                             Chu kỳ thanh toán
                           </span>
-                          <span className="text-[13px] text-[#16161c]">
+                          <span className="text-[13px] text-[#f3f2f0]">
                             {yearlyBilling || isPro ? 'Theo năm' : 'Hàng tháng'}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#75757f] text-[13px]">
-                            <span className="text-[#9a9aa5]"><SmallIcon name="calCheck" /></span>
+                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                            <span className="text-[#7d7b78]"><SmallIcon name="calCheck" /></span>
                             Ngày gia hạn
                           </span>
-                          <span className="text-[13px] text-[#16161c]">
+                          <span className="text-[13px] text-[#f3f2f0]">
                             {userProfile?.renewalDate || '15/01/2027'}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#75757f] text-[13px]">
-                            <span className="text-[#9a9aa5]"><SmallIcon name="users" /></span>
+                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                            <span className="text-[#7d7b78]"><SmallIcon name="users" /></span>
                             Thiết bị đồng thời
                           </span>
-                          <span className="text-[13px] text-[#16161c]">{isPro ? '4' : '1'}</span>
+                          <span className="text-[13px] text-[#f3f2f0]">{isPro ? '4' : '1'}</span>
                         </div>
 
                         <div className="flex items-center gap-[16px] h-[29px]">
-                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#75757f] text-[13px]">
-                            <span className="text-[#9a9aa5]"><SmallIcon name="coin" /></span>
+                          <span className="flex items-center gap-[9px] w-[136px] sm:w-[172px] shrink-0 text-[#9a9aa5] text-[13px]">
+                            <span className="text-[#7d7b78]"><SmallIcon name="coin" /></span>
                             Băng thông / kỳ
                           </span>
-                          <span className="text-[13px] text-[#16161c]">{creditsTotal} GB</span>
+                          <span className="text-[13px] text-[#f3f2f0]">{creditsTotal} GB</span>
                         </div>
                       </div>
 
                       <div className="flex flex-wrap gap-[10px] mt-[16px]">
                         <button type="button" onClick={() => setActiveTab('key')} className={zBtnClass}>
-                          <span className="text-[#75757f]"><SmallIcon name="arrowUp" /></span>
+                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
                           {isPro ? 'Đổi mã Key' : 'Kích hoạt Key Pro'}
                         </button>
                         <button
@@ -417,7 +414,7 @@ export default function AccountSettingsModal({
                           onClick={() => setYearlyBilling((v) => !v)}
                           className={zBtnClass}
                         >
-                          <span className="text-[#75757f]"><SmallIcon name="arrowUp" /></span>
+                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
                           {yearlyBilling ? 'Chuyển sang tháng' : 'Chuyển sang năm'}
                         </button>
                         <button
@@ -425,7 +422,7 @@ export default function AccountSettingsModal({
                           onClick={() => setActiveTab('profile')}
                           className={zBtnClass}
                         >
-                          <span className="text-[#75757f]"><SmallIcon name="arrowUp" /></span>
+                          <span className="text-[#9a9aa5]"><SmallIcon name="arrowUp" /></span>
                           Hồ sơ tài khoản
                         </button>
                       </div>
@@ -434,23 +431,23 @@ export default function AccountSettingsModal({
 
                   {/* Usage meter */}
                   <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-[#16161c]">
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
                       Mức sử dụng băng thông
                     </h2>
-                    <p className="text-[13px] text-[#75757f] mt-[5px] mb-0 leading-[1.5]">
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
                       Theo dõi dung lượng phát 4K &amp; HLS trong chu kỳ hiện tại.
                     </p>
 
                     <div className="mt-[16px]">
-                      <div className="border border-[#e4e4ea] rounded-[8px] pt-[13px] px-[14px] pb-[15px]">
+                      <div className="border border-white/10 rounded-[8px] bg-[#14151c] pt-[13px] px-[14px] pb-[15px]">
                         <div className="flex items-baseline justify-between gap-[16px]">
-                          <span className="text-[13px] text-[#75757f]">Đã sử dụng</span>
-                          <span className="text-[13px] text-[#16161c]">
+                          <span className="text-[13px] text-[#9a9aa5]">Đã sử dụng</span>
+                          <span className="text-[13px] text-[#f3f2f0]">
                             {creditsUsed}/{creditsTotal} GB
                           </span>
                         </div>
                         <div
-                          className="mt-[11px] h-[6px] rounded-full bg-[rgba(20,20,32,0.07)] overflow-hidden"
+                          className="mt-[11px] h-[6px] rounded-full bg-white/10 overflow-hidden"
                           role="progressbar"
                           aria-valuenow={creditsUsed}
                           aria-valuemin={0}
@@ -459,7 +456,7 @@ export default function AccountSettingsModal({
                           <div
                             style={{
                               width: `${creditsPct}%`,
-                              background: 'linear-gradient(90deg, #175a72, #1f6f8b)',
+                              background: 'linear-gradient(90deg, #b20710, #e50914)',
                             }}
                             className="h-full rounded-full transition-all duration-300"
                           />
@@ -477,7 +474,7 @@ export default function AccountSettingsModal({
                           }
                           className={zBtnClass}
                         >
-                          <span className="text-[#75757f]"><SmallIcon name="bars" /></span>
+                          <span className="text-[#9a9aa5]"><SmallIcon name="bars" /></span>
                           Xem chi tiết
                         </button>
                         <button
@@ -485,7 +482,7 @@ export default function AccountSettingsModal({
                           onClick={() => setActiveTab('key')}
                           className={zBtnClass}
                         >
-                          <span className="text-[#75757f]"><SmallIcon name="extLink" /></span>
+                          <span className="text-[#9a9aa5]"><SmallIcon name="extLink" /></span>
                           Cách hoạt động của Key
                         </button>
                       </div>
@@ -494,23 +491,23 @@ export default function AccountSettingsModal({
 
                   {/* Resource select */}
                   <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-[#16161c]">
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
                       Hạn mức băng thông
                     </h2>
-                    <p className="text-[13px] text-[#75757f] mt-[5px] mb-0 leading-[1.5]">
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
                       Dung lượng được cấp mới vào đầu mỗi chu kỳ xem phim
                     </p>
                     <div className="mt-[16px]">
                       <div
                         aria-disabled={!isPro}
-                        className={`flex items-center justify-between gap-[16px] h-[38px] px-[12px] border border-[#e4e4ea] rounded-[8px] bg-[#fcfcfd] text-[13px] ${
-                          isPro ? 'text-[#16161c]' : 'text-[#9a9aa5] cursor-not-allowed'
+                        className={`flex items-center justify-between gap-[16px] h-[38px] px-[12px] border border-white/10 rounded-[8px] bg-[#14151c] text-[13px] ${
+                          isPro ? 'text-[#f3f2f0]' : 'text-[#7d7b78] cursor-not-allowed'
                         }`}
                       >
                         <span>{isPro ? '100 GB 4K HDR — Đã kích hoạt Key' : '40 GB HD — 0đ'}</span>
-                        <span className="text-[#9a9aa5]"><SmallIcon name="chevronDown" /></span>
+                        <span className="text-[#7d7b78]"><SmallIcon name="chevronDown" /></span>
                       </div>
-                      <p className="mt-[7px] mb-0 text-[12.5px] text-[#9a9aa5]">
+                      <p className="mt-[7px] mb-0 text-[12.5px] text-[#7d7b78]">
                         {isPro
                           ? 'Gói Pro đang hoạt động qua mã Key của bạn'
                           : 'Nhập Key kích hoạt để mở khóa băng thông 4K'}
@@ -520,15 +517,15 @@ export default function AccountSettingsModal({
 
                   {/* Manage billing */}
                   <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-[#16161c]">
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
                       Quản lý thanh toán
                     </h2>
-                    <p className="text-[13px] text-[#75757f] mt-[5px] mb-0 leading-[1.5]">
+                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
                       Cập nhật phương thức thanh toán hoặc xem lịch sử kích hoạt Key
                     </p>
                     <div className="mt-[16px]">
                       <button type="button" onClick={() => setActiveTab('key')} className={zBtnClass}>
-                        <span className="text-[#75757f]"><SmallIcon name="card" /></span>
+                        <span className="text-[#9a9aa5]"><SmallIcon name="card" /></span>
                         Quản lý Key &amp; Hóa đơn
                       </button>
                     </div>
@@ -536,10 +533,10 @@ export default function AccountSettingsModal({
 
                   {/* Cancel */}
                   <section className="mt-[32px]">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-[#16161c]">
+                    <h2 className="text-[14px] font-semibold tracking-[-0.014em] m-0 leading-[1.35] text-white">
                       Hủy gói thành viên
                     </h2>
-                    <p className="text-[13px] text-[#9a9aa5] mt-[5px] mb-0 leading-[1.5]">
+                    <p className="text-[13px] text-[#7d7b78] mt-[5px] mb-0 leading-[1.5]">
                       Tài khoản sẽ quay về gói miễn phí khi kết thúc chu kỳ hiện tại
                     </p>
                   </section>
@@ -550,12 +547,12 @@ export default function AccountSettingsModal({
               {activeTab === 'key' && (
                 <div className="space-y-[20px]">
                   {userProfile?.licenseKey && (
-                    <div className="flex items-center justify-between gap-[10px] px-[14px] py-[12px] rounded-[8px] border border-[#c3dde6] bg-[#e2eef3]">
+                    <div className="flex items-center justify-between gap-[10px] px-[14px] py-[12px] rounded-[8px] border border-[#38bdf8]/35 bg-[#38bdf8]/10">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#175a72]">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#7dd3fc]">
                           Key đang kích hoạt ({currentPlan})
                         </div>
-                        <div className="text-[14px] font-mono font-bold text-[#16161c]">
+                        <div className="text-[14px] font-mono font-bold text-white">
                           {userProfile.licenseKey}
                         </div>
                       </div>
@@ -565,9 +562,9 @@ export default function AccountSettingsModal({
                     </div>
                   )}
 
-                  <form onSubmit={handleActivateKey} className="border border-[#e4e4ea] rounded-[8px] p-[16px] space-y-[14px]">
+                  <form onSubmit={handleActivateKey} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[14px]">
                     <div>
-                      <label htmlFor="license-key-input" className="block text-[12px] font-medium text-[#75757f] mb-[6px]">
+                      <label htmlFor="license-key-input" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
                         Nhập mã kích hoạt (Key)
                       </label>
                       <input
@@ -578,14 +575,14 @@ export default function AccountSettingsModal({
                           setLicenseInput(e.target.value.toUpperCase());
                           setFeedback({ type: '', text: '' });
                         }}
-                        placeholder="VD: LUMI-PRO-2026"
-                        className="w-full h-[38px] px-[12px] rounded-[8px] border border-[#e4e4ea] bg-[#fcfcfd] font-mono text-[13.5px] text-[#16161c] focus:outline-none focus:border-[#1f6f8b]"
+                        placeholder="Nhập mã kích hoạt"
+                        className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] font-mono text-[13.5px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="h-[34px] px-[14px] rounded-[8px] border-0 bg-[#1f6f8b] text-[13px] font-medium text-white cursor-pointer hover:bg-[#175a72]"
+                      className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
                     >
                       Kích hoạt Key ngay
                     </button>
@@ -595,18 +592,18 @@ export default function AccountSettingsModal({
 
               {/* TAB: Hồ sơ */}
               {activeTab === 'profile' && (
-                <form onSubmit={handleProfileSave} className="border border-[#e4e4ea] rounded-[8px] p-[16px] space-y-[14px]">
+                <form onSubmit={handleProfileSave} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[14px]">
                   <div className="flex items-center gap-[12px]">
-                    <span className="w-[44px] h-[44px] rounded-[8px] flex items-center justify-center text-[18px] font-bold text-white bg-[#1f6f8b]">
+                    <span className="w-[44px] h-[44px] rounded-[8px] flex items-center justify-center text-[18px] font-bold text-white bg-gradient-to-br from-[#e50914] to-[#b20710]">
                       {userProfile?.initial || 'L'}
                     </span>
                     <div>
-                      <div className="text-[14px] font-semibold text-[#16161c]">{userProfile?.name}</div>
-                      <div className="text-[12.5px] text-[#75757f]">{userProfile?.email || 'Chưa có email'}</div>
+                      <div className="text-[14px] font-semibold text-white">{userProfile?.name}</div>
+                      <div className="text-[12.5px] text-[#9a9aa5]">{userProfile?.email || 'Chưa có email'}</div>
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="profile-name-input" className="block text-[12px] font-medium text-[#75757f] mb-[6px]">
+                    <label htmlFor="profile-name-input" className="block text-[12px] font-medium text-[#9a9aa5] mb-[6px]">
                       Tên hiển thị
                     </label>
                     <input
@@ -614,12 +611,12 @@ export default function AccountSettingsModal({
                       type="text"
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      className="w-full h-[38px] px-[12px] rounded-[8px] border border-[#e4e4ea] bg-[#fcfcfd] text-[13.5px] text-[#16161c] focus:outline-none focus:border-[#1f6f8b]"
+                      className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13.5px] text-white focus:outline-none focus:border-[#e50914]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="h-[34px] px-[14px] rounded-[8px] border-0 bg-[#1f6f8b] text-[13px] font-medium text-white cursor-pointer hover:bg-[#175a72]"
+                    className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
                   >
                     Lưu hồ sơ
                   </button>
@@ -628,8 +625,8 @@ export default function AccountSettingsModal({
 
               {/* TAB: Bảo mật */}
               {activeTab === 'security' && (
-                <form onSubmit={handlePasswordChange} className="border border-[#e4e4ea] rounded-[8px] p-[16px] space-y-[12px]">
-                  <p className="text-[12.5px] text-[#75757f] m-0">
+                <form onSubmit={handlePasswordChange} className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px] space-y-[12px]">
+                  <p className="text-[12.5px] text-[#9a9aa5] m-0">
                     Đổi mật khẩu tài khoản (mã hóa PBKDF2-SHA256). Yêu cầu ≥ 8 ký tự, chữ hoa, chữ thường và số.
                   </p>
                   <input
@@ -637,25 +634,25 @@ export default function AccountSettingsModal({
                     value={currentPw}
                     onChange={(e) => setCurrentPw(e.target.value)}
                     placeholder="Mật khẩu hiện tại"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-[#e4e4ea] bg-[#fcfcfd] text-[13px] text-[#16161c] focus:outline-none focus:border-[#1f6f8b]"
+                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
                   />
                   <input
                     type="password"
                     value={newPw}
                     onChange={(e) => setNewPw(e.target.value)}
                     placeholder="Mật khẩu mới"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-[#e4e4ea] bg-[#fcfcfd] text-[13px] text-[#16161c] focus:outline-none focus:border-[#1f6f8b]"
+                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
                   />
                   <input
                     type="password"
                     value={confirmPw}
                     onChange={(e) => setConfirmPw(e.target.value)}
                     placeholder="Nhập lại mật khẩu mới"
-                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-[#e4e4ea] bg-[#fcfcfd] text-[13px] text-[#16161c] focus:outline-none focus:border-[#1f6f8b]"
+                    className="w-full h-[38px] px-[12px] rounded-[8px] border border-white/15 bg-[#0c0d12] text-[13px] text-white placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
                   />
                   <button
                     type="submit"
-                    className="h-[34px] px-[14px] rounded-[8px] border-0 bg-[#1f6f8b] text-[13px] font-medium text-white cursor-pointer hover:bg-[#175a72]"
+                    className="h-[34px] px-[16px] rounded-[8px] border-0 bg-[#e50914] text-[13px] font-semibold text-white cursor-pointer hover:bg-[#c11119]"
                   >
                     Cập nhật mật khẩu
                   </button>
@@ -664,8 +661,8 @@ export default function AccountSettingsModal({
 
               {/* Secondary tabs empty states */}
               {['linked', 'emails', 'watchlist_info', 'updates', 'support'].includes(activeTab) && (
-                <div className="border border-[#e4e4ea] rounded-[8px] p-[16px]">
-                  <p className="text-[13px] text-[#75757f] m-0 mb-[14px]">
+                <div className="border border-white/10 bg-[#14151c] rounded-[8px] p-[16px]">
+                  <p className="text-[13px] text-[#9a9aa5] m-0 mb-[14px]">
                     Mục {activeLabel} hiện chưa có cấu hình bổ sung. Quay lại Gói &amp; Thanh toán để quản lý gói thành viên.
                   </p>
                   <button type="button" onClick={() => setActiveTab('billing')} className={zBtnClass}>
