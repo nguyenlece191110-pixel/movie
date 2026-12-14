@@ -465,7 +465,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                 <div className="pt-[14px] border-t border-white/15">
                   <div className="flex flex-wrap items-center justify-between gap-[8px] mb-[12px]">
                     <div className="text-[13px] font-medium text-white/75">Chọn ảnh đại diện</div>
-                    <div className="flex items-center gap-[6px]">
+                    <div className="flex flex-wrap items-center gap-[6px]">
                       {AVATAR_COLLECTIONS.map((col) => (
                         <button
                           key={col.id}
