@@ -88,6 +88,4344 @@
     ]
   },
   {
+    "id": "kf-8424de7d55b6",
+    "category": "series",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Xóm nhỏ",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 33",
+    "meta": [
+      "Tập 33",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trâm, một cô gái 19 tuổi bồng bột và ngang bướng, quyết định rời nhà lên Hà Nội sau cuộc tranh cãi với bố. Tại một xóm trọ nghèo, cô phải học cách tự lập, kiếm sống và đối mặt với những thử thách của cuộc đời. Những cuộc gặp gỡ với Phong và những người lao động xa quê giúp Trâm dần trưởng thành, thấu hiểu giá trị của tình thân, tình yêu và sự sẻ chia giữa người với người.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261022%2FRqe5nHAL%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a87589aa4511d460fe11e7e85807a1e2da4d34c3",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261022%2FRqe5nHAL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "29fdf611f9c43933107035f3dddd98a2093e64d7",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261023%2FmiLM1FkB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "2138b5cb4487b5709589e1b35ef20de64b479d34",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261023%2FMAKxch0K%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "2ad69fc621055a88c2e87d8699b11798062fba5b",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261026%2Fxc2PVFgC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "126b25bda81e6e5cc228d8cec9d781a88169b4af",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261027%2FTwAorJ9w%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "4e52ee1940d4aa8ae3ddac9d3f26ef641d849bba",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261028%2FMBTGqSPO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "17edafc7d4734628c7280883bd3df0260a2bc400",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261030%2Fd0zkRcP2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "bd2e1f2aed66fb8926c5b932d18af4b355360b4b",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261104%2FaKgLt0BA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "23bccd7896907196dcfa43ab7f9a10a3e5c3cad9",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261104%2Fd7DZACdy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "3b3ac2817b46c01ed8477b6c512c8f8473af5d82",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261105%2Fojql2tdn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "fecb5d9bba1af0c4bb86b389f379bcf334a72fd9",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261106%2FrTqD828K%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "b9dff23cbb60edbea882f11d3525d33a882f556f",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261107%2FXy68AXzx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "4ed429d773ac1ec60b114bce7094a560ac824721",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261110%2FQWA0irx7%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "722d71445260ce0d115eb9a120bf7d4cefd85332",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261111%2F168G1q7L%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "e6f62601b8fe02c0f9bd0ca0b417beb5441f9085",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261112%2F2pWftv7I%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "e5f2a89e06b18ac1762ae9e31f9eabcf6025640f",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261114%2Fm1toLdZp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "94238af0ec78c26b817d03652a8dc3c0dab88671",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261117%2F3I9hOJlD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "bea80463b883437481c9f0f30d29182867569e1e",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261119%2FAYBAKlkf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "35504c7fe6b4b6bde8e4ab5eb5c76c5bb887b5e5",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261119%2F2XMk7mP9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "a783539ae165ed95b7dbe750a02dde5ef12ee5f6",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261120%2Fw1kiHNby%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "a07e368e7c02a94310c9f4a2a50a85de777450c1",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261121%2FgflImBTs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "f472f6c900df2a8945428c37f0d4e159842984c7",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261124%2FkfVTXH8Y%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "e0b03d609e1b1a6c482b1110da5523245066ed33",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261127%2Fh4B6pbxI%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "76538430ecf22ca72da446aa836fe15a6f8a31f4",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261127%2FZhDEOWBx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "f96569350e0613e8340ff3ab35dae5c7c936cee8",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261201%2F1SQW3u2Y%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "b917dbe7f460ecb3120983e81ebc60b68987322c",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261201%2FhihsDSMF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "15326fbc04e65a7d03a667231afe2ed7f0df07ed",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FfmZ8pSLZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "ad62d779afe167e2b03f4069db73cc97722be295",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fo9H1EYH6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "7f3c2d2871cc3224482f6f231a1e4b0ef3432ae3",
+        "title": "Tập 29",
+        "kind": "Tập 29",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fg8wk1FoK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "31a28b65d6f12861f1b18bb1565c83b972e7646f",
+        "title": "Tập 30",
+        "kind": "Tập 30",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FVGJ6Zvvn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "d94abe151244a96ac7bd62e51384301bf5b9ad2a",
+        "title": "Tập 31",
+        "kind": "Tập 31",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fsh4VhGCm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "cceacdf2145d75d8d1293de8c56de08bf9c5f027",
+        "title": "Tập 32",
+        "kind": "Tập 32",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FncpmNSDp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      },
+      {
+        "id": "b41d76420a8ef505b0295d91c509a3a6208413e6",
+        "title": "Tập 33",
+        "kind": "Tập 33",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FygPhcuTp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/xom-nho-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-3ed98d8dcdbc",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Sinh Tử",
+    "episodeTitle": "Tập 01",
+    "tagline": "2019 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2019",
+    "badge": "Tập 08",
+    "meta": [
+      "Tập 08",
+      "16+",
+      "2019",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sinh tử khắc họa cuộc chiến chống tham nhũng của Bí thư Tỉnh ủy Văn Thành Nhân (Trọng Trinh) cùng những người cộng sự của ông, trong đó nổi bật lên vai trò của Viện Kiểm sát Nhân dân tỉnh. Thông qua đó, nêu lên khát khao làm trong sạch bộ máy địa phương, tính thượng tôn pháp luật và sự ấm áp của tình người.",
+    "cast": [
+      "Hoàng Dũng",
+      "Trọng Trinh",
+      "Đinh Thuý Hà",
+      "Việt Anh",
+      "Mạnh Trường",
+      "Chí Nhân"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FcK9Sjeqp%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "643b063283d473273cc0adc6c417f5290ca43ede",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FcK9Sjeqp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "bd1dd5e1c455caea750ab62cab23f5959cbf204b",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FNYEr1fMl%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "a25f1d6f7ba0bf5ec1d9d7f6b352f603ec215abc",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FHjDR0CKy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "8660fe4b603957180c1a00e34919bfccad936608",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FvkehmY9m%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "2d43c937b7970f39f223d86bb4344d430f9efb0d",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Ff0G9eDoQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "c683bc38a19b980ecbf3c6c53ce174a7b57d9adb",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fbu1pfiEK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "f8e2c0dd9422d29582b0fffa1683305742138489",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FDankEoD8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "1864d5fb3ca6b6dfb389bc55e406c13888b73257",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261212%2FXebO26Yg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "d9314da4d48ae218a326cea92056e3f5020d8d81",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FJzr0sJ2n%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "6a3adc1639500516f4260689113047303a35b324",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FLdrXgOow%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "270f205606e919c0311bbd1b2cf17fb76048432c",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FgBzNZKLg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "f7a34d9d9cf884b865d137a612b4653a5f7294bc",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F81ZdLNb4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "05b960e54037d3c999f614696ee70ab36cd27e70",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FhfPwXh2y%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "99022c12e875c569677eb7dd3c503164e9c18248",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FCGKjW8Eg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "f2d95d205ee9ead474e0cabcecc159768312868a",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fci9Kp5Ss%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "0826e48947788e65123e5b871012fb6d6f46c543",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FEDZtDbSu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "68fdd3d397a926328b02e57238e3c028234553ca",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FFqTTDDsD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "6de9f97791d83d8a4c89660bc02e618f09f86b97",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fy8L3fv7t%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "08f54bfb6466a455d6e199f47f9cff3c2520b380",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Foq71NyYk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "0a799dfdb988d649b48492996cd895d4f6a0adf1",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FbVdhcw6z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "c82785d1ebb5043c018a6a1819f3de9ed919cfb0",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F06pv6fnw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "86f013ea21a7331b0396333c61a9b1b9ff19335c",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F98UQVix6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "e4c8b3ab7aa25acb484aa31e4dea9e5bf0d2aed1",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FVEGxGmgF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "43096c90c624d7f490418e271ad61ebbdb992cef",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FCtQh0dT9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "dcb114794e1e1289cc8127f0fa8efa7572c97986",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FHeghvIiO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "47ab5a790fde4d556bd58545e83817c01829df90",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FnMxfePL5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "f3fc39bc071e39192c54431d246787538cf1dac4",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F61gqzoXC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "c5132b0976f3927abe229913a1fca9ea17ae30f4",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FnMWnsP4t%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "ecae403f38c27c7fa0f68b752258f8c9406f6e4c",
+        "title": "Tập 29",
+        "kind": "Tập 29",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FhArjlvHD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "39d3e29115fc6a74d21fb7d6ffc215794b6588b7",
+        "title": "Tập 30",
+        "kind": "Tập 30",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FNf869CIR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "bca5f89525979b55e98792fde1fd85ef0b6f9edc",
+        "title": "Tập 31",
+        "kind": "Tập 31",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fqz958qIi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "cc9d66bbde8969a494002c98e05ddff3abd117a9",
+        "title": "Tập 32",
+        "kind": "Tập 32",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FKCyxnt7Z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "cb847aa3c422caff45ac88f78ff04b03061f0f3a",
+        "title": "Tập 33",
+        "kind": "Tập 33",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FVd9VxCKk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "76ce6b4b185d8e44e7fe6bf28d186d8e10d82703",
+        "title": "Tập 34",
+        "kind": "Tập 34",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FLzCGvWmH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "27f041b3ee1a414303648ad464223bff685a805a",
+        "title": "Tập 35",
+        "kind": "Tập 35",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FfRNC0tbq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "618974c564a7a3e240310d38b933b79ee120a282",
+        "title": "Tập 36",
+        "kind": "Tập 36",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fesrjdvun%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "30618691764d23bafae422db42104d358b90a031",
+        "title": "Tập 37",
+        "kind": "Tập 37",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FlBZr7GZU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "09e00d060a0ce6e43496219629825a87d795f3b0",
+        "title": "Tập 38",
+        "kind": "Tập 38",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fg4AitjA1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "75a622d7515cd3aba13c806045e22aa799b5285a",
+        "title": "Tập 39",
+        "kind": "Tập 39",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FF17hBsLT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      },
+      {
+        "id": "7f8c5e532b9cf3198d711aafd5a282ec0963ebe5",
+        "title": "Tập 40",
+        "kind": "Tập 40",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FMTou9xGr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-b4930b86e303",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Cảm Ơn Người Đã Thức Cùng Tôi",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Cảm Ơn Người Đã Thức Cùng Tôi là một hành trình cảm xúc của những người trẻ đi tìm đáp án cho câu hỏi “Ước mơ của bạn là gì?”, để rồi chính họ khi bước vào thế giới trưởng thành dần nhận ra câu hỏi quan trọng nhất là “Mình muốn thực hiện ước mơ đó cùng ai?",
+    "cast": [
+      "Võ Phan Kim Khánh",
+      "Trần Doãn Hoàng",
+      "Nguyễn Hùng"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260505-1/84dd9f7b90730c33851c51114ebfc52e.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260505-1/1768d1faf91a6bfbafe0edac3df738a5.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2F2wHpTWZO%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9b05ae9cb5786d0c6aaa6b6fdca08b6413ee0079",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2F2wHpTWZO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260505-1/84dd9f7b90730c33851c51114ebfc52e.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-c64620be00e0",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Căn Nhà Không Mái Che",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 22",
+    "meta": [
+      "Tập 22",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lấy bối cảnh một vùng trung du Bắc Bộ vào những năm 2010, \"Căn nhà không mái che\" mang tới câu chuyện của những con người lao động nhỏ bé, ngày ngày vật lộn với cơm áo, nợ nần và những lo toan đời thường. Ở đó, những người cha, người mẹ luôn đặt sự bình an và tương lai của con cái lên trước hạnh phúc riêng, chỉ mong dựng cho con một “mái che” đủ vững vàng trước những bất trắc của cuộc sống.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261012%2FNBw3Rz63%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "8d99db759c9369b3be8b7d90c7ef9623b5a099c1",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261012%2FNBw3Rz63%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "cd38d6601af1e80fb65cdbd2bb89f398d42d6f6f",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261013%2Fr2mFH6iV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "2db259a1c9f672c4190f25bd688cc2fa43fe108c",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261014%2FtWMgeUd9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "46ec5ba0b2506b0b75f043eb6ab39db6219e9f1e",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261020%2FUVOY2byL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "efa6a71466023610b17e16894dbe4bfb463150ce",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261020%2FQ57VS4Fs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "2b8db5368e155c99aead4c9c1de761124e60a25a",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261022%2FgvTHTA7n%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "f3537204083b3f28ba204a6772d89b7fa89206fb",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261026%2FLjbY4Eoj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "9fcba5ee8ee9066176632c2bfa0583984b2d9459",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261027%2FpW6vC0uS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "7c157dc672d919aeba51b7dd373c632cc3f9d89c",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261028%2FKdtqpdRp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "fc5625b57bb1aba367777243bffc342cb7a89e3d",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261102%2FjcxrXMho%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "822945e6d8754f90315055bea29c14229e83dd5e",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261104%2FBeYMFaP0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "bf3f01c6380555d53acb979b6654845fbf6af867",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261110%2FR7QYll6u%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "4071f9629c50c239dcc7659abc88bc55cb8897ae",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261110%2FM0g3pAtd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "0f3f8215fa5ff72be8cb41aed8142467e5ae3aa3",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261111%2F9RsSqGlQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "ae42f76841f089293347d39c564ecc982492240a",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261112%2Fq8aLSX1J%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "0410c2c18b2ee8a158d86860e08700d1e1f65527",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261117%2FtTUb4bNz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "a6d529b6c64ac2932413c1cbbfbd4dcd0b2483cf",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261119%2F5ylSPeuh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "6d80157333d552e3f895c0ee4688523245d8e9db",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261119%2FqnqY1t12%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "3e56962f127605731fce97a1950489bd5960e999",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261124%2FHEBtYiO7%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "23f37c7efeb02b8e85fff41dc78f593da0526d91",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261126%2FHklZcTM0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "9f43dedb2f002ac870555ba33f320dea8621bb5a",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261201%2FkseNkdta%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      },
+      {
+        "id": "77b1fd71e3d37c96722b42f166d7e503b200a3be",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261201%2F6zG0wPxz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261013/can-nha-khong-mai-che-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-cf9c21924bff",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Thần Nguyện Vì Bệ Hạ",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 3",
+    "meta": [
+      "Tập 3",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bát hoàng tử Nam Cung Minh có một sở thích bí mật mà người ngoài không ai hay biết. Chàng không mê mỹ nhân, cũng chẳng màng châu báu; điều duy nhất chàng say mê là để lại dấu vết trên người ta. Mỗi vết thương mới chồng lên sẹo cũ, chàng còn nhớ rõ hơn cả ta. Trớ trêu thay, vị điện hạ có ham muốn chiếm hữu đến mức bệnh hoạn ấy vẫn chưa biết rằng vị mưu sĩ trước mặt mình, luôn cúi đầu ngoan ngoãn, mỗi đêm trước khi ngủ đều thầm nhẩm cùng một cái tên: Nam Cung Vấn. Phụ hoàng của chàng. Kẻ thù của ta.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261123/than-nguyen-vi-be-ha-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261123/than-nguyen-vi-be-ha-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261123%2FvcYSWToM%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "959a632a3b02656f8208be8e8041131561166c98",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261123%2FvcYSWToM%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261123/than-nguyen-vi-be-ha-poster.webp"
+      },
+      {
+        "id": "af2a7321d93f9604c6a8575fd5a498784d5c3b3a",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261123%2F94rSs16R%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261123/than-nguyen-vi-be-ha-poster.webp"
+      },
+      {
+        "id": "352822a056a6df9a6d4b5519c4c7b323f9deee42",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261129%2FgQzC3aX1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261123/than-nguyen-vi-be-ha-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-e47e1691a8b4",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Đội Bóng Nữ Làng Xuân",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 25",
+    "meta": [
+      "Tập 25",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bộ phim truyền tải thông điệp về hành trình vượt qua giới hạn bản thân, thay đổi cuộc đời của những người phụ nữ thông qua niềm đam mê với trái bóng tròn.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260903%2Fc4R4oMta%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "698d95c399853090ea46f494d8e0e50662998ce3",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260903%2Fc4R4oMta%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "4439729225e270a548322f28102938232636f58e",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260904%2F5CD7wkGU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "b37fa83b8ea3f14759b7308b7b2f82122417dc62",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260911%2FAX7YTMiY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "44555ab8dfbd8adb0e92675167dca7a4f9621cd4",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260911%2Fp5vylLvO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "d2a035ef380fe610ade1535e4e0803dafd637ff7",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260917%2FD7dbiVdH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "5bd27c9255c18c5f0819626f591f60681e0c41aa",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260918%2FtEwE7b3K%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "6fd5ae6336fb38875d5070c0146f26832c8b3443",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260925%2FvKNuYII4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "933e3ee8800f6f2a1a90b41ed3403f8df7943d58",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261001%2FlYXpCHbS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "e548d6aa7c6c22802bd8dc7baa0446efce158fe5",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261006%2FmnKRZClh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "4fcb18a37c6f8790fcf5635005509036422ea197",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261008%2F8OspHpM5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "9f6e5185659c0c787a22c1fe38043e966629f157",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261009%2F6a5lAZQ9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "652ca5e4e51c134c36b6175a2499f5a32c3f0dde",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261015%2FWavinJxV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "622624c4ebccb11b52e29da8b64d41a86ceb1624",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261016%2FYvVLWYzT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "6b6aa66b2ac3a831ca9af58697cc1d3c7560573d",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261022%2FS6tIswV4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "ffdf7a095800d86b4dcb60e8c171f49e0c719527",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261023%2FPDHenDac%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "d7e529fcd405f799673e4215ca9011b8d5be34a6",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261030%2FYBVBRC1A%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "48ffaff516dfde2a01f5e458c871d065645ad161",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261031%2FbHSEOgLt%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "27b178abf87736bd5276746e3f46d14e738717d5",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261106%2FBhOESTvp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "23f11eaf6bedb2e5083728708612422bac6c79c4",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261107%2FNPciL1xf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "1ba08067b9c50da0ebf7379592e9327636c10262",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261114%2FDPxFPUMm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "93fee2e2ea6fab1ab09421a872e2c1ba76652fff",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261114%2FJi06tI5s%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "1874e4c01d65aff08b2914ed567646a3dee0ef0f",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261120%2F4OmaibfW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "b1afff38e14fc2c2eecab6afb968e2a51f7ddd53",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261121%2FYG9KFQ0T%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "23ed695af959589acf07e7393ffd4bd773fdd3e5",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261127%2FV2MPZvYP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      },
+      {
+        "id": "314defabca04ac76d698461b4d8241837fb30fc3",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261128%2Fw64sMTsn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260905/doi-bong-nu-lang-xuan-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-f79515a8caa9",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Cô Dâu Ma",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "4.0",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một chiếc váy cưới gia truyền, một cô dâu đã khuất, một cô gái Việt vô tình đánh thức lời nguyền bị chôn vùi suốt nhiều thập kỷ, mở ra những bí mật kinh hoàng của gia tộc vị hôn phu.",
+    "cast": [
+      "Kritsanapoom Pibulsonggram",
+      "Rima Thanh Vy",
+      "Karnpicha Pongpanit",
+      "Narupornkamol Chaisang",
+      "Công Dương",
+      "Jun Vũ"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261128/co-dau-ma-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261128/co-dau-ma-poster.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261128%2FZJdTL2BU%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "110c8cedc21c633a8978f0bc41643746c20c6153",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261128%2FZJdTL2BU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261128/co-dau-ma-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-9d28f21108dc",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Nhà Ma Xó",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Nhà Ma Xó xoay quanh câu chuyện về bà Hiền, người phụ nữ một mình nuôi 3 người con sau tai nạn chồng qua đời. Mọi chuyện bắt đầu khi người con trai giữa trong một lần thả lưới bắt cá vớt được một cái khạp bằng sành, nắp đậy kín. Từ đó, những hiện tượng kỳ quái liên tiếp xảy ra trong gia đình.",
+    "cast": [
+      "Ngô Quang Tuấn",
+      "Huỳnh Đông",
+      "Vân Trang",
+      "Hoàng Kim Ngọc",
+      "Lâm Thanh Nhã",
+      "Thạch Kim Long"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260517-1/36b8ba62a91578879b6ee80f0cd8fa6f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260517-1/6afbc74dcc0c363fe03b227e08b583ac.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261127%2Fp8eHTTmV%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "94cf99db9f9b690f1242ba4865df2cfae03ec8d1",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261127%2Fp8eHTTmV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260517-1/36b8ba62a91578879b6ee80f0cd8fa6f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-3244ea8bad09",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "country": "vietnam",
+    "seriesName": "Dưới Đáy Hồ",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Viễn tưởng · Việt Nam",
+    "rating": "10.0",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Dưới Đáy Hồ là bộ phim kinh dị siêu nhiên lấy cảm hứng từ truyền thuyết đô thị về Hồ Đá Tử Thần - nơi luôn bao phủ bởi những câu chuyện bí ẩn mà giới trẻ thường truyền tai nhau.",
+    "cast": [
+      "Karen Nguyễn",
+      "Kay Trần",
+      "Thanh Duy",
+      "Lâm Hoàng Oanh",
+      "Nguyên Thảo",
+      "Mạc Trung Kiên"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261030/duoi-day-ho-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261030/duoi-day-ho-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261030%2FPhvUF3XB%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "05954bd5deff0c81d3f234eac854cb96f3ea17e5",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261030%2FPhvUF3XB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261030/duoi-day-ho-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-685a356e854a",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Quỷ Bắt Hồn",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Quang Tuấn tái xuất trong phim kinh dị Quỷ Bắt Hồn, nơi một gia đình tưởng chừng bình thường dần bị bao vây bởi những hiện tượng quỷ dị. Khi nỗi sợ không còn dừng lại ở cảm giác… mà trở thành thứ có thể nghe thấy, có thể gọi tên: “Đúng tháng đúng ngày, hồn về theo quỷ”.",
+    "cast": [
+      "Quang Tuấn",
+      "Đinh Y Nhung",
+      "Anh Phạm",
+      "La Thành",
+      "Uy Trần",
+      "Quốc Tân"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261026/quy-bat-hon-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261026/quy-bat-hon-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261026%2F2clev3ZX%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f8afa520dedc73e77305e3d1c3ae6964410e3236",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261026%2F2clev3ZX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261026/quy-bat-hon-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-bc60af792f7d",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Phù Sa",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Hoàn Tất (40/40)",
+    "meta": [
+      "Hoàn Tất (40/40)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện bắt đầu tại xóm Bình Hòa ven sông Tiền, nơi những vụ sạt lở liên tiếp khiến nhà cửa, vườn tược đứng trước nguy cơ biến mất. Người dân hoang mang, những lời đồn về đất đai mất giá xuất hiện, cò đất lảng vảng và ngày càng nhiều gia đình nghĩ tới chuyện bán đất, rời quê. Đúng lúc ấy, Phù Sa (diễn viên Trúc Mây) từ thành phố trở về mang theo một kế hoạch đầy tham vọng: Nâng giá trị cây ca cao, tạo ra sản phẩm của Bình Hòa và từ đó mở thêm sinh kế cho người dân.",
+    "cast": [
+      "Truc May",
+      "Huỳnh Anh",
+      "Lê Minh Thành",
+      "Việt Anh"
+    ],
+    "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260819/phu-sa-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2FP5zaDB5g%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "90fa91a6a6107907173ad166ca1ba6ec74f7ae12",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2FP5zaDB5g%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "0cec6a938677ead6a6c14f684a4024339fa838c1",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2FVILOFU61%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "0234998405cb405b8eb034e4aeec952fd8c51923",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260822%2FbhFoswjK%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8ef2e08203dbc13177880fd4b1e33233fbcbc815",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260824%2FB0n5kApz%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "52c9623d6ccb68d79363ff262a7badc425533cdd",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260826%2Fd80eezhb%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "214b70788f650ee93651db26b180bb11b9d5010c",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FDqHUzUoM%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "7b4780a9139091fe948aafb4b79bbd0359ad2a11",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FmgDLlqa2%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "a3f1d4057070f64541a1d8beea389b2c031780c6",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260831%2FpeO09I56%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "5313284105658403aa74dfeb71f8352623aecb4c",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260901%2FaUBV1oN9%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "822478b9ae43b108f55aeb758f0130f17b09926d",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260903%2Fy99NpBpG%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8bc1b1deba0ff0dd8cba782e3d9f9bd7ad43c510",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260904%2F4UQ4i5rE%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8041156119b43acd7a8479eaf4819f53ccd3e96d",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260907%2FGwE4FoCQ%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "fc25271e7baee28f793f5ac310851979a8486d7e",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260908%2F1K8JJ3xT%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "5c25cec3f45d47a4deb9ca293c7044d5b6a342af",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260909%2FtEOa3GuZ%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "65c2f3465b1f30859a8b7c81211a446e1bb49a55",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260911%2FEld5lUlq%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "159bd0a05a4894b91e46805d3c98ecf21553e26d",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260911%2FJKmPe9eE%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "6431495b2ded232021eafadbad45dc142c42636c",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2FtjpD27xw%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "3f4f82497d34c65356a4de5e9a19e30dce634f73",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2FDHUJ6iKS%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8bb72c38da3e52ad88ccece9f59ea247f8d29663",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2FDMTDIPMX%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "88d27021a7f9751d3c81b1471a8065e3eff46b71",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260917%2FRcgQueIK%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "fb55bde4761e880249b272355b5549d7a6c65c17",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260918%2F0InOAwzJ%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8232879511e86022c7b8428683078dd1474ba8db",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FzqUAymJs%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "3c3cdbe7c52cfd4462ea033b12379352c66cf710",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FwtOWvZCs%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8518ce0cdc078fa1f75dfc336d741699ce4626d2",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260924%2FWR4YJgls%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "3314aea5618c62512f4f05fff9695db34cc27bc8",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260925%2FwSnWzgnp%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "58e0018e5ba3b8881e427d7d85202975b8aa601e",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260928%2FVIcdL5Rm%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "b3838d6a06fc2efaba3e3908322c39cf554e7b2e",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260928%2FCWpFdttz%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "09c8bffe87d212b7ef78e648d4b6daa7d707f352",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260929%2FJvQasWV3%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "5662142d12e531837e88f9dce83828111fe56955",
+        "title": "Tập 29",
+        "kind": "Tập 29",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260930%2FqeskJ3rq%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "840311e88b2f0b68452d4434b89b31a2a4dd30ed",
+        "title": "Tập 30",
+        "kind": "Tập 30",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261006%2FcVa5qOVt%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "9ef8b380a3b572a41f4a71870ea10488bf15b86a",
+        "title": "Tập 31",
+        "kind": "Tập 31",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261007%2FIpaugI59%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "e9a76acac37abe388caf74aa90c9747ad0da8b5f",
+        "title": "Tập 32",
+        "kind": "Tập 32",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261007%2FqxV63SW8%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "dfc197e1c2f26d5792198aa88bde68b78c22add0",
+        "title": "Tập 33",
+        "kind": "Tập 33",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261008%2FEclZjGCn%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "77e7c23874567401456db3ff15de3ae28b0ab3c7",
+        "title": "Tập 34",
+        "kind": "Tập 34",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261009%2FRGp9obR6%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "a5d4c7f3880e7a1ab38e4ce9d76cea539bbe8b64",
+        "title": "Tập 35",
+        "kind": "Tập 35",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261013%2F00Gsd8Up%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "c28b0c37aab7370f908c966794ba358acec02c09",
+        "title": "Tập 36",
+        "kind": "Tập 36",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261014%2FAli6I7Ug%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "d1fa66644e4dfe743c8fbb1147bf12f9a5604ac6",
+        "title": "Tập 37",
+        "kind": "Tập 37",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261015%2FtOV5f7hC%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "8fa25c61288992ab2790ad1a8975c553d4bfcb06",
+        "title": "Tập 38",
+        "kind": "Tập 38",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261016%2FNxo7ufr3%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "9237581cfb90554cf49fd281bb39f518cafb185e",
+        "title": "Tập 39",
+        "kind": "Tập 39",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261020%2FeAopHxpt%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      },
+      {
+        "id": "34fb818443ac44c95d8e61bb865003bee0c0e467",
+        "title": "Tập 40",
+        "kind": "Tập 40",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261020%2FOv7lkLXQ%2Findex.m3u8",
+        "posterUrl": "https://i.ex-cdn.com/danviet.vn/files/content/2026/08/13/final--poster-phu-sa-1012.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-051b7e328874",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Bẫy Tiền",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khi một vụ lừa đảo qua điện thoại bất ngờ xảy ra, Đặng Thức - người từng nghĩ mình có một cuộc sống ổn định - bị cuốn vào vòng xoáy nguy hiểm của tiền bạc, gia đình và lòng tin, nơi mọi lựa chọn đều phải trả giá không chỉ bằng sự giàu có mà còn bằng cả những người anh yêu thương nhất.",
+    "cast": [
+      "Liên Bỉnh Phát",
+      "Tam Triều Dâng",
+      "Kiều Oanh",
+      "Lê Hải",
+      "Mai Cát Vi"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260517-1/443e6005dd8c84e9a9fefedf4d3a1c65.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260517-1/7a0d249bec11d0aa1bc7cc6a9879377c.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261013%2FcbcYptZk%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "690eef1a96c0feb7de9569112c2a6388780a38d5",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261013%2FcbcYptZk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260517-1/443e6005dd8c84e9a9fefedf4d3a1c65.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-e634c65201f9",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Mùa Hè Năm Ấy",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 27",
+    "meta": [
+      "Tập 27",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lấy bối cảnh trải dài giữa những năm tháng thanh xuân và hiện tại sau gần một thập kỷ, Mùa hè năm ấy kể câu chuyện về tình bạn, tình yêu và những biến cố khi còn trên ghế nhà trường.",
+    "cast": [
+      "Long Vũ",
+      "Lưu Ly",
+      "Hà Thành",
+      "Nguyễn Hoàng Hải",
+      "Nguyễn Trinh",
+      "Tô Dũng"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260803%2Fz34qOc27%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "7b0b2f4b785bb806f77913c5f9dfea9cd1e96443",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260803%2Fz34qOc27%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "bf468889d86ee0bdd59acfe3e8a41b7672b0a363",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260804%2FC4lKJ6um%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "39b3b1cdcb42e562a507978c962cbd4d3cd62461",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260806%2FPhQzuKUw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "f675dcb9bd20791d56c5b8175df9651ade34279a",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260812%2FpScYAjXC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "fee5874b324325ec2c20d175650429e8f98f122e",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260817%2FkMGSscuS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "7dd5c88a9c8d703bd765508462a6e75272cac94b",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2F6WxeuwmZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "8a007763f71b006a156ceed91ede9dc70cf3957c",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2F4KhWIK27%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "66cfc7919670e2333044be10b41e732bb23816c4",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260824%2FqCbbSxYE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "f5927e0b7e3deda31a98ae8566b825b89489e1dd",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260826%2FjgASg5wr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "5d51103dcab52399c5ab29246b9362bd80cf02a3",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FLh9SVbOR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "52ba7128a8eae8c7159a1702b9be81a65501f9c3",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260831%2FcKRy8n73%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "1150fbf124c13edbcda96216c1fa29a8398fe341",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260901%2FVBFfKr9A%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "9beb846956a882ac60b0ade0d84a65cd8f7abb75",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260907%2FAqBmGH5z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "944c367d36d5bd5fb2237ba7a841cba408c0344d",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260908%2FOQtVDNgs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "6eb5e4b54df3f0fbc750fde7030e590f38d2b25b",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260909%2F5S6yEHFR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "2630d16795d2c0d3fa93385bffe7700f2199b647",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2FdlS2k1qT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "d94b138585707d82501d98fbf6d371b375f7fcc5",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2FLNJZg48E%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "513b0231bb6af326d23c3096784b3bfe4ac5a7c3",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260916%2F0itb746f%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "02a8ecae64a89150dd8e42d35636a297ef37227d",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FywKkVL8V%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "70e47e21abfbacc15a7206739ec20635030aaaa2",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FQ78oaZf4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "2f3ec43f7057f3a6d1dec680be1a3e61f585be5e",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260924%2FzSmtDO3U%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "5a325c22a06db85962b851b86af99c4e8d18c6aa",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260928%2Fe3f13MKp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "df0e58663202aeaa4825f014c114505e704f389e",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260929%2FHOaJkXpk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "40bb353c12dcb8192efab0866e316ed16b41e5a5",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260930%2FtZzkvJVw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "6a7f8814ed3af8b46e36e8fbbfdb9d7bd53ef26c",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261006%2FbhnhBHuv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "a1143d83afd3f4d69df00cf37ed89e627da642aa",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261007%2FCX7WtPxM%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      },
+      {
+        "id": "e4becc2f59ef3787c45de6d4a715015c6e754ba8",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261007%2FKcND07w3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260808/mua-he-nam-ay-2026-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-5ea289227e57",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Phá Đám: Sinh Nhật Mẹ",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Chính kịch · Việt Nam",
+    "rating": "8.0",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bị bọn côn đồ đe dọa, một chàng trai trẻ dàn dựng một đám tang giả cho mẹ mình để đòi tiền bảo hiểm. Nhưng kế hoạch điên rồ và bất hiếu của anh liên tục bị phá hoại — bởi cả người lạ, bạn bè, và đặc biệt là vì ngày anh định đưa mẹ vào quan tài lại trùng với sinh nhật lần thứ 60 của bà.",
+    "cast": [
+      "Tín Nguyễn",
+      "Kim Hải",
+      "Hồng Ánh",
+      "Samuel An",
+      "Hoàng Phi",
+      "Ái Như"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260517-1/cf6c033ac490be0f8414ce3abadf4246.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260517-1/ad67ffa5d2d07e1566bb07f27bdeb123.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261001%2FIw5yJa3S%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6a30e885328ae7932c8fe29f06540d62ef052f6b",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261001%2FIw5yJa3S%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260517-1/cf6c033ac490be0f8414ce3abadf4246.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-46068531b53d",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Ma Xó",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trong cái nghèo cùng cực và nỗi sợ mất con sau một lần sảy thai, cuộc sống của vợ chồng Phú và Thảo (đang mang thai) trở nên tăm tối hơn bao giờ hết khi bà Thuận (mẹ Phú) qua đời vì không có tiền chữa bệnh. Giữa lúc tuyệt vọng, Thảo nghe lời bà Tánh – một người hàng xóm làm nghề cúng – quyết định thực hiện nghi thức thỉnh “vong cô hồn” về làm ma xó để trấn giữ ngôi nhà và bảo vệ thai nhi. Khi thực thể trong xó nhà bắt đầu \"đòi nợ\", Thảo mới bàng hoàng nhận ra: thứ cô rước về để bảo vệ gia đình, thực chất là một cơn ác mộng không có đường lui.",
+    "cast": [
+      "Lê Khánh",
+      "Tín Nguyễn",
+      "Lương Anh Vũ",
+      "Ngô Phạm Hạnh Thúy",
+      "KHÁNH TIÊN LEONA",
+      "Gi A Nguyen"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260924/ma-xo-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260924/ma-xo-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260923%2FmSvA2DNl%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3fcb80a142c774459043b627435546649949114c",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260923%2FmSvA2DNl%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260924/ma-xo-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-1761ed3a1f81",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Song Hỷ Lâm Nguy",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Hai lễ cưới, một sang trọng sa hoa, một đạm bạc dân dã, đáng lý sẽ được tổ chức đối diện nhau. Rắc rối bắt đầu khi đội ngũ tổ chức của hai lễ cưới phát hiện ra danh sách khách mời của hai bên là giống nhau.",
+    "cast": [
+      "MisThy",
+      "Dustin Nguyen",
+      "Jun Vũ",
+      "Hoàng Phi",
+      "Trung Anh",
+      "Đinh Y Nhung"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260920/song-hy-lam-nguy-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260920/song-hy-lam-nguy-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260919%2FpV94M4PR%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "0fde692582ac7e5516bae0cc9c66f133c985b6cd",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260919%2FpV94M4PR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260920/song-hy-lam-nguy-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-8a53f02cff8c",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Hẹn Em Ngày Nhật Thực",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "7.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Năm 1995, khi đang đứng trước một quyết định quan trọng của cuộc đời, Ân bất ngờ bị kéo trở lại quá khứ bởi những bức thư tình chưa từng trao tay. Hành trình tìm gặp Thiên - mối tình đầu từng khắc sâu trong tim - đưa cô về lại thôn xóm Trà Mây năm xưa, nơi những ký ức ngọt ngào xen lẫn tổn thương vẫn chưa hề nguôi ngoai. Trong khoảnh khắc định mệnh khi hai người bất ngờ chạm mặt, những bí mật bị che giấu suốt nhiều năm dần hé lộ, buộc Ân phải đối diện với sự thật và lựa chọn con đường cho riêng mình. “Hẹn Em Ngày Nhật Thực” là câu chuyện tình yêu đầy cảm xúc về những điều chưa nói, về tình yêu vĩnh cửu và câu hỏi day dứt: nếu còn cơ hội, ta có dám tin vào trái tim mình một lần nữa?",
+    "cast": [
+      "Khương Lê",
+      "Đoàn Thiên Ân",
+      "Thanh Sơn",
+      "Lê Khanh",
+      "Nguyên Thảo",
+      "Huỳnh Phương"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260910/hen-em-ngay-nhat-thuc-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260910/hen-em-ngay-nhat-thuc-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260910%2FY3IBebUU%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "4cd2e92a1b6c4cea258d67748048c656d288abec",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260910%2FY3IBebUU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260910/hen-em-ngay-nhat-thuc-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-ed0aa8d15364",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Mùi Phở",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "5.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện về sự xung đột thế hệ và những va chạm giữa quan niệm cũ và lối sống hiện đại, xoay quanh món Phở - biểu tượng ẩm thực Việt. Đằng sau những mâu thuẫn và tranh cãi ấy, từng bí mật dần được hé lộ, mở ra hành trình tìm lại sự ấm áp của tình thân qua những tình tiết hài hước, dí dỏm và đầy duyên dáng.",
+    "cast": [
+      "Thu Trang",
+      "Xuân Hinh",
+      "Quốc Tuấn",
+      "Hà Hương",
+      "Thanh Hương",
+      "Thanh Thanh Hiền"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260902/mui-pho-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260902/mui-pho-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260901%2FEHFkQ2Wy%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "44c1156dfd9e6adc98a9af957ab3f2431601a1a6",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260901%2FEHFkQ2Wy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260902/mui-pho-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-07fb6e19c38b",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Lửa Trắng",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 22",
+    "meta": [
+      "Tập 22",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Phim xoay quanh cuộc chiến chống tội phạm ma túy trong thời đại công nghệ số. Một loại ma túy mới mang tên &quot;Bụi Trắng&quot; được ngụy trang dưới nhiều vỏ bọc hợp pháp và lan rộng qua mạng xã hội, livestream và giới giải trí. Lực lượng công an phải đối đầu với các đường dây tội phạm ngày càng tinh vi để triệt phá tổ chức đứng sau.",
+    "cast": [
+      "Thu Quỳnh",
+      "Duy Hưng",
+      "Việt Hoa",
+      "Hồ Phong",
+      "Phú Kiên",
+      "Bảo Anh"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260620-1/3e4a5707b7b1cd0e9e4fcee32e630cf1.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260619%2FrajtCeSK%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "7933bf3a6f0e2ec6d73d8afb8d497b63c7e22c1c",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260619%2FrajtCeSK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "ed598228794f309a52be14562dbfccdd63c38f15",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260619%2Fm2Nd2WJt%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "2f38c42cb1d9127e28cdaa1dbfa7145869caaf52",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260625%2FhUT4aRIo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "4e17d434f957a3da41b2e697cd5530957304be3d",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260626%2FApuIcGmF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "6fd5fb149625d33cc1df7a7b7b165d853827061e",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260702%2FlE3lyFW7%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "fe5ae229bc890dee29a0703d9a8a724d2ea68e5f",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260707%2FlsNtZd49%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "29e78843829f56ca1167ba04ce01b2dd2be2ad88",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260710%2F5rGFsrLL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "424858c2a60b3c596aa15572dc2e39d9e9a02006",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260710%2FWDRjJyGu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "374941e5effb4eed4da0743ac33f71518141a9ba",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260716%2F9yGjnQje%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "0d4aa50e701bdd220effa1030e6f727e726ac67a",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260717%2FnAtiVXXD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "e2cb87c636856f12b8eed15032ff0dad99dc4a7b",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260724%2FbDwOneXX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "84cd6b71719044c405f686a1cfccb286353b5125",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260724%2FWATFk48s%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "b603b4a5af42c521b785578f0d88cd7546c35d62",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260730%2FiiHhpxeL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "1ebb15856d4e4101a9fde5645386f7fe00bb7b79",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260801%2Fk4AnzUIU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "21bf0f79a5855c51b5d7eb96dc77cf4063ce79e5",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260807%2FJjuwGu8h%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "6150466e4b14212284f65eaaf089e93129ce4046",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260807%2FNc3yyLDS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "dd40365b9d34679bd4305c7107e05680f181fa84",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260813%2FGQf1Aqa3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "fe6fa9185967e61f87ae43ee9922321ad8ac3779",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260814%2FGsizKqHO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "953b96da390b1bb7de2eec9ec4636a3788a25a75",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260820%2FFqDnsfKq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "b03b7be4d75cfd7345d34771821d82dba66572fe",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260822%2FNFyqTnt5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "d1038151f004fcdf3e251290ad555009701a3983",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2F6NltIUXT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      },
+      {
+        "id": "06931cfcd3e01399434d7007a7efa8f2a8df66e1",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260828%2FRAAbCCan%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/6af15a5d669675ae5a9bd4ef1efb4af4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-98ea83a1b2ec",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Con Kể Ba Nghe",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Con Kể Ba Nghe là bộ phim chiếu rạp Việt Nam mang đậm màu sắc gia đình, theo chân một nghệ sĩ xiếc đi trên dây và cậu con trai sống khép kín trong hành trình tìm lại sự gắn kết đã dần phai nhạt theo năm tháng.",
+    "cast": [
+      "Kiều Minh Tuấn",
+      "Hạo Khang",
+      "Phương Thanh",
+      "Lê Lộc",
+      "Hồng Ánh",
+      "Mai Cát Vi"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260827/con-ke-ba-nghe-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260827/con-ke-ba-nghe-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FWX44Nosv%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "dd8903cc5469fa0dee7ae968be5902ea3b178cb9",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FWX44Nosv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260827/con-ke-ba-nghe-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-cf1953faf998",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Yêu Em Như Ngày Đầu Tiên",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Hoàn Tất (12/12)",
+    "meta": [
+      "Hoàn Tất (12/12)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Yêu Em Như Ngày Đầu Tiên xoay quanh cuộc đời đầy biến động của Hoàng Kim, một cô gái hiếu thảo nhưng số phận bi thảm. Để có tiền cứu mẹ ruột đang mắc bệnh hiểm nghèo, Hoàng Kim chấp nhận thay con gái của mẹ kế cưới Hòa Phong, một chàng trai nhà giàu tài giỏi đang nằm liệt giường trong trạng thái thực vật do bị đầu độc. Về làm dâu nhà họ Hòa, cô liên tục bị nhà chồng hãm hại và ức hiếp cho đến khi Hòa Phong bất ngờ tỉnh lại. Trong quá trình điều tra kẻ đã đầu độc mình, Hòa Phong bắt đầu nảy sinh tình cảm thật sự với cô vợ hợp đồng Hoàng Kim.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260803%2FAWfXchda%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6340c5147086d66e610b4d4c9308ff4b666ab83f",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260803%2FAWfXchda%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "9915bcadb250c6a6c8972e5ae8bdd7f367dc4a58",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260804%2FahYQDn2d%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "7fbd538a68513d9454e513264b7ae91868343e68",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260806%2FeUeuS0zJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "f1f802b022d1f83baedbd3dfda4ba3c5108657d9",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260811%2FFdHVMYcc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "4fd87752476ac80b791d1fecb9c3123ec2bb54ab",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260811%2FArcNCh29%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "e6e8a702443a1292164720c1267470d74fa04396",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260813%2FjTHpwSg0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "f656d9aefc41855b075ff93cd7d543e655b382bb",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260818%2FT8dG6U5D%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "c1ce13169bad4b4f4f808ad4e9f5d0f20ff6b8f5",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2FZtSZLGKq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "e4319e53cdc324dab9b97ad14eba412aa8b608ae",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260819%2FZQEb4zgK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "b51b63b53e32596b66cd3063a2be3d2b95dc4d55",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260824%2FjdHyvFC0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "f10af9173b0e06fc2ff5fec1b81c2cce3a5d7ded",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FDjms9mJ8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      },
+      {
+        "id": "8d32884c2690a2f8fa95b0988900e73d927831f6",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2FDdnymJz0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260805/yeu-em-nhu-ngay-dau-tien-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-77dbc621bedb",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Anh Hùng",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "7.5",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện phim theo chân Hùng (Thái Hòa) - người cha đơn thân kiêm tài xế taxi và đồng nghiệp hãng xe là Tuấn (Võ Tấn Phát) bị cuốn vào một phi vụ lừa đảo từ thiện tiền tỉ trong khi sinh mạng cô con gái nhỏ của anh đang nằm gọn trong tay tử thần.",
+    "cast": [
+      "Thái Hòa",
+      "Võ Tấn Phát",
+      "Phương Thanh",
+      "Đoàn Thế Vinh",
+      "Hồng Ánh",
+      "Lê Thiện"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260821/anh-hung-2026-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260821/anh-hung-2026-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260821%2F1tcAZTSo%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f1ca868887ef329799939c42e1c8806ecf2dbfa1",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260821%2F1tcAZTSo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260821/anh-hung-2026-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-f953376fdabd",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Quỷ Nhập Tràng 2",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Quỷ Nhập Tràng 2 là tiền truyện của nhân vật Minh Như, trở về xưởng nhuộm gia đình sau nhiều năm bị xua đuổi. Tại đây, cô phải đối mặt với những hiện tượng ma quái cùng sự thật tàn khốc về cái chết của mẹ và giao ước đẫm máu năm xưa. Ác giả ác báo, liệu Minh Như có thoát khỏi vòng vây của quỷ dữ?",
+    "cast": [
+      "Khả Như",
+      "Ngô Quang Tuấn",
+      "Thanh Hiền",
+      "Phương Bình",
+      "Doãn Quốc Đam"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260505-1/ffbe96cdfc4d8a0c2551286a019fe36b.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260505-1/cbc5286fb860a0c8aaf625058869d6fe.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260820%2FQT327Pkh%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "60ed324b13c8d20ffbacb5806c29f67d93cfe333",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260820%2FQT327Pkh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260505-1/ffbe96cdfc4d8a0c2551286a019fe36b.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-9d3a555292cb",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Trời Cao Nguyên Xanh",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Hoàn Tất (27/27)",
+    "meta": [
+      "Hoàn Tất (27/27)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Nội dung phim mở đầu bằng những cuộc vây bắt gay cấn các nhóm phản động đang có kế hoạch gây tiếng vang, phát tán tài liệu \"Nhà nước tự trị\" hòng chia rẽ khối đại đoàn kết dân tộc. Điểm đặc biệt của tác phẩm là không xây dựng tuyến thiện - ác đơn giản. Các nhân vật mang nét diễn biến nội tâm phức tạp, giằng xé giữa quá khứ và hiện tại. Lực lượng an ninh phải tìm cách giải quyết vấn đề từ gốc rễ, lấy sự thấu hiểu, kiên nhẫn và lòng tin của đồng bào các dân tộc làm sức mạnh bảo vệ bình yên buôn làng.",
+    "cast": [
+      "Hoàng Hải",
+      "Hà Việt Dũng",
+      "Xuân Phúc",
+      "Doãn Quốc Đam",
+      "Luân Nguyễn"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260707%2Fe3KgRvpd%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "d10862fd09a461ce432d8bdfc351aaf5b5d5c65d",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260707%2Fe3KgRvpd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "67431be3b541b7d979b81713f4a4677efe42e7f6",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260707%2FExKFsoRr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "8b80f7e9368b9afff33e5eb3c8f47f3d9bccbfb4",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260708%2F5ZVWiPV6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "db6358533c06822eea69092613c4a12f7be49aa5",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260710%2FNBfcYO8V%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "3cbfa9df08d2e7737be91822f4223699524830ed",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260710%2FO2Sgzh9S%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "83f0b696fb410c1d93760a1006f72ce7c3b31467",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260713%2FjIIQwhHP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "85b8c4d1fba04bc19ad243027d8b83d05d8aca83",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FF3fE8pN6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "36f1e245c145859f8fe8f30f54dc9d433d476b1f",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260716%2FmpjuXFpn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "f0aa2b284b559a8c5fc398d1e74f430f3b4cbd96",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260716%2Fp0vYlLel%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "769db280bd40eae1de3bcc2992cc7f1451b28c88",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260720%2FeoUWZBqn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "cb1f855ef711efef71c1b93208b8b2e3eed00408",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260721%2F3YLp6iiZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "eeb4471764b82cf834261e440d19e30dc95b302f",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260722%2FFRhcn1ao%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "4e656d5950e388b720ccb8ec586e166ad0f875d7",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260727%2F6hbWGFZ8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "bc1bf81ea46ef2c713be523ff9768e14b8e15d73",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260729%2FiZTEXsTZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "03134814bc3b0f2ff0992dd74e1691c1c7cce912",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260729%2FiRvZwchQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "30235a6ad055c9bd821514630fc92b41d04e4b11",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260730%2F454piZM2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "ece167ffe489cc3eed0975a1f682dd6be6fc83bf",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260803%2FNqrVwnwp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "1e7ad4f8e6cc067d6d879f9c1c35d4bf3f681be1",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260804%2FlF7d9ZNR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "631262ca1385f050b976e2fe1c6afc4d8f4bf4d2",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260806%2FkZ9bx4e2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "79fbda2bf4947b0d9aae730c902e6d97f30fedf6",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260807%2FLgR89yTN%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "4ab2d062fab36fdd0e8f6978b09f6ccc18d14df3",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260807%2FK0Y8dgE9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "3e144fe91c9d5214e840b2dcfe556cff3bbca37f",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260810%2FzowrsWIs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "8656d546bb63a8cf4d762cf64f24c1e0c1928786",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260811%2F8ySEQTdT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "e193833875953b59b5c50f964a3a1614e2dcf728",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260812%2F8ni2zssd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "25b09f6df10f1eb5c29fc42f7816bbdf976cb9bb",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260813%2FMkPPmz1q%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "5fa84407f7b7e3e042bd721e7997035a843603e9",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260814%2F9TgSfV2T%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      },
+      {
+        "id": "dadedeb52b90d5a07e20cab63c89b690566e2416",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260818%2FurklII67%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260708/troi-cao-nguyen-xanh-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-785be957a10d",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Cưới Vợ Cho Cha",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch · Việt Nam",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Ở một xóm nhỏ miền Tây, ông Sáu Sếu sống lủi thủi trong quán cà phê – karaoke, mong con trai Út Tửng từ Sài Gòn về thăm. Khi phát hiện mình mắc trọng bệnh, ông quyết “cưới vợ cho con” để trọn lời hứa với người vợ quá cố. Nhưng kế hoạch ấy đổ vỡ khi ông phát hiện Tửng có một bí mật động trời và che giấu mọi chuyện. Giữa những xung đột, hiểu lầm và nỗ lực hàn gắn, cha con họ dần học cách thấu hiểu, để rồi mỗi người đều tìm thấy hạnh phúc và bình yên trong chính cuộc hôn nhân của mình.",
+    "cast": [
+      "Trương Minh Thảo",
+      "Hữu Châu",
+      "Hồng Vân",
+      "Thuý Diễm",
+      "Kim Hải",
+      "Đình Khang"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260712/cuoi-vo-cho-cha-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260811/cuoi-vo-cho-cha-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260711%2FATJuS0IV%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3928990ab9ea357a8f7d52f85780219e2df95256",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260711%2FATJuS0IV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260712/cuoi-vo-cho-cha-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-78fbf551df7b",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Tiếng Nói Trong Lửa Đạn",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Tâm lý · Trinh thám",
+    "rating": "6.9",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Phim kể về cuộc đời và sự nghiệp của nữ nhà báo Nga Anna Politkovskaya (do Maxine Peake thủ vai), người đã kiên cường đưa tin về cuộc Chiến tranh Chechnya lần hai, cô phơi bày tội ác của quân đội Nga, từ tra tấn đến thảm sát dân thường",
+    "cast": [
+      "Maxine Peake",
+      "Ciarán Hinds",
+      "Jason Isaacs",
+      "Naomi Battrick",
+      "Harry Lawtey",
+      "Ellie Bamber"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/words-of-war-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/words-of-war-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FRi6lYOKp%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "e4245f7722a0eec658cd9f5b0ddce7311c0ff471",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FRi6lYOKp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/words-of-war-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-9174d2a70019",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Ấn Ký Ác Quỷ",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Tập 7",
+    "meta": [
+      "Tập 7",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Yuuma Ashihara và em gái sinh đôi Sawa cùng các bạn tham gia trải nghiệm Actual Magic, một trò chơi nhập vai thực tế ảo thế hệ mới. Tuy nhiên, trò chơi bất ngờ hợp nhất với thế giới thực, biến những sinh vật và sức mạnh ảo thành hiện thực. Bị cuốn vào một trò chơi sinh tử đầy nguy hiểm, Yuuma và những người bạn phải chiến đấu để sinh tồn, bảo vệ lẫn nhau và khám phá bí mật đằng sau thảm họa.",
+    "cast": [
+      "Haruka Shiraishi",
+      "Konomi Inagaki",
+      "Yuya Hirose",
+      "Satomi Amano"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FvD8cljeu%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "149ce44addd2a7348dc60c474be927758a7e950a",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FvD8cljeu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "be04fb1490540b7a88c4ea1568f58fe86b3bc31e",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FqM6BpwkR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "3ed417b147ae3a6f34a167eec78fb5d043ae07b5",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FixVRvVFz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "fc2c436918496ebe85d5cd6954e5b35a939e1c9c",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FG9Dq52a3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "ec50415091f873d4d194a61b43d94b757ead1f56",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FH4E58ReZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "853aee65676da82acbc233e55e0e84dca5e07070",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FF8Qw5lGu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      },
+      {
+        "id": "b48800171e1d5b590478f15eb4c6b5fa9f60ad05",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F8yX2OSFr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/devils-crest-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-de76fd161000",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "seriesName": "Kamen Rider Gavv: Kẻ Xâm Lược Nhà Bánh Kẹo",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Hành động",
+    "rating": "8.0",
+    "year": "2025",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lấy bối cảnh sau các sự kiện trong series TV, Kamen Rider Gavv: Quân Xâm Lược Ngôi Nhà Bánh Kẹo mở màn khi Shoma và Sachika bất ngờ chạm trán một cánh cửa bí ẩn xuất hiện ngay trước mặt. Bị hút qua cánh cửa, Shoma rơi vào một thế giới tưởng như hoàn hảo: không còn Dark Treats (những “đồ ngọt hắc ám”) phá hoại con người, mọi thứ yên bình đến lạ. Ở đó vẫn tồn tại Hapipare - cửa hàng bánh kẹo quen thuộc, nhưng người sở hữu sức mạnh Gavv tại thế giới này lại là một chàng trai trẻ tên Taorin, người đã đánh mất toàn bộ ký ức quá khứ của mình. Từ đây, Kamen Rider Gavv: Invaders of the House of Snacks xoay quanh hành trình Shoma hợp tác với Taorin để khôi phục ký ức và tìm hiểu bí mật đằng sau thế giới “ngọt ngào nhưng bất thường” này. Trong lúc đó, một kẻ lạ mặt tự xưng là Caries bắt đầu tấn công thị trấn không phân biệt mục tiêu, biến vùng đất vốn thanh bình thành nơi hỗn loạn. Dấu vết dẫn Shoma, Taorin và đồng đội đến một Ngôi Nhà Bánh Kẹo khổng lồ - trung tâm của mọi âm mưu.",
+    "cast": [
+      "Hidekazu Chinen",
+      "Sota Nakajima",
+      "Yusuke Hino",
+      "Nozomi Miyabe",
+      "Kohei Shoji",
+      "Takashi Tsukamoto"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/kamen-rider-gavv-candy-house-invader-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/kamen-rider-gavv-candy-house-invader-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F6r8Tb4b6%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "60fc00ee19d65953915b80e81cbc15c69dc53222",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F6r8Tb4b6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/kamen-rider-gavv-candy-house-invader-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-5b1b8e5e820f",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Tủy Xương",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "6.3",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một nữ dẫn chương trình chuyên về các vụ án có thật đang dần đánh mất danh tiếng quyết định mời kẻ bị tình nghi theo dõi mình tham gia chương trình để cứu vãn sự nghiệp. Tuy nhiên, quyết định này khiến cô rơi vào vòng xoáy của sự ám ảnh, thao túng và bạo lực, từng bước biến cuộc sống thành một cơn ác mộng kinh hoàng.",
+    "cast": [
+      "Jessica Dawn Willis",
+      "Danielle Harris",
+      "Michael Ironside",
+      "Matthew Tompkins",
+      "Phil Harrison",
+      "Abby Joy"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/marrow-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/marrow-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FLH4rsJZQ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "96e636e4ba36dd694cfe23bc032c95070acb176e",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FLH4rsJZQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/marrow-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-a9b192e63793",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Quái Vật Hiền Lành",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "6.6",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lucy, một nghệ sĩ piano, cùng gia đình chuyển về vùng nông thôn với hy vọng giúp chồng vượt qua tình trạng kiệt sức. Tuy nhiên, sự xuất hiện bất ngờ của cảnh sát hé lộ những bí mật đen tối mà người chồng che giấu. Cuộc sống tưởng chừng hạnh phúc của Lucy sụp đổ, buộc cô phải đối diện với sự phản bội, những tổn thương và sự thật đáng sợ về người mình yêu thương.",
+    "cast": [
+      "Léa Seydoux",
+      "Laurence Rupp",
+      "Malo Blanchet",
+      "Jella Haase",
+      "Catherine Deneuve",
+      "Anton Rubtsov"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/gentle-monster-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/gentle-monster-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FWq1kkDnJ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a1d98c204871473be29107490bd1962ea2d8de41",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FWq1kkDnJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/gentle-monster-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-e83ea6d7d196",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Những Hồn Ma: Bí Ẩn Dinh Thự Button",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau khi Alison và Mike rời khỏi dinh thự Button, những hồn ma phải đối mặt với nguy cơ mất đi nơi ở khi dinh thự chuẩn bị được cải tạo thành khu nghỉ dưỡng. Một buổi gọi hồn bất ngờ khiến Julian nhập vào cơ thể của thiếu niên Jack. Từ đó, những hồn ma bước vào hành trình đầy tình huống dở khóc dở cười nhằm tìm lại Alison và bảo vệ mái nhà của mình.",
+    "cast": [
+      "Simon Farnaby",
+      "Jim Howick",
+      "Martha Howe-Douglas",
+      "Lolly Adefope",
+      "Ben Willbond",
+      "Mathew Baynton"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/ghosts-the-possession-of-button-house-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/ghosts-the-possession-of-button-house-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F1orUFKZq%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "4b54329544357599b0938f3b58022fe2ad96e892",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F1orUFKZq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/ghosts-the-possession-of-button-house-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-90c0ab05c7f0",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Nữ Chiến Binh Halloween",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "6.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau một đại dịch hủy diệt nhân loại, Pumpkin tin rằng mình là người cuối cùng còn sống trên Trái Đất. Vào đêm Halloween, một nhóm cướp tàn bạo do Thalia cầm đầu bất ngờ xuất hiện tại nơi trú ẩn của cô. Từ hy vọng tìm được những người bạn đồng hành, Pumpkin rơi vào cơn ác mộng kinh hoàng và buộc phải vận dụng mọi kỹ năng sinh tồn để chiến đấu bảo vệ mạng sống.",
+    "cast": [
+      "Milly Shapiro",
+      "Shannyn Sossamon",
+      "Ajani Russell",
+      "AJ Bowen",
+      "Taylor Valentine Lupini",
+      "Victor Plajas"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/hallowarrior-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/hallowarrior-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fi1dCTzRp%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "bcd771ac5a3f9c213863a6248064c257be63f81a",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fi1dCTzRp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/hallowarrior-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-223b7f8803d0",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Tình Yêu Ba Người",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "6.5",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Michael, một nhạc sĩ trẻ đồng tính sống tại Brooklyn, đang chật vật tìm kiếm tình yêu và theo đuổi đam mê âm nhạc. Cuộc sống của anh thay đổi khi gặp một cặp đôi đã kết hôn và bước vào mối quan hệ tình cảm ba người. Những biến cố bất ngờ khiến Michael phải đối diện với nỗi sợ bị bỏ rơi, học cách bộc lộ cảm xúc và đấu tranh cho tình yêu cũng như ước mơ của mình.",
+    "cast": [
+      "Amanda Wear",
+      "Gavin Marck",
+      "Katia Plotnikoff",
+      "Lainey Baldwin"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/a-toxic-love-story-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/a-toxic-love-story-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fe4wrhmX7%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "709c479de764f1062902e32b47affd1e620366aa",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fe4wrhmX7%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/a-toxic-love-story-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-04c08a2b55f9",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Đắm Tàu: Ác Mộng Trên Biển",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bộ phim tài liệu tái hiện thảm họa đắm tàu du lịch hạng sang Costa Concordia ngoài khơi nước Ý năm 2012. Thông qua những đoạn phim chưa từng công bố và lời kể của những người sống sót, tác phẩm khắc họa cuộc chiến sinh tồn của hành khách và thủy thủ đoàn, đồng thời làm sáng tỏ những sai lầm dẫn đến thảm kịch hàng hải này.",
+    "cast": [
+      "John Scimone",
+      "Meghan Scimone",
+      "Patricia Sandoval",
+      "Nicholas Taliaferro",
+      "Stefania Vincenzi",
+      "Manrico Giampedroni"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/shipwrecked-nightmare-at-sea-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/shipwrecked-nightmare-at-sea-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FqD0Vh8jD%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6f1ecb655e971c3243c34c9876705db5924044e1",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FqD0Vh8jD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/shipwrecked-nightmare-at-sea-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-8039184b0b38",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Phát Bắn Cuối",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Đặc nhiệm hải quân Jake Harris được triệu tập trở lại để ngăn chặn Elliot Carter, một người đồng đội cũ đã trở thành kẻ khủng bố. Khi mạng lưới phòng thủ tên lửa của Hoa Kỳ bị đe dọa, Harris phải tiến vào lãnh thổ đối phương, đối mặt với những kẻ thù nguy hiểm và chạy đua với thời gian để ngăn chặn thảm họa.",
+    "cast": [
+      "Scott Adkins",
+      "Steven Cree",
+      "Hannah Ware",
+      "Dolph Lundgren",
+      "Kane Kosugi",
+      "Neil Linpow"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/one-last-shot-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/one-last-shot-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F17KetoCe%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "7679ede53388789a7d6bf20758943f23e786befe",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F17KetoCe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/one-last-shot-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-5c66635c9051",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Bài Học Giấu Kín",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "7.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện châm biếm về Maria, một giáo viên tiểu học vô tình nhốt một học sinh ngỗ nghịch, cá biệt tại nhà mình. Khi lớp học vắng cậu bé đột nhiên trở nên ngoan ngoãn và thành tích đi lên, cô giáo này rơi vào một tình thế tiến thoái lưỡng nan đầy đen tối.",
+    "cast": [
+      "Saoirse Ronan",
+      "Eddie Waller",
+      "Nia Brown",
+      "Jacob Anderson",
+      "Rakie Ayola",
+      "Robert Emms"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/bad-apples-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/bad-apples-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FjUp1se0n%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "01de9fa5283afa11a593dedbb27676ad86de5045",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FjUp1se0n%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/bad-apples-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-b3740aca1424",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Người Dơi: Hoàng Hôn Của Kỵ Sĩ - Phần 2: Hành Trình Kỵ Sĩ",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Người Dơi: Hoàng Hôn Của Kỵ Sĩ - Phần 2: Hành Trình Kỵ Sĩ (2026) — Phim mới cập nhật chất lượng cao trên LUMIFLIX.",
+    "cast": [
+      "Anson Mount",
+      "Michael Mando",
+      "Pablo Schreiber",
+      "Jack Griffo",
+      "Simon Templeman"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/batman-knightfall-part-2-knightquest-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/batman-knightfall-part-2-knightquest-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fzh9aHJI2%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9dc8a728b4c6dcac3a266dc695d1d040b430f15b",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fzh9aHJI2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/batman-knightfall-part-2-knightquest-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-ffbec0e7d711",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Diwali Ấm Áp",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "6.1",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau nhiều năm làm việc ở nước ngoài, Ansh trở về Punjab để đón lễ Diwali cùng gia đình. Anh mua một căn hộ mới với mong muốn mang đến cuộc sống tốt đẹp hơn cho những người thân yêu. Tuy nhiên, sự khác biệt trong quan điểm sống làm nảy sinh nhiều mâu thuẫn, giúp Ansh dần nhận ra ý nghĩa thực sự của mái ấm, tình thân và sự đoàn tụ.",
+    "cast": [
+      "Mihir Ahuja",
+      "Manoj Pahwa",
+      "Neelu Kohli",
+      "Aura Bhatnagar Badoni",
+      "Manmeet Singh Sawhney"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/dilwali-diwali-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/dilwali-diwali-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FD8jBLX1u%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "75f9d9a38d7d705df2ff7a1b5e06baf3c3268d9b",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FD8jBLX1u%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/dilwali-diwali-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-89b70985f278",
+    "category": "series",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Quy tắc nửa đêm",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "8.9",
+    "year": "2026",
+    "badge": "Tập 08",
+    "meta": [
+      "Tập 08",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Metha, một người cha đơn thân đang gặp khó khăn về tài chính, nhận công việc trực đêm tại một cửa hàng tiện lợi bí ẩn để nuôi con gái. Tại đây, anh phải tuân thủ những quy tắc kỳ quái sau nửa đêm, bởi chỉ một sai phạm nhỏ cũng có thể dẫn đến cái chết. Khi những hiện tượng siêu nhiên ngày càng đáng sợ, Metha buộc phải khám phá bí mật đen tối của cửa hàng và đối diện với những tội lỗi trong quá khứ để sống sót.",
+    "cast": [
+      "Jirapat Uttamanan",
+      "Siriwalee Siriwibool",
+      "Paphavarin Sawasdiwech",
+      "Pharaoh Chakkraphattranon",
+      "Pimnara Sirinphaisan",
+      "Sira Simmee"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fo4UMNOSs%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3f32579ed32490a187a3b4d52e584769a745f546",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fo4UMNOSs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "378f6fc9869e9fe8573dbe227cc08fc38e0ac8f2",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FuzMCDnLF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "36ceea32e8b4608ff5e5ae86d4160ec69f4296fa",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FE4EhKozY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "6cc5df43f0251beff947eab98f4c9ab5a4d77427",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F2tWKCCwh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "99f353b61a03b94d915eb87230e5b0e9ef9af16c",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FciwXJOar%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "4f71c517be829cdeb9569b5b54b709662d1e13ba",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F63JxMWcc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "dc64136fe2a412217806a99fb646a5e724992bbb",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FDMeE1L5S%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      },
+      {
+        "id": "70b1c452296fbb464be971b91ebf8ec89fc644cb",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F2ezsFZAe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/quy-tac-nua-dem-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-9ed0ae9ed012",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Choáng Váng Ngày Giáng Sinh",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "6.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau một sai lầm trong chuyện tình cảm, Mae bất ngờ mắc kẹt trong vòng lặp thời gian, buộc phải trải qua cùng một kỳ nghỉ Giáng sinh bên gia đình hết lần này đến lần khác. Để thoát khỏi vòng lặp, cô phải dũng cảm thổ lộ tình cảm với người mình thầm yêu bấy lâu, đồng thời khám phá điều thực sự mang lại hạnh phúc cho bản thân.",
+    "cast": [
+      "Maddie Ziegler",
+      "Graham Phillips",
+      "Rob Lowe",
+      "Elias Kacavas",
+      "Patton Oswalt",
+      "Jackie Sandler"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/in-a-holidaze-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/in-a-holidaze-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FhlOL0qpe%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9691ec9e2a899e58d680b463aa5c65c6f7f1c318",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FhlOL0qpe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/in-a-holidaze-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-d93bb4ae0d82",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Nhân Danh",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Vào buổi sáng đêm Giáng sinh, một người đàn ông bất ngờ đến đồn cảnh sát và thú nhận đã sát hại hai hoặc ba người. Tuy nhiên, lời thú tội của hắn lại liên quan đến một vụ án tưởng chừng đã được giải quyết từ lâu. Cuộc điều tra nhanh chóng trở thành một trò đấu trí đầy bí ẩn, khiến các điều tra viên phải xem xét lại mọi giả thuyết để khám phá sự thật.",
+    "cast": [
+      "Eduard Fernández",
+      "Mario Casas",
+      "Blanca Suárez",
+      "Nicolás Francella",
+      "Alexandra Jiménez",
+      "Blanca Parés"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/proxies-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/proxies-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fm4STWK9s%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "db95e91d347bfbf7646da1071c615809acbd518d",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fm4STWK9s%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/proxies-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-83c5e20b2fe8",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Lời Chào Cuối Cùng",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "1.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bộ phim tài liệu tái hiện chặng đường cuối cùng của máy bay chiến đấu MiG-21 trong Không quân Ấn Độ. Thông qua những câu chuyện và ký ức của nhiều thế hệ phi công, tác phẩm khắc họa lòng dũng cảm, sự hy sinh và những cống hiến thầm lặng, đồng thời gửi lời tri ân đến chiếc máy bay đã phục vụ suốt hơn sáu thập kỷ.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-last-salute-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/the-last-salute-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fa9bb43dX%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3848a1284f06283aec24317a73d9202ee2eb4741",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fa9bb43dX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-last-salute-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-0c7b9fd72c8b",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Đế Chế Tống Tiền",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.5",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Mara chuyên tiếp cận những người nổi tiếng và bí mật ghi lại các khoảnh khắc riêng tư để tống tiền. Tuy nhiên, khi tình yêu thực sự xuất hiện, những kế hoạch được tính toán kỹ lưỡng của cô bắt đầu sụp đổ, đẩy cô vào vòng xoáy nguy hiểm giữa lòng tham, sự lừa dối và tình cảm chân thành.",
+    "cast": [
+      "Karen Lopez",
+      "Rhian Rivera",
+      "Dimple Rubia",
+      "Nico Locco",
+      "Ardy Raymundo"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/scandal-queen-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/scandal-queen-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fqpl1eFeS%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "aba25ba4e7336d9245ab39f5fc6dd70c2a64fd48",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fqpl1eFeS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/scandal-queen-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-3b5dc23526c2",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Avengers: Hồi Kết - Phiên Bản Đặc Biệt",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "8.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau khi Thanos khiến một nửa sinh linh trong vũ trụ biến mất, những thành viên Avengers còn sống sót tập hợp lại để thực hiện nhiệm vụ cuối cùng nhằm đảo ngược thảm họa. Họ bước vào hành trình xuyên thời gian để thu thập các Viên đá Vô cực, khôi phục sự sống và chiến đấu bảo vệ vận mệnh toàn vũ trụ. Đây là phiên bản đặc biệt của bom tấn Avengers: Endgame năm 2019.",
+    "cast": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Mark Ruffalo",
+      "Chris Hemsworth",
+      "Scarlett Johansson",
+      "Jeremy Renner"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/avengers-endgame-encore-2026-poster-3.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/avengers-endgame-encore-2026-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FRgCLDPgI%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "5116ac2d6faf3041b90d09225adbc0292e023044",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FRgCLDPgI%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/avengers-endgame-encore-2026-poster-3.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-d1c858a41979",
+    "category": "series",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Cổ Nhạc Phong Hoa Lục",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "6.0",
+    "year": "2026",
+    "badge": "Tập 28",
+    "meta": [
+      "Tập 28",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Cổ Nhạc Phong Hoa Lục (2026) — Phim mới cập nhật chất lượng cao trên LUMIFLIX.",
+    "cast": [
+      "Li Yitong",
+      "Chen Xinhai"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FBES6XohK%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "df32f87f3a593e27faef62c2823dc67066bd5aa9",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FBES6XohK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "161940d11e24cd973ac1dbf5cdcca708d6b3d783",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FLBlsnHTi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "7c22f2e310120f1ff176a249225e4db5eccafb7b",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FlSJhyfpj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "833a58ca6fdfa484d659a05488db215d95efaccb",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FVG22O3wf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "f10fc29a961942e31326fd6529db4fca279a1f04",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FPbUmo1wo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "e9ab81e14f963255d156934cbefc9a7e255e91ec",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FQDpdZ29L%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "59008af8f8eefdec65d2f70d3bc1c56d3059cf40",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fgv8czK81%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "bb5329b7ea016d7da315272face24fb80b2302f1",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FYLPo9NxH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "fd6e7ff2d09b43f7b7b3cf7c185f7c834a583963",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FDHGaK2KY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "aca44d707c9293630eb587fee03f424fe3ffd15c",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FDqoeAax1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "7234e307c4d0a1aa47bfe53015d3504b9864205b",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fo5AeDVOu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "ab6c90ae8f312b10689732cf254846f3350a3390",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FdMRHdtk6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "2ac513c03a730b52183cd7eac9e4fd267cbf8955",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FTMx8apVc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "90432df3827db0727084ea9817d8cda56109f8d5",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FpQlFrbWG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "63ae5a13c4d90dfda6020681f31e498f67a71c42",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FVDqbT91g%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "2a1c91b5ce2e5857115b6dfcda61a45ec78c37e3",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FfjsFmn4S%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "9666cbdc0f1c032bd1ced8812f0a3e467d1888b6",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fe33v3yYS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "e559fe21e9c24ec4c154ecfcf8228a2ab6241147",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FFe54avNT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "9604db40db06b6cbf426cff9d1275d53a8a2a00f",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FxUBlzmcT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "7232cb0aec1509b041c29402043e35c8ccc70632",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FCd9X6ga3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "7445230a8cc09007ef10f2b6fe6ce9abf563200b",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FvKPhfyEs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "46b391f3ef5a62542653cbab8bf5b536d886a54b",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FobaSlr8z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "242acea6450abc88e5f8bd2a268914c935426be6",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F3Gvl10b4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "f1dd4088df028b48e64e18f38760f810f61bf9fc",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FqTyL0lwO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "dab67ac285c51d820ffa65443aa3181d669c0250",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FCk89aepM%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "1e9f49beaed170ef2bec2bb8090c3a125349844d",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fiy5UXofs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "ba144a54d288d0805fb40fd65c6fd670ae648f94",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2Fh6VtE1TD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      },
+      {
+        "id": "067c08321be7e1902df272075124decb4003cdb7",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FKNUBMMFg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-melody-of-love-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-299a9ea926ea",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Bức Họa Ác Mộng",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "4.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trong một ngôi nhà biệt lập, hai cha con tình cờ phát hiện một bức tranh kỳ bí dường như có sự sống. Khi những cơn ác mộng kinh hoàng dần trở thành hiện thực, một thế lực tà ác trỗi dậy từ bức tranh, nuôi dưỡng sức mạnh bằng những tổn thương bị chôn giấu và ký ức đã lãng quên. Cả hai buộc phải đối mặt với quá khứ đen tối để thoát khỏi cơn ác mộng.",
+    "cast": [
+      "Angus Macfadyen",
+      "John Real",
+      "Nicolette McKeown",
+      "Sabrina Culver",
+      "Francesco Marzagalli"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-canvas-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/the-canvas-poster.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F3dS5VCEX%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "321153a81327982af000f2c0cf6b2f68d4d1be5b",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2F3dS5VCEX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/the-canvas-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-bb6253787777",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Công Dân Mẫu Mực",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Viễn tưởng",
+    "rating": "5.8",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Steven Bay, một cựu cảnh sát bị mất trí nhớ, tìm cách điều trị trong khi làm việc tại một trang trại biệt lập. Tuy nhiên, những hành vi thù địch, sự giám sát bí ẩn và những bản năng khó kiểm soát khiến anh ngày càng nghi ngờ thực tại xung quanh. Khi áp lực vượt quá giới hạn chịu đựng, Steven bắt đầu hành trình tìm kiếm sự thật về quá khứ và danh tính của chính mình.",
+    "cast": [
+      "Aaron Eckhart",
+      "Emmanuelle Chriqui",
+      "Paul Braunstein",
+      "David Hewlett",
+      "Sebastian Pigott",
+      "Zion Forrest Lee"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/model-citizen-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/model-citizen-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FZjdIK5tJ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "ac4b6540242bf053b5d563f0bbb49ec4b4c713fb",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FZjdIK5tJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/model-citizen-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-f956896155f2",
+    "category": "series",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "seriesName": "Viên Ngọc Của Thần",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hành động",
+    "rating": "6.5",
+    "year": "2026",
+    "badge": "Tập 4",
+    "meta": [
+      "Tập 4",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Năm 1258, khi thất bại đang cận kề sau gần ba thập kỷ chiến tranh chống quân Mông Cổ, hoàng đế Goryeo ra lệnh tìm lại Thánh vật của Quan Thế Âm Bồ Tát – niềm hy vọng cuối cùng của vương triều. Một đội quân tinh nhuệ Yabyeolcho rời Gangdo để lên đường tìm kiếm báu vật, băng qua những vùng đất bị chiến tranh tàn phá và dãy núi Baekdu-daegan, đồng thời tìm cách né tránh sự truy đuổi của quân Mông Cổ. Khi đặt chân lên đất liền, họ chứng kiến cảnh Goryeo hoang tàn, đổ nát và chẳng bao lâu sau, phải đối mặt với sự truy sát của đơn vị thiện chiến và đáng sợ nhất trong quân đội Mông Cổ.",
+    "cast": [
+      "Ahn Bo-hyun",
+      "Lee Sung-min",
+      "Claudia Kim",
+      "Ha Yoon-kyung",
+      "Yoon Kyun-sang",
+      "Bae Jung-nam"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261213%2Ff7LVNb9P%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "e08a75e5dfe840545595faf75e82d5331b672e78",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261213%2Ff7LVNb9P%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-poster-2.webp"
+      },
+      {
+        "id": "b67b24d9c4b695ecd56e52170a4829418464a976",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261213%2FdjMUszuJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-poster-2.webp"
+      },
+      {
+        "id": "6b700d3aa9dc1d6464f48f7031b743ffb9721918",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261213%2F1M5h2bCX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-poster-2.webp"
+      },
+      {
+        "id": "4b0baa07e6cfa37fe6a4eca57bbabfc2a1d0bc4e",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FP0jdsmpC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261213/vien-ngoc-cua-than-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-1ed96109ea33",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Ngày tồi tệ",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "6.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Vào một trong những ngày tồi tệ và điên rồ nhất đời mình, bà mẹ đơn thân Joy cố hết sức giữ một lời hứa nhỏ với con gái trong bộ phim hài có Cameron Diaz đóng chính.",
+    "cast": [
+      "Cameron Diaz",
+      "Rhenzy Feliz",
+      "Danielle Brooks",
+      "Jessica Belkin",
+      "Ed O'Neill",
+      "John Higgins"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/bad-day-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/bad-day-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FyRo7HYB4%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "d35ffc16a927bf929478975ac996120e962f84f1",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FyRo7HYB4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/bad-day-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-f5df4da5510f",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "seriesName": "Cú Đánh May Mắn",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Hành động",
+    "rating": "6.3",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lấy bối cảnh trận Ardennes trong Chiến tranh thế giới thứ hai, một binh sĩ Mỹ bị thương và mắc kẹt sâu trong lãnh thổ quân Đức sau một cuộc tấn công dữ dội. Không có lực lượng cứu viện, anh phải dựa vào bản lĩnh, trí thông minh và kỹ năng sinh tồn để vượt qua những hiểm nguy, tìm đường trở về phòng tuyến đồng đội. Bộ phim lấy cảm hứng từ những sự kiện có thật.",
+    "cast": [
+      "Scott Eastwood",
+      "Colin Hanks",
+      "Aunjanue Ellis-Taylor",
+      "Taylor John Smith",
+      "Lorne MacFadyen",
+      "Atanas Srebrev"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/lucky-strike-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/lucky-strike-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FbMJJ29Qh%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b589aaa361af4a7b8362a9906bdad0e5ddb6f546",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FbMJJ29Qh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/lucky-strike-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-d8f1016458fa",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Giáng Sinh Hỗn Loạn",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Chính kịch",
+    "rating": "8.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sadie, một ngôi sao nhạc pop, và Jasper, một nhạc sĩ đang đau khổ vì tình yêu, buộc phải hợp tác để sáng tác ba ca khúc cho một vở nhạc kịch Giáng sinh trong vòng hai tuần. Dù có phong cách âm nhạc và tính cách trái ngược, cả hai dần tìm được tiếng nói chung giữa những tình huống hỗn loạn, áp lực công việc và những rung động tình cảm bất ngờ.",
+    "cast": [
+      "Charlotte Kirk",
+      "Ben McGregor",
+      "Tanya Burr",
+      "Mia Carragher",
+      "Stefanie Martini",
+      "Jason Isaacs"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261214/christmas-and-chaos-2026-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261214/christmas-and-chaos-2026-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FOpHBw11N%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "499adb2e2ff4c443960ac0ed2e10d6b1dfd593b1",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261214%2FOpHBw11N%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261214/christmas-and-chaos-2026-poster.webp"
+      }
+    ]
+  },
+  {
     "id": "kf-2b76aa4c34c2",
     "category": "series",
     "genre": "drama",

@@ -17,6 +17,7 @@ export const GENRE_FILTERS = [
   { id: 'all', label: 'Tất cả' },
   { id: 'series', label: 'Phim bộ' },
   { id: 'films', label: 'Phim lẻ' },
+  { id: 'vietnam', label: 'Phim Việt Nam' },
   { id: 'action', label: 'Hành động' },
   { id: 'thriller', label: 'Tâm lý · Trinh thám' },
   { id: 'sci-fi', label: 'Viễn tưởng' },
