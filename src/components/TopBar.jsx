@@ -9,22 +9,34 @@ export default function TopBar({
   onOpenSearch,
 }) {
   return (
-    <header className="topbar-gradient absolute top-0 left-0 right-0 z-10 flex items-center gap-[24px] min-[621px]:gap-[32px] px-[20px] py-[18px] min-[621px]:px-[56px] min-[621px]:py-[22px]">
-      {/* Burger button */}
+    <header className="topbar-gradient absolute top-0 left-0 right-0 z-20 flex items-center gap-[20px] min-[621px]:gap-[36px] px-[20px] py-[16px] min-[621px]:px-[48px] min-[621px]:py-[18px]">
+      {/* Mobile burger button (desktop uses inline Netflix nav) */}
       <button
         type="button"
         onClick={onOpenDrawer}
         aria-label="Open navigation menu"
-        className="group flex flex-col gap-[5px] cursor-pointer py-[4px] px-[2px] bg-transparent border-0"
+        className="group min-[621px]:hidden flex flex-col gap-[5px] cursor-pointer py-[4px] px-[2px] bg-transparent border-0"
       >
-        <span className="block w-[22px] h-[1.5px] bg-[var(--text)] rounded-[2px] transition-transform duration-[350ms] ease-cinema group-hover:translate-x-[2px]" />
-        <span className="block w-[22px] h-[1.5px] bg-[var(--text)] rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
-        <span className="block w-[22px] h-[1.5px] bg-[var(--text)] rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema group-hover:translate-x-[2px]" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
       </button>
 
-      {/* Primary nav links (hidden <= 620px per reference) */}
+      {/* Left-aligned animated LUMIFLIX brandmark */}
+      <a
+        href="#top"
+        onClick={(e) => {
+          e.preventDefault();
+          onSelectNav('all');
+        }}
+        className="shrink-0 flex items-center"
+      >
+        <LumiflixLogo size="md" />
+      </a>
+
+      {/* Primary nav links beside logo (hidden <= 620px) */}
       <nav aria-label="Primary" className="hidden min-[621px]:block">
-        <ul className="flex items-center gap-[26px] list-none m-0 p-0 text-[16px] text-[var(--text)]">
+        <ul className="flex items-center gap-[22px] list-none m-0 p-0 text-[14px]">
           {NAV_LINKS.map((link) => {
             const isActive = activeNav === link.id;
             return (
@@ -32,10 +44,10 @@ export default function TopBar({
                 <button
                   type="button"
                   onClick={() => onSelectNav(link.id)}
-                  className={`bg-transparent border-0 p-0 text-[16px] cursor-pointer transition-all duration-300 ease-cinema ${
+                  className={`bg-transparent border-0 p-0 text-[14px] cursor-pointer transition-colors duration-200 ${
                     isActive
-                      ? 'opacity-100 text-[var(--accent)]'
-                      : 'opacity-95 text-[var(--text)] hover:opacity-100 hover:text-[var(--accent)]'
+                      ? 'text-white font-semibold'
+                      : 'text-[#e5e5e5]/80 font-normal hover:text-[#b3b3b3]'
                   }`}
                 >
                   {link.label}
@@ -46,26 +58,15 @@ export default function TopBar({
         </ul>
       </nav>
 
-      {/* Centered brandmark */}
-      <a
-        href="#top"
-        onClick={(e) => {
-          e.preventDefault();
-          onSelectNav('all');
-        }}
-        className="absolute left-1/2 top-[15px] min-[621px]:top-[19px] -translate-x-1/2 flex items-center"
-      >
-        <LumiflixLogo size="md" />
-      </a>
-
       {/* Right actions */}
-      <div className="ml-auto flex items-center gap-[16px] min-[621px]:gap-[24px]">
+      <div className="ml-auto flex items-center gap-[18px] min-[621px]:gap-[22px]">
         {/* Search icon button */}
         <button
           type="button"
           onClick={onOpenSearch}
           aria-label="Search"
-          className="bg-transparent border-0 text-[var(--text)] cursor-pointer flex p-[2px] transition-opacity duration-300 ease-cinema hover:opacity-70"
+          title="Tìm kiếm"
+          className="bg-transparent border-0 text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
         >
           <svg
             width="21"
@@ -73,7 +74,9 @@ export default function TopBar({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
             <circle cx="11" cy="11" r="7" />
@@ -81,13 +84,29 @@ export default function TopBar({
           </svg>
         </button>
 
-        {/* Profile */}
-        <span className="flex items-center gap-[11px] text-[15px] font-semibold text-[var(--text)]">
-          <span className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[14px] font-bold text-[var(--text)] bg-[var(--profile-bg)] border-[1.5px] border-[var(--accent)]">
+        {/* Netflix-style rounded square profile avatar */}
+        <button
+          type="button"
+          onClick={onOpenDrawer}
+          aria-label={`Tài khoản ${BRAND.profileName}`}
+          title={BRAND.profileName}
+          className="group flex items-center gap-[8px] bg-transparent border-0 p-0 cursor-pointer text-[14px] font-medium text-white/90 hover:text-white transition-colors"
+        >
+          <span className="w-[32px] h-[32px] rounded-[4px] flex items-center justify-center text-[14px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shadow-sm">
             {BRAND.profileInitial}
           </span>
           <span className="hidden min-[621px]:inline">{BRAND.profileName}</span>
-        </span>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            className="hidden min-[621px]:block text-white/80 transition-transform duration-200 group-hover:rotate-180"
+          >
+            <path d="M7 10l5 5 5-5z" />
+          </svg>
+        </button>
       </div>
     </header>
   );

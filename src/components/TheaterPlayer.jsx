@@ -588,23 +588,24 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
           </div>
 
           {/* Control Buttons Row */}
-          <div className="flex flex-wrap items-center justify-between gap-[12px]">
+          <div className="flex items-center justify-between gap-[12px]">
             {/* Left controls: Play/Pause, -10s, +10s, Volume, Time */}
-            <div className="flex items-center gap-[10px] min-[621px]:gap-[16px]">
+            <div className="flex items-center gap-[4px] min-[621px]:gap-[12px]">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
-                className="w-[38px] h-[38px] rounded-full bg-transparent border-0 text-[var(--text)] flex items-center justify-center cursor-pointer hover:text-[var(--accent)] transition-colors"
+                title={isPlaying ? 'Tạm dừng (Space)' : 'Phát (Space)'}
+                className="w-[42px] h-[42px] rounded-full bg-transparent border-0 text-white/95 flex items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
               >
                 {isPlaying ? (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <rect x="6" y="4" width="4" height="16" rx="1" />
                     <rect x="14" y="4" width="4" height="16" rx="1" />
                   </svg>
                 ) : (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7 4.6 19 12 7 19.4z" />
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 4.2 19.5 12l-13 7.8z" />
                   </svg>
                 )}
               </button>
@@ -614,13 +615,24 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 onClick={() => skipBy(-10)}
                 aria-label="Tua lùi 10 giây"
                 title="Tua lùi 10 giây (J / ←)"
-                className="px-[8px] py-[5px] rounded-[4px] bg-transparent border-0 text-[var(--text)] flex items-center gap-[4px] text-[12px] font-bold cursor-pointer hover:text-[var(--accent)] transition-colors"
+                className="w-[42px] h-[42px] rounded-full bg-transparent border-0 text-white/95 flex items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                   <path d="M3 3v5h5" />
+                  <text
+                    x="12"
+                    y="15.3"
+                    textAnchor="middle"
+                    fill="currentColor"
+                    stroke="none"
+                    fontSize="8.2"
+                    fontWeight="700"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                  >
+                    10
+                  </text>
                 </svg>
-                <span>10s</span>
               </button>
 
               <button
@@ -628,69 +640,99 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 onClick={() => skipBy(10)}
                 aria-label="Tua tới 10 giây"
                 title="Tua tới 10 giây (L / →)"
-                className="px-[8px] py-[5px] rounded-[4px] bg-transparent border-0 text-[var(--text)] flex items-center gap-[4px] text-[12px] font-bold cursor-pointer hover:text-[var(--accent)] transition-colors"
+                className="w-[42px] h-[42px] rounded-full bg-transparent border-0 text-white/95 flex items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
               >
-                <span>10s</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
                   <path d="M21 3v5h-5" />
+                  <text
+                    x="12"
+                    y="15.3"
+                    textAnchor="middle"
+                    fill="currentColor"
+                    stroke="none"
+                    fontSize="8.2"
+                    fontWeight="700"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                  >
+                    10
+                  </text>
                 </svg>
               </button>
 
               {/* Volume */}
-              <div className="hidden sm:flex items-center gap-[8px]">
+              <div className="hidden sm:flex items-center gap-[8px] group/vol">
                 <button
                   type="button"
                   onClick={() => setIsMuted((m) => !m)}
                   aria-label={isMuted || volume === 0 ? 'Bật tiếng' : 'Tắt tiếng'}
-                  className="bg-transparent border-0 text-[var(--text)] p-[4px] cursor-pointer hover:text-[var(--accent)]"
+                  title={isMuted || volume === 0 ? 'Bật tiếng (M)' : 'Tắt tiếng (M)'}
+                  className="w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/95 flex items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
                 >
                   {isMuted || volume === 0 ? (
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M11 5L6 9H2v6h4l5 4V5z" />
                       <path d="M22 9l-6 6M16 9l6 6" />
                     </svg>
+                  ) : volume < 0.5 ? (
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    </svg>
                   ) : (
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M11 5L6 9H2v6h4l5 4V5z" />
                       <path d="M15.5 8.5a5 5 0 0 1 0 7" />
                       <path d="M19 5a9 9 0 0 1 0 14" />
                     </svg>
                   )}
                 </button>
-                <input
-                  type="range"
-                  aria-label="Âm lượng"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={isMuted ? 0 : volume}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setVolume(val);
-                    setIsMuted(val === 0);
-                  }}
-                  className="w-[74px] accent-[var(--accent)] cursor-pointer"
-                />
+                <div className="relative flex items-center w-[76px] h-[20px]">
+                  <div className="w-full h-[3px] group-hover/vol:h-[4px] rounded-full bg-white/30 overflow-hidden transition-all duration-150 pointer-events-none">
+                    <div
+                      style={{ width: `${(isMuted ? 0 : volume) * 100}%` }}
+                      className="h-full bg-white rounded-full"
+                    />
+                  </div>
+                  <div
+                    style={{ left: `${(isMuted ? 0 : volume) * 100}%` }}
+                    className="absolute -translate-x-1/2 w-[11px] h-[11px] rounded-full bg-white shadow pointer-events-none opacity-0 group-hover/vol:opacity-100 transition-opacity duration-150"
+                  />
+                  <input
+                    type="range"
+                    aria-label="Âm lượng"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={isMuted ? 0 : volume}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setVolume(val);
+                      setIsMuted(val === 0);
+                    }}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                </div>
               </div>
 
               {/* Elapsed / Duration */}
-              <span className="text-[12.5px] font-medium text-[var(--text-2)] tabular-nums">
-                {formatTime(currentTime)} <span className="text-[var(--text-3)]">/</span> {formatTime(duration)}
+              <span className="ml-[4px] text-[13px] font-medium text-white/90 tabular-nums select-none">
+                {formatTime(currentTime)} <span className="text-white/45">/</span> {formatTime(duration)}
               </span>
             </div>
 
             {/* Right controls: Next Ep, Episodes, Speed, Quality, PiP, Fullscreen */}
-            <div className="relative flex items-center gap-[8px] min-[621px]:gap-[12px]">
+            <div className="relative flex items-center gap-[2px] min-[621px]:gap-[8px]">
               {nextEpisode && (
                 <button
                   type="button"
                   onClick={() => onSelectItem(nextEpisode)}
-                  className="hidden md:inline-flex items-center gap-[6px] px-[10px] py-[6px] rounded-[4px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[12px] font-semibold text-[var(--text)] cursor-pointer hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  aria-label="Tập tiếp theo"
+                  title="Tập tiếp theo"
+                  className="hidden md:flex w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/90 items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
                 >
-                  <span>Tập tiếp theo</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z" />
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 5.2v13.6L15.2 12 5 5.2zM17 5h2v14h-2V5z" />
                   </svg>
                 </button>
               )}
@@ -699,13 +741,16 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 <button
                   type="button"
                   onClick={() => setOpenMenu((m) => (m === 'episodes' ? null : 'episodes'))}
-                  className={`px-[10px] py-[6px] rounded-[4px] border text-[12px] font-semibold cursor-pointer transition-colors ${
-                    openMenu === 'episodes'
-                      ? 'border-[var(--accent)] bg-[rgba(51,191,174,0.16)] text-[var(--accent)]'
-                      : 'border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[var(--text)] hover:border-[var(--accent)]'
+                  aria-label={`Danh sách tập (${playlist.length})`}
+                  title={`Danh sách tập (${playlist.length})`}
+                  className={`w-[40px] h-[40px] rounded-full bg-transparent border-0 flex items-center justify-center cursor-pointer hover:scale-110 active:scale-95 transition-all duration-150 ${
+                    openMenu === 'episodes' ? 'text-white scale-110' : 'text-white/90 hover:text-white'
                   }`}
                 >
-                  Tập ({playlist.length})
+                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="8" width="14" height="11" rx="2" />
+                    <path d="M7 5h12a2 2 0 0 1 2 2v8" />
+                  </svg>
                 </button>
               )}
 
@@ -714,13 +759,18 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'speed' ? null : 'speed'))}
                 aria-label="Chọn tốc độ phát"
-                className={`px-[10px] py-[6px] rounded-[4px] border text-[12px] font-semibold tabular-nums cursor-pointer transition-colors ${
-                  openMenu === 'speed'
-                    ? 'border-[var(--accent)] bg-[rgba(51,191,174,0.16)] text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[var(--text)] hover:border-[var(--accent)]'
+                title={`Tốc độ phát (${playbackRate}x)`}
+                className={`h-[40px] min-w-[40px] px-[6px] rounded-full bg-transparent border-0 flex items-center justify-center gap-[4px] cursor-pointer hover:scale-110 active:scale-95 transition-all duration-150 ${
+                  openMenu === 'speed' ? 'text-white scale-110' : 'text-white/90 hover:text-white'
                 }`}
               >
-                {playbackRate}x
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 14l4-4" />
+                  <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+                </svg>
+                {playbackRate !== 1 && (
+                  <span className="text-[12px] font-semibold tabular-nums">{playbackRate}x</span>
+                )}
               </button>
 
               {/* Quality selector */}
@@ -728,13 +778,15 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'quality' ? null : 'quality'))}
                 aria-label="Chọn chất lượng phim"
-                className={`px-[10px] py-[6px] rounded-[4px] border text-[12px] font-semibold tabular-nums cursor-pointer transition-colors ${
-                  openMenu === 'quality'
-                    ? 'border-[var(--accent)] bg-[rgba(51,191,174,0.16)] text-[var(--accent)]'
-                    : 'border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[var(--text)] hover:border-[var(--accent)]'
+                title={`Chất lượng: ${levels.length > 0 ? activeQualityLabel : 'HD'}`}
+                className={`w-[40px] h-[40px] rounded-full bg-transparent border-0 flex items-center justify-center cursor-pointer hover:scale-110 active:scale-95 transition-all duration-150 ${
+                  openMenu === 'quality' ? 'text-white scale-110' : 'text-white/90 hover:text-white'
                 }`}
               >
-                {levels.length > 0 ? activeQualityLabel : 'HD'}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z" />
+                </svg>
               </button>
 
               {/* PiP */}
@@ -743,11 +795,11 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 onClick={togglePiP}
                 aria-label="Hình trong hình"
                 title="Thu nhỏ góc màn hình (PiP)"
-                className="hidden sm:flex w-[34px] h-[34px] rounded-[4px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[var(--text)] items-center justify-center cursor-pointer hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="hidden sm:flex w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/90 items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" />
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+                  <rect x="12" y="11" width="7" height="5.5" rx="1" fill="currentColor" stroke="none" />
                 </svg>
               </button>
 
@@ -757,27 +809,30 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                 onClick={toggleFullscreen}
                 aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
                 title="Toàn màn hình (F)"
-                className="w-[34px] h-[34px] rounded-[4px] border border-[var(--hairline)] bg-[rgba(16,16,20,0.75)] text-[var(--text)] flex items-center justify-center cursor-pointer hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="w-[40px] h-[40px] rounded-full bg-transparent border-0 text-white/90 flex items-center justify-center cursor-pointer hover:text-white hover:scale-110 active:scale-95 transition-all duration-150"
               >
                 {isFullscreen ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
                   </svg>
                 ) : (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
                   </svg>
                 )}
               </button>
 
               {/* Popover: Quality */}
               {openMenu === 'quality' && (
-                <div className="absolute right-0 bottom-[46px] w-[210px] rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-[8px] card-shadow z-40">
-                  <div className="px-[8px] py-[5px] text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--text-3)]">
-                    Chất lượng phim
+                <div className="absolute right-0 bottom-[52px] w-[220px] rounded-[6px] border border-white/12 bg-[rgba(20,20,20,0.95)] backdrop-blur-md p-[8px] card-shadow z-40">
+                  <div className="px-[10px] py-[6px] flex items-center justify-between text-[11px] font-bold tracking-[0.08em] uppercase text-white/50">
+                    <span>Chất lượng phim</span>
+                    <span className="normal-case tracking-normal text-white/80 font-medium">
+                      {levels.length > 0 ? activeQualityLabel : 'HD'}
+                    </span>
                   </div>
                   {levels.length === 0 ? (
-                    <div className="px-[8px] py-[8px] text-[12.5px] text-[var(--text-2)]">
+                    <div className="px-[10px] py-[8px] text-[12.5px] text-white/75">
                       Nguồn phát trực tiếp (1 độ phân giải gốc)
                     </div>
                   ) : (
@@ -785,15 +840,15 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                       <button
                         type="button"
                         onClick={() => handleQualitySelect(-1)}
-                        className={`w-full text-left px-[10px] py-[7px] rounded-[4px] border-0 text-[13px] cursor-pointer flex items-center justify-between ${
+                        className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border-0 text-[13px] cursor-pointer flex items-center justify-between transition-colors ${
                           selectedLevel === -1
-                            ? 'bg-[rgba(51,191,174,0.16)] text-[var(--accent)] font-semibold'
-                            : 'bg-transparent text-[var(--text)] hover:bg-[var(--surface-2)]'
+                            ? 'bg-white/12 text-white font-semibold'
+                            : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white'
                         }`}
                       >
                         <span>Tự động (Auto)</span>
                         {activeAutoHeight && (
-                          <span className="text-[11px] text-[var(--text-3)]">{activeAutoHeight}p</span>
+                          <span className="text-[11px] text-white/55">{activeAutoHeight}p</span>
                         )}
                       </button>
                       {[...levels]
@@ -804,15 +859,15 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                             key={idx}
                             type="button"
                             onClick={() => handleQualitySelect(idx)}
-                            className={`w-full text-left px-[10px] py-[7px] rounded-[4px] border-0 text-[13px] cursor-pointer flex items-center justify-between tabular-nums ${
+                            className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border-0 text-[13px] cursor-pointer flex items-center justify-between tabular-nums transition-colors ${
                               selectedLevel === idx
-                                ? 'bg-[rgba(51,191,174,0.16)] text-[var(--accent)] font-semibold'
-                                : 'bg-transparent text-[var(--text)] hover:bg-[var(--surface-2)]'
+                                ? 'bg-white/12 text-white font-semibold'
+                                : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white'
                             }`}
                           >
                             <span>{lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`}</span>
                             {lvl.height >= 1080 && (
-                              <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] bg-[var(--surface-2)] text-[var(--accent)]">
+                              <span className="text-[10px] font-bold px-[5px] py-[1px] rounded-[3px] bg-white/12 text-white">
                                 FHD
                               </span>
                             )}
@@ -825,8 +880,8 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
 
               {/* Popover: Speed */}
               {openMenu === 'speed' && (
-                <div className="absolute right-[44px] bottom-[46px] w-[150px] rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-[8px] card-shadow z-40">
-                  <div className="px-[8px] py-[5px] text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--text-3)]">
+                <div className="absolute right-[44px] bottom-[52px] w-[160px] rounded-[6px] border border-white/12 bg-[rgba(20,20,20,0.95)] backdrop-blur-md p-[8px] card-shadow z-40">
+                  <div className="px-[10px] py-[6px] text-[11px] font-bold tracking-[0.08em] uppercase text-white/50">
                     Tốc độ phát
                   </div>
                   <div className="space-y-[2px]">
@@ -838,13 +893,18 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                           setPlaybackRate(s);
                           setOpenMenu(null);
                         }}
-                        className={`w-full text-left px-[10px] py-[7px] rounded-[4px] border-0 text-[13px] cursor-pointer tabular-nums ${
+                        className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border-0 text-[13px] cursor-pointer tabular-nums flex items-center justify-between transition-colors ${
                           playbackRate === s
-                            ? 'bg-[rgba(51,191,174,0.16)] text-[var(--accent)] font-semibold'
-                            : 'bg-transparent text-[var(--text)] hover:bg-[var(--surface-2)]'
+                            ? 'bg-white/12 text-white font-semibold'
+                            : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white'
                         }`}
                       >
-                        {s === 1 ? '1x (Chuẩn)' : `${s}x`}
+                        <span>{s === 1 ? '1x (Chuẩn)' : `${s}x`}</span>
+                        {playbackRate === s && (
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -853,8 +913,8 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
 
               {/* Popover: Episodes */}
               {openMenu === 'episodes' && playlist.length > 1 && (
-                <div className="absolute right-0 bottom-[46px] w-[290px] max-h-[320px] overflow-y-auto rounded-[6px] border border-[var(--hairline)] bg-[var(--surface)] p-[10px] card-shadow z-40">
-                  <div className="px-[6px] py-[5px] text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--text-3)]">
+                <div className="absolute right-0 bottom-[52px] w-[300px] max-h-[340px] overflow-y-auto rounded-[6px] border border-white/12 bg-[rgba(20,20,20,0.95)] backdrop-blur-md p-[10px] card-shadow z-40">
+                  <div className="px-[8px] py-[6px] text-[11px] font-bold tracking-[0.08em] uppercase text-white/50">
                     Danh sách tập ({playlist.length})
                   </div>
                   <div className="space-y-[4px] mt-[4px]">
@@ -868,14 +928,14 @@ export default function TheaterPlayer({ item, playlist = [], onSelectItem, onClo
                             onSelectItem(entry);
                             setOpenMenu(null);
                           }}
-                          className={`w-full text-left px-[10px] py-[8px] rounded-[4px] border text-[13px] cursor-pointer transition-colors ${
+                          className={`w-full text-left px-[10px] py-[9px] rounded-[4px] border-0 text-[13px] cursor-pointer transition-colors ${
                             isCurrent
-                              ? 'border-[rgba(51,191,174,0.55)] bg-[rgba(51,191,174,0.12)] text-[var(--accent)] font-semibold'
-                              : 'border-transparent bg-transparent text-[var(--text)] hover:bg-[var(--surface-2)]'
+                              ? 'bg-white/14 text-white font-semibold'
+                              : 'bg-transparent text-white/80 hover:bg-white/8 hover:text-white'
                           }`}
                         >
                           <div className="truncate">{entry.title}</div>
-                          <div className="text-[11px] text-[var(--text-3)]">{entry.kind}</div>
+                          <div className="text-[11px] text-white/45">{entry.kind}</div>
                         </button>
                       );
                     })}

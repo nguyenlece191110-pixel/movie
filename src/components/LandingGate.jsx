@@ -8,9 +8,24 @@ export default function LandingGate({ onEnterApp }) {
   const [loginEmail, setLoginEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Pick 24 real posters for the tilted background collage wall
-  const collagePosters = useMemo(() => {
-    return MOVIES_CATALOG.filter((m) => m.posterUrl).slice(0, 24);
+  // Split real posters into 4 horizontal marquee rows for a dynamic moving wall
+  const posterRows = useMemo(() => {
+    const valid = MOVIES_CATALOG.filter((m) => m.posterUrl);
+    if (valid.length === 0) return [];
+    const perRow = 10;
+    return [0, 1, 2, 3].map((rowIdx) => {
+      const start = (rowIdx * perRow) % valid.length;
+      const items = [];
+      for (let i = 0; i < perRow; i += 1) {
+        items.push(valid[(start + i) % valid.length]);
+      }
+      return {
+        id: rowIdx,
+        direction: rowIdx % 2 === 0 ? 'poster-marquee-left' : 'poster-marquee-right',
+        duration: [46, 54, 42, 58][rowIdx],
+        items,
+      };
+    });
   }, []);
 
   const handleGetStarted = (e) => {
@@ -37,67 +52,76 @@ export default function LandingGate({ onEnterApp }) {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#060608] text-[#f3f2f0] flex flex-col">
-      {/* Tilted Movie Poster Collage Wall Background */}
+    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white flex flex-col">
+      {/* Animated Horizontally Scrolling Poster Wall Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[-14%] grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-[14px] -rotate-[11deg] scale-110 opacity-85 brightness-95 contrast-105"
+        className="pointer-events-none absolute inset-[-12%] flex flex-col justify-center gap-[14px] -rotate-[5deg] scale-[1.12] opacity-80"
       >
-        {collagePosters.map((movie) => (
-          <div
-            key={movie.id}
-            className="aspect-[2/3] rounded-[8px] overflow-hidden bg-[#12131a] border border-[rgba(255,255,255,0.12)] shadow-2xl"
-          >
-            <img
-              src={movie.posterUrl}
-              alt=""
-              loading="eager"
-              className="w-full h-full object-cover"
-            />
+        {posterRows.map((row) => (
+          <div key={row.id} className="w-full overflow-hidden">
+            <div
+              className={`flex w-max gap-[14px] ${row.direction}`}
+              style={{ '--marquee-duration': `${row.duration}s` }}
+            >
+              {[...row.items, ...row.items].map((movie, idx) => (
+                <div
+                  key={`${row.id}-${movie.id}-${idx}`}
+                  className="w-[150px] sm:w-[175px] lg:w-[196px] aspect-[2/3] shrink-0 rounded-[6px] overflow-hidden bg-[#141414] border border-white/10 shadow-[0_14px_36px_rgba(0,0,0,0.6)]"
+                >
+                  <img
+                    src={movie.posterUrl}
+                    alt=""
+                    loading="eager"
+                    className="w-full h-full object-cover brightness-[0.88] contrast-[1.06]"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Balanced dark vignette scrim — keeps posters clearly visible while text pops */}
+      {/* Netflix-style dark gradient & radial vignette scrim */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(6,6,8,0.48) 0%, rgba(6,6,8,0.62) 55%, rgba(6,6,8,0.82) 100%), linear-gradient(180deg, rgba(6,6,8,0.58) 0%, rgba(6,6,8,0.18) 45%, rgba(6,6,8,0.72) 100%)',
+            'radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.88) 100%), linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.22) 32%, rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.88) 100%)',
         }}
       />
 
       {/* Top Landing Header */}
-      <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[24px]">
+      <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[22px]">
         <LumiflixLogo size="lg" />
 
         <button
           type="button"
           onClick={() => setShowLoginModal(true)}
-          className="px-[20px] py-[8px] rounded-full border border-[rgba(229,9,20,0.75)] bg-[rgba(12,12,16,0.55)] text-[13.5px] font-semibold text-[#f3f2f0] cursor-pointer transition-all duration-200 hover:bg-[#e50914] hover:border-[#e50914]"
+          className="px-[18px] py-[7px] rounded-[4px] border-0 bg-[#e50914] text-[14px] font-semibold text-white cursor-pointer transition-colors duration-150 hover:bg-[#c11119]"
         >
           Đăng nhập
         </button>
       </header>
 
-      {/* Centered Hero Copy & Email Pill CTA */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-[20px] pb-[64px]">
-        <h1 className="text-[34px] min-[621px]:text-[52px] min-[1001px]:text-[60px] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#ffffff] max-w-[18ch] m-0 mb-[18px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+      {/* Centered Hero Copy & Netflix Email CTA */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-[20px] pb-[72px]">
+        <h1 className="text-[32px] min-[621px]:text-[48px] min-[1001px]:text-[56px] font-black tracking-[-0.02em] leading-[1.15] text-white max-w-[18ch] m-0 mb-[16px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
           Phim hay, xem không giới hạn.
         </h1>
 
-        <p className="text-[16px] min-[621px]:text-[20px] font-medium text-[#f3f2f0] m-0 mb-[14px]">
+        <p className="text-[17px] min-[621px]:text-[20px] font-medium text-white/95 m-0 mb-[24px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
           Phim bộ, phim lẻ, anime. Mọi lúc, mọi nơi.
         </p>
 
-        <p className="text-[13.5px] min-[621px]:text-[15px] text-[#c7c5c0] m-0 mb-[22px]">
-          Sẵn sàng xem? Nhập email để tạo tài khoản.
+        <p className="text-[14px] min-[621px]:text-[16px] text-white/85 m-0 mb-[18px] max-w-[560px]">
+          Sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt tài khoản.
         </p>
 
         <form
           onSubmit={handleGetStarted}
-          className="w-full max-w-[540px] flex items-center p-[5px] pl-[20px] rounded-full border border-[rgba(243,242,240,0.2)] bg-[rgba(14,15,20,0.78)] backdrop-blur-md shadow-[0_18px_50px_rgba(0,0,0,0.75)] focus-within:border-[rgba(229,9,20,0.8)] transition-colors"
+          className="w-full max-w-[580px] flex flex-col sm:flex-row items-stretch sm:items-center gap-[10px]"
         >
           <input
             type="text"
@@ -108,18 +132,21 @@ export default function LandingGate({ onEnterApp }) {
             }}
             placeholder="Địa chỉ email"
             aria-label="Địa chỉ email"
-            className="flex-1 min-w-0 bg-transparent border-0 text-[15px] text-[#ffffff] placeholder:text-[#9c9a96] focus:outline-none pr-[10px]"
+            className="flex-1 min-w-0 h-[54px] px-[18px] rounded-[4px] border border-white/35 bg-[rgba(22,22,22,0.78)] backdrop-blur-sm text-[15.5px] text-white placeholder:text-white/60 focus:outline-none focus:border-white transition-colors"
           />
           <button
             type="submit"
-            className="px-[24px] min-[621px]:px-[30px] py-[12px] rounded-full bg-[#e50914] border-0 text-[15px] font-bold text-[#ffffff] cursor-pointer shrink-0 transition-all duration-200 hover:bg-[#f40612] active:scale-[0.98]"
+            className="h-[54px] px-[26px] rounded-[4px] bg-[#e50914] border-0 text-[18px] font-semibold text-white cursor-pointer shrink-0 inline-flex items-center justify-center gap-[8px] transition-colors duration-150 hover:bg-[#c11119] active:scale-[0.99]"
           >
-            Bắt đầu
+            <span>Bắt đầu</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
           </button>
         </form>
 
         {errorMsg && (
-          <p role="alert" className="text-[13px] text-[#ff6b6b] mt-[10px] m-0">
+          <p role="alert" className="text-[13px] text-[#ff6b6b] mt-[12px] m-0">
             {errorMsg}
           </p>
         )}
@@ -131,29 +158,29 @@ export default function LandingGate({ onEnterApp }) {
           role="dialog"
           aria-modal="true"
           aria-label="Đăng nhập LUMIFLIX"
-          className="fixed inset-0 z-50 flex items-center justify-center p-[16px] bg-[rgba(6,6,8,0.82)] backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-[16px] bg-black/75 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setShowLoginModal(false);
           }}
         >
-          <div className="w-full max-w-[400px] rounded-[8px] border border-[rgba(243,242,240,0.14)] bg-[#101014] p-[28px] shadow-2xl">
-            <div className="flex items-center justify-between mb-[18px]">
-              <h2 className="text-[22px] font-bold text-[#ffffff] m-0">Đăng nhập</h2>
+          <div className="w-full max-w-[420px] rounded-[6px] border border-white/10 bg-[rgba(0,0,0,0.88)] p-[36px] sm:p-[44px] shadow-2xl">
+            <div className="flex items-center justify-between mb-[24px]">
+              <h2 className="text-[28px] font-bold text-white m-0">Đăng nhập</h2>
               <button
                 type="button"
                 onClick={() => setShowLoginModal(false)}
                 aria-label="Đóng"
-                className="bg-transparent border-0 text-[#b0aeaa] cursor-pointer hover:text-[#ffffff]"
+                className="w-[32px] h-[32px] rounded-full bg-transparent border-0 text-white/60 cursor-pointer flex items-center justify-center hover:text-white hover:bg-white/10 transition-colors"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <form onSubmit={handleLoginSubmit} className="space-y-[14px]">
+            <form onSubmit={handleLoginSubmit} className="space-y-[18px]">
               <div>
-                <label htmlFor="login-email" className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#b0aeaa] mb-[6px]">
+                <label htmlFor="login-email" className="block text-[13px] font-medium text-white/70 mb-[8px]">
                   Email hoặc tên hiển thị
                 </label>
                 <input
@@ -163,15 +190,15 @@ export default function LandingGate({ onEnterApp }) {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="linh@lumiflix.vn"
-                  className="w-full px-[14px] py-[11px] rounded-[5px] border border-[rgba(243,242,240,0.16)] bg-[#191920] text-[14px] text-[#ffffff] placeholder:text-[#7d7b78] focus:outline-none focus:border-[#e50914]"
+                  className="w-full h-[50px] px-[16px] rounded-[4px] border border-white/25 bg-[#333]/65 text-[15px] text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-[12px] rounded-full bg-[#e50914] border-0 text-[15px] font-bold text-[#ffffff] cursor-pointer hover:bg-[#f40612] transition-colors"
+                className="w-full h-[48px] rounded-[4px] bg-[#e50914] border-0 text-[15.5px] font-semibold text-white cursor-pointer hover:bg-[#c11119] transition-colors"
               >
-                Vào xem phim ngay
+                Đăng nhập
               </button>
             </form>
           </div>
