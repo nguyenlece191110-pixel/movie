@@ -388,10 +388,15 @@ export default function TheaterPlayer({
   const playedPct = duration > 0 ? (currentTime / duration) * 100 : 0;
   const bufferedPct = duration > 0 ? (bufferedEnd / duration) * 100 : 0;
 
+  const cappedAutoHeight =
+    maxQualityHeight && activeAutoHeight
+      ? Math.min(activeAutoHeight, maxQualityHeight)
+      : activeAutoHeight;
+
   const activeQualityLabel =
     selectedLevel === -1
-      ? activeAutoHeight
-        ? `Auto (${activeAutoHeight}p)`
+      ? cappedAutoHeight
+        ? `Auto (${cappedAutoHeight}p)`
         : 'Auto'
       : levels[selectedLevel]?.height
         ? `${levels[selectedLevel].height}p`
