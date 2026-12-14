@@ -40,7 +40,7 @@ export default function MovieCatalogGrid({
         <div
           role="tablist"
           aria-label="Lọc thể loại phim"
-          className="flex flex-wrap items-center gap-[8px]"
+          className="liquid-glass-dock inline-flex flex-wrap items-center gap-[4px] p-[4px] rounded-[20px] min-[621px]:rounded-full"
         >
           {GENRE_FILTERS.map((filter) => {
             const isSelected = activeFilter === filter.id;
@@ -51,10 +51,10 @@ export default function MovieCatalogGrid({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onFilterChange(filter.id)}
-                className={`px-[12px] py-[6px] rounded-[4px] border text-[12px] font-semibold tracking-[0.04em] cursor-pointer transition-all duration-300 ease-cinema ${
+                className={`px-[15px] py-[7px] rounded-full text-[12.5px] tracking-[0.01em] cursor-pointer transition-all duration-300 ease-cinema ${
                   isSelected
-                    ? 'border-[var(--accent)] bg-[rgba(51,191,174,0.14)] text-[var(--accent)]'
-                    : 'border-[var(--hairline-soft)] bg-[var(--surface)] text-[var(--text-2)] hover:border-[var(--hairline)] hover:text-[var(--text)]'
+                    ? 'liquid-glass-pill-active font-semibold'
+                    : 'border border-transparent bg-transparent font-medium text-[rgba(243,242,240,0.72)] hover:text-[#ffffff] hover:bg-[rgba(255,255,255,0.08)]'
                 }`}
               >
                 {filter.label}
@@ -160,7 +160,7 @@ export default function MovieCatalogGrid({
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="px-[20px] py-[10px] rounded-[5px] border border-[var(--hairline)] bg-[var(--surface)] text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[var(--text)] cursor-pointer transition-all duration-300 ease-cinema hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="liquid-glass-btn px-[22px] py-[10px] rounded-full text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#ffffff] cursor-pointer transition-all duration-300 ease-cinema"
           >
             Xem thêm phim ({movies.length - visibleCount} phim còn lại)
           </button>
