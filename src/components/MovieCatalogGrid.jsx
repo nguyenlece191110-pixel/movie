@@ -24,7 +24,7 @@ export default function MovieCatalogGrid({
     <section
       id="movie-catalog"
       aria-label="Thư viện phim và series"
-      className="relative z-[2] max-w-[1440px] px-[20px] pt-[8px] pb-[84px] min-[621px]:px-[56px] min-[621px]:pb-[96px]"
+      className="relative z-[2] w-full px-[20px] pt-[8px] pb-[84px] min-[621px]:px-[56px] min-[621px]:pb-[96px]"
     >
       {/* Header + category/genre filter bar */}
       <div className="flex flex-wrap items-center justify-between gap-[14px] mb-[20px]">
@@ -79,7 +79,7 @@ export default function MovieCatalogGrid({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 min-[621px]:grid-cols-3 min-[900px]:grid-cols-4 min-[1200px]:grid-cols-6 gap-[16px]">
+        <div className="grid grid-cols-2 min-[621px]:grid-cols-3 min-[900px]:grid-cols-4 min-[1200px]:grid-cols-6 min-[1560px]:grid-cols-8 gap-[16px]">
           {visibleMovies.map((movie) => {
             const isCurrent = movie.id === selectedMovieId;
             return (

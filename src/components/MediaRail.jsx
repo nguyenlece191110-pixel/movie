@@ -23,7 +23,7 @@ export default function MediaRail({
     <section
       id="media-rail"
       aria-label={activeHeading}
-      className="relative z-[2] max-w-[1440px] px-[20px] pt-[6px] pb-[56px] min-[621px]:px-[56px] min-[621px]:pt-[10px] min-[621px]:pb-[80px]"
+      className="relative z-[2] w-full px-[20px] pt-[6px] pb-[56px] min-[621px]:px-[56px] min-[621px]:pt-[10px] min-[621px]:pb-[80px]"
     >
       {/* Heading row matching reference 20px h2 + subtle rail switcher */}
       <div className="flex flex-wrap items-baseline justify-between gap-[16px] mb-[16px]">

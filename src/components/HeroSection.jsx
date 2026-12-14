@@ -42,7 +42,7 @@ export default function HeroSection({
       <div className="hero-scrim absolute inset-0 pointer-events-none" />
 
       {/* Hero foreground content */}
-      <div className="hero-text-shadow relative z-[3] w-full max-w-[1440px] pt-[96px] px-[20px] pb-[36px] min-[621px]:px-[56px] min-[621px]:pb-[52px]">
+      <div className="hero-text-shadow relative z-[3] w-full pt-[96px] px-[20px] pb-[36px] min-[621px]:px-[56px] min-[621px]:pb-[52px]">
         {/* Origin lockup */}
         <div className="flex flex-col gap-[1px] mb-[14px]">
           <span className="text-[19px] font-extrabold tracking-[-0.02em] leading-none text-[var(--text)]">
