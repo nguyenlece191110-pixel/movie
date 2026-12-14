@@ -80,13 +80,9 @@ export default function HeroSection({
       {/* Dual-directional reference scrim */}
       <div className="hero-scrim absolute inset-0 pointer-events-none" />
 
-      {/* Bottom-right Netflix-style mute/unmute & live trailer badge */}
+      {/* Bottom-right Netflix-style mute/unmute button */}
       {isVideoPlaying && (
-        <div className="absolute right-[20px] min-[621px]:right-[56px] bottom-[36px] min-[621px]:bottom-[52px] z-[4] flex items-center gap-[10px]">
-          <span className="hidden sm:inline-flex items-center gap-[6px] px-[10px] py-[5px] rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-[0.06em] uppercase text-white/90 tabular-nums">
-            <span className="w-[6px] h-[6px] rounded-full bg-[#e50914] animate-pulse" />
-            Trailer · {remainingSeconds}s
-          </span>
+        <div className="absolute right-[20px] min-[621px]:right-[56px] bottom-[36px] min-[621px]:bottom-[52px] z-[4]">
           <button
             type="button"
             onClick={() => setIsMuted((m) => !m)}
