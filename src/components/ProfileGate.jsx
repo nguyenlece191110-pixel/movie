@@ -13,8 +13,114 @@ export const AVATAR_GRADIENTS = [
   { id: 'slate', label: 'Xám', className: 'from-[#64748b] to-[#1e293b]' },
 ];
 
+export const AVATAR_PRESETS = [
+  { id: 'initial', label: 'Chữ cái' },
+  { id: 'smile', label: 'Cười tươi' },
+  { id: 'cool', label: 'Kính râm' },
+  { id: 'cat', label: 'Mèo' },
+  { id: 'robot', label: 'Robot' },
+  { id: 'bear', label: 'Gấu' },
+  { id: 'star', label: 'Ngôi sao' },
+  { id: 'ninja', label: 'Ninja' },
+];
+
 export function getGradientClass(gradientId) {
   return AVATAR_GRADIENTS.find((g) => g.id === gradientId)?.className || AVATAR_GRADIENTS[0].className;
+}
+
+function AvatarGlyph({ avatarId, initial }) {
+  switch (avatarId) {
+    case 'smile':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[74%] h-[74%]" fill="none" aria-hidden="true">
+          <circle cx="22" cy="26" r="4.5" fill="#fff" />
+          <circle cx="42" cy="26" r="4.5" fill="#fff" />
+          <path d="M18 39c4.2 7.5 23.8 7.5 28 0" stroke="#fff" strokeWidth="4.8" strokeLinecap="round" />
+        </svg>
+      );
+    case 'cool':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[78%] h-[78%]" fill="none" aria-hidden="true">
+          <rect x="10" y="21" width="18" height="12" rx="4" fill="#111" stroke="#fff" strokeWidth="2.8" />
+          <rect x="36" y="21" width="18" height="12" rx="4" fill="#111" stroke="#fff" strokeWidth="2.8" />
+          <path d="M28 26h8" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M21 43c4.2 4.5 17.8 4.5 22 0" stroke="#fff" strokeWidth="4.2" strokeLinecap="round" />
+        </svg>
+      );
+    case 'cat':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[76%] h-[76%]" fill="none" aria-hidden="true">
+          <path d="M14 26 17 11l12 9h6l12-9 3 15" stroke="#fff" strokeWidth="3.6" strokeLinejoin="round" fill="rgba(255,255,255,0.16)" />
+          <circle cx="24" cy="31" r="3.8" fill="#fff" />
+          <circle cx="40" cy="31" r="3.8" fill="#fff" />
+          <path d="M29 38h6l-3 3.5-3-3.5Z" fill="#fff" />
+          <path d="M24 44c2.8 3 5.4 3 8 0 2.6 3 5.2 3 8 0" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case 'robot':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[76%] h-[76%]" fill="none" aria-hidden="true">
+          <path d="M32 9v8" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
+          <circle cx="32" cy="8" r="3.2" fill="#fff" />
+          <rect x="14" y="18" width="36" height="30" rx="8" fill="rgba(255,255,255,0.16)" stroke="#fff" strokeWidth="3.5" />
+          <circle cx="25" cy="31" r="4" fill="#fff" />
+          <circle cx="39" cy="31" r="4" fill="#fff" />
+          <rect x="23" y="40" width="18" height="3.8" rx="1.9" fill="#fff" />
+        </svg>
+      );
+    case 'bear':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[76%] h-[76%]" fill="none" aria-hidden="true">
+          <circle cx="17" cy="18" r="6.5" fill="rgba(255,255,255,0.22)" stroke="#fff" strokeWidth="3" />
+          <circle cx="47" cy="18" r="6.5" fill="rgba(255,255,255,0.22)" stroke="#fff" strokeWidth="3" />
+          <circle cx="24" cy="31" r="3.8" fill="#fff" />
+          <circle cx="40" cy="31" r="3.8" fill="#fff" />
+          <ellipse cx="32" cy="40" rx="9" ry="6.5" fill="rgba(255,255,255,0.9)" />
+          <ellipse cx="32" cy="38" rx="3.4" ry="2.2" fill="#18181b" />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" fill="none" aria-hidden="true">
+          <path
+            d="M32 10l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 43.6 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1L32 10Z"
+            fill="rgba(255,255,255,0.2)"
+            stroke="#fff"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'ninja':
+      return (
+        <svg viewBox="0 0 64 64" className="w-[76%] h-[76%]" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="20" fill="rgba(0,0,0,0.42)" stroke="#fff" strokeWidth="3.2" />
+          <rect x="13" y="25" width="38" height="12" rx="6" fill="#fff" />
+          <circle cx="25" cy="31" r="3.5" fill="#111" />
+          <circle cx="39" cy="31" r="3.5" fill="#111" />
+          <path d="M12 20h40" stroke="#e50914" strokeWidth="4.5" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return <span>{initial || 'L'}</span>;
+  }
+}
+
+export function ProfileAvatar({
+  initial = 'L',
+  gradient = 'crimson',
+  avatar = 'initial',
+  sizeClass = 'w-[36px] h-[36px] text-[15px]',
+  radiusClass = 'rounded-[4px]',
+  className = '',
+}) {
+  return (
+    <span
+      className={`inline-flex items-center justify-center shrink-0 font-extrabold text-white bg-gradient-to-br ${getGradientClass(gradient)} ${sizeClass} ${radiusClass} ${className}`}
+    >
+      <AvatarGlyph avatarId={avatar} initial={initial} />
+    </span>
+  );
 }
 
 function loadAccountProfiles(userAccount) {
@@ -35,6 +141,7 @@ function loadAccountProfiles(userAccount) {
       name: defaultName,
       initial: (defaultName[0] || 'L').toUpperCase(),
       gradient: 'crimson',
+      avatar: 'smile',
       isKids: false,
     },
   ];
@@ -55,7 +162,7 @@ function saveAccountProfiles(userAccount, profiles) {
 export default function ProfileGate({ userAccount, onSelectProfile, onSignOut }) {
   const [profiles, setProfiles] = useState(() => loadAccountProfiles(userAccount));
   const [managing, setManaging] = useState(false);
-  const [editing, setEditing] = useState(null); // null | { mode: 'create' | 'edit', id?, name, gradient, isKids }
+  const [editing, setEditing] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -69,11 +176,13 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
 
   const openCreate = () => {
     const nextColor = AVATAR_GRADIENTS[profiles.length % AVATAR_GRADIENTS.length].id;
+    const nextAvatar = AVATAR_PRESETS[(profiles.length + 1) % AVATAR_PRESETS.length].id;
     setErrorMsg('');
     setEditing({
       mode: 'create',
       name: '',
       gradient: nextColor,
+      avatar: nextAvatar,
       isKids: false,
     });
   };
@@ -85,6 +194,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
       id: profile.id,
       name: profile.name,
       gradient: profile.gradient || 'crimson',
+      avatar: profile.avatar || 'initial',
       isKids: Boolean(profile.isKids),
     });
   };
@@ -103,6 +213,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
         name: cleanName,
         initial: cleanName[0].toUpperCase(),
         gradient: editing.gradient,
+        avatar: editing.avatar,
         isKids: editing.isKids,
       };
       persist([...profiles, nextProfile]);
@@ -114,6 +225,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
               name: cleanName,
               initial: cleanName[0].toUpperCase(),
               gradient: editing.gradient,
+              avatar: editing.avatar,
               isKids: editing.isKids,
             }
           : p
@@ -149,36 +261,60 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
 
       <main className="flex-1 flex flex-col items-center justify-center px-[20px] pb-[64px]">
         {editing ? (
-          /* Create / Edit Profile View */
+          /* Polished Netflix Create / Edit Profile Card */
           <form
             onSubmit={handleSave}
-            className="w-full max-w-[540px]"
+            className="w-full max-w-[600px] rounded-[10px] border border-white/12 bg-[#1c1c20]/95 p-[24px] sm:p-[36px] shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
           >
-            <h1 className="text-[34px] sm:text-[42px] font-medium tracking-[-0.01em] text-white m-0 mb-[8px]">
-              {editing.mode === 'create' ? 'Thêm hồ sơ' : 'Chỉnh sửa hồ sơ'}
-            </h1>
-            <p className="text-[14.5px] text-white/55 m-0 mb-[24px]">
-              {editing.mode === 'create'
-                ? 'Thêm hồ sơ mới cho người thân cùng xem LUMIFLIX.'
-                : 'Cập nhật tên hiển thị hoặc màu ảnh đại diện cho hồ sơ này.'}
-            </p>
-
-            <div className="border-t border-b border-white/15 py-[26px] flex flex-col sm:flex-row gap-[24px] items-start">
-              {/* Live avatar preview */}
-              <div
-                className={`relative w-[108px] h-[108px] rounded-[6px] shrink-0 bg-gradient-to-br ${getGradientClass(editing.gradient)} flex items-center justify-center text-[46px] font-extrabold text-white shadow-xl`}
+            <div className="flex items-start justify-between gap-[12px] mb-[22px]">
+              <div>
+                <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.015em] text-white m-0 leading-[1.2]">
+                  {editing.mode === 'create' ? 'Thêm hồ sơ' : 'Chỉnh sửa hồ sơ'}
+                </h1>
+                <p className="text-[13.5px] text-white/55 m-0 mt-[6px]">
+                  Chọn nhân vật đại diện, màu nền và tên hiển thị của bạn.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(null);
+                  setErrorMsg('');
+                }}
+                aria-label="Đóng"
+                className="w-[34px] h-[34px] rounded-full bg-transparent border-0 text-white/55 hover:text-white hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors shrink-0"
               >
-                {(editing.name.trim()[0] || 'L').toUpperCase()}
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Top preview + Name input */}
+            <div className="border-t border-white/10 pt-[22px] flex flex-col sm:flex-row gap-[22px] items-center sm:items-start">
+              <div className="relative shrink-0">
+                <ProfileAvatar
+                  initial={(editing.name.trim()[0] || 'L').toUpperCase()}
+                  gradient={editing.gradient}
+                  avatar={editing.avatar}
+                  sizeClass="w-[108px] h-[108px] text-[46px]"
+                  radiusClass="rounded-[8px]"
+                  className="shadow-[0_14px_30px_rgba(0,0,0,0.65)] ring-2 ring-white/15"
+                />
                 {editing.isKids && (
-                  <span className="absolute bottom-[6px] right-[6px] px-[5px] py-[1px] rounded-[3px] bg-white text-[#141414] text-[9.5px] font-black uppercase tracking-[0.04em]">
+                  <span className="absolute bottom-[6px] right-[6px] px-[6px] py-[1px] rounded-[3px] bg-white text-[#141414] text-[9.5px] font-black uppercase tracking-[0.04em]">
                     Kids
                   </span>
                 )}
               </div>
 
-              <div className="flex-1 w-full space-y-[18px]">
+              <div className="flex-1 w-full space-y-[14px]">
                 <div>
+                  <label htmlFor="profile-name" className="block text-[12.5px] font-medium text-white/65 mb-[6px]">
+                    Tên hồ sơ
+                  </label>
                   <input
+                    id="profile-name"
                     type="text"
                     autoFocus
                     maxLength={24}
@@ -187,40 +323,17 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                       setEditing((prev) => ({ ...prev, name: e.target.value }));
                       setErrorMsg('');
                     }}
-                    placeholder="Tên hồ sơ"
-                    aria-label="Tên hồ sơ"
-                    className="w-full h-[46px] px-[14px] rounded-[3px] border border-white/25 bg-[#333]/80 text-[15.5px] text-white placeholder:text-white/45 focus:outline-none focus:border-white transition-colors"
+                    placeholder="VD: Nguyên, Mẹ, Bé Bo..."
+                    className="w-full h-[46px] px-[14px] rounded-[5px] border border-white/22 bg-[#2b2b31] text-[15px] text-white placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
                   />
                   {errorMsg && (
-                    <p role="alert" className="text-[12.5px] text-[#ff6b6b] mt-[6px] m-0">
+                    <p role="alert" className="text-[12.5px] text-[#ff7b7b] mt-[6px] m-0">
                       {errorMsg}
                     </p>
                   )}
                 </div>
 
-                {/* Color swatches */}
-                <div>
-                  <div className="text-[12.5px] text-white/60 mb-[8px]">Màu ảnh đại diện</div>
-                  <div className="flex flex-wrap gap-[8px]">
-                    {AVATAR_GRADIENTS.map((g) => (
-                      <button
-                        key={g.id}
-                        type="button"
-                        onClick={() => setEditing((prev) => ({ ...prev, gradient: g.id }))}
-                        aria-label={g.label}
-                        title={g.label}
-                        className={`w-[30px] h-[30px] rounded-[4px] bg-gradient-to-br ${g.className} cursor-pointer transition-transform ${
-                          editing.gradient === g.id
-                            ? 'ring-2 ring-white scale-110 border-0'
-                            : 'border border-white/15 hover:scale-105'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Kids toggle */}
-                <label className="inline-flex items-center gap-[10px] text-[14px] text-white/80 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-[10px] text-[13.5px] text-white/80 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={editing.isKids}
@@ -232,10 +345,67 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-[12px] mt-[26px]">
+            {/* Illustrated Avatar Picker */}
+            <div className="mt-[22px] pt-[18px] border-t border-white/10">
+              <div className="text-[12.5px] font-medium text-white/65 mb-[10px]">
+                Chọn avatar
+              </div>
+              <div className="grid grid-cols-4 sm:grid-cols-8 gap-[8px]">
+                {AVATAR_PRESETS.map((preset) => {
+                  const isActive = editing.avatar === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => setEditing((prev) => ({ ...prev, avatar: preset.id }))}
+                      aria-label={preset.label}
+                      title={preset.label}
+                      className={`group flex items-center justify-center aspect-square rounded-[6px] bg-transparent p-0 border-0 cursor-pointer transition-transform duration-150 ${
+                        isActive ? 'scale-105' : 'hover:scale-105 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <ProfileAvatar
+                        initial={(editing.name.trim()[0] || 'L').toUpperCase()}
+                        gradient={editing.gradient}
+                        avatar={preset.id}
+                        sizeClass="w-full h-full text-[20px]"
+                        radiusClass="rounded-[6px]"
+                        className={isActive ? 'ring-2 ring-white shadow-lg' : 'ring-1 ring-white/15'}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Background Gradient Swatches */}
+            <div className="mt-[18px]">
+              <div className="text-[12.5px] font-medium text-white/65 mb-[10px]">
+                Màu nền avatar
+              </div>
+              <div className="flex flex-wrap gap-[10px]">
+                {AVATAR_GRADIENTS.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setEditing((prev) => ({ ...prev, gradient: g.id }))}
+                    aria-label={g.label}
+                    title={g.label}
+                    className={`w-[32px] h-[32px] rounded-full bg-gradient-to-br ${g.className} cursor-pointer transition-transform ${
+                      editing.gradient === g.id
+                        ? 'ring-2 ring-white ring-offset-2 ring-offset-[#1c1c20] scale-110 border-0'
+                        : 'border border-white/15 hover:scale-105'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap items-center gap-[12px] mt-[26px] pt-[20px] border-t border-white/10">
               <button
                 type="submit"
-                className="px-[26px] h-[44px] border-0 bg-white text-[#141414] text-[15px] font-bold tracking-[0.04em] uppercase cursor-pointer hover:bg-[#e50914] hover:text-white transition-colors"
+                className="px-[28px] h-[44px] rounded-[4px] border-0 bg-white text-[#141414] text-[14.5px] font-bold tracking-[0.04em] uppercase cursor-pointer hover:bg-[#e50914] hover:text-white transition-colors"
               >
                 Lưu
               </button>
@@ -245,7 +415,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   setEditing(null);
                   setErrorMsg('');
                 }}
-                className="px-[24px] h-[44px] bg-transparent border border-white/40 text-white/75 text-[15px] font-medium tracking-[0.04em] uppercase cursor-pointer hover:border-white hover:text-white transition-colors"
+                className="px-[24px] h-[44px] rounded-[4px] bg-transparent border border-white/35 text-white/75 text-[14.5px] font-medium tracking-[0.04em] uppercase cursor-pointer hover:border-white hover:text-white transition-colors"
               >
                 Hủy
               </button>
@@ -253,7 +423,7 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                 <button
                   type="button"
                   onClick={handleDelete}
-                  className="sm:ml-auto px-[18px] h-[44px] bg-transparent border border-white/25 text-white/60 text-[14px] uppercase tracking-[0.04em] cursor-pointer hover:border-[#e50914] hover:text-[#ff6b6b] transition-colors"
+                  className="sm:ml-auto px-[18px] h-[44px] rounded-[4px] bg-transparent border border-white/20 text-white/60 text-[13.5px] uppercase tracking-[0.04em] cursor-pointer hover:border-[#e50914] hover:text-[#ff7b7b] transition-colors"
                 >
                   Xóa hồ sơ
                 </button>
@@ -275,10 +445,15 @@ export default function ProfileGate({ userAccount, onSelectProfile, onSignOut })
                   onClick={() => (managing ? openEdit(profile) : onSelectProfile(profile))}
                   className="group flex flex-col items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer w-[112px] sm:w-[144px]"
                 >
-                  <div
-                    className={`relative w-[112px] h-[112px] sm:w-[144px] sm:h-[144px] rounded-[6px] bg-gradient-to-br ${getGradientClass(profile.gradient)} flex items-center justify-center text-[46px] sm:text-[58px] font-extrabold text-white border-[3px] border-transparent group-hover:border-white transition-all duration-150 shadow-[0_14px_32px_rgba(0,0,0,0.6)] overflow-hidden`}
-                  >
-                    <span className={managing ? 'opacity-45' : ''}>{profile.initial}</span>
+                  <div className="relative w-[112px] h-[112px] sm:w-[144px] sm:h-[144px] rounded-[6px] border-[3px] border-transparent group-hover:border-white transition-all duration-150 shadow-[0_14px_32px_rgba(0,0,0,0.6)] overflow-hidden">
+                    <ProfileAvatar
+                      initial={profile.initial}
+                      gradient={profile.gradient}
+                      avatar={profile.avatar || 'initial'}
+                      sizeClass="w-full h-full text-[46px] sm:text-[58px]"
+                      radiusClass="rounded-[3px]"
+                      className={managing ? 'opacity-45' : ''}
+                    />
 
                     {profile.isKids && (
                       <span className="absolute bottom-[8px] right-[8px] px-[6px] py-[1px] rounded-[3px] bg-white text-[#141414] text-[10px] font-black uppercase tracking-[0.04em]">

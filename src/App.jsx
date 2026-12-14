@@ -300,7 +300,13 @@ export default function App() {
   };
 
   const currentProfile = activeProfile
-    ? { ...userAccount, name: activeProfile.name, initial: activeProfile.initial, gradient: activeProfile.gradient }
+    ? {
+        ...userAccount,
+        name: activeProfile.name,
+        initial: activeProfile.initial,
+        gradient: activeProfile.gradient,
+        avatar: activeProfile.avatar || 'initial',
+      }
     : userAccount;
 
   if (!userAccount) {

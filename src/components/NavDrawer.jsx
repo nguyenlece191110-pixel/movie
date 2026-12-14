@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
 import MovieAvatar from './MovieAvatar';
 import LumiflixLogo from './LumiflixLogo';
-import { getGradientClass } from './ProfileGate';
+import { ProfileAvatar } from './ProfileGate';
 
 export default function NavDrawer({
   isOpen,
@@ -59,9 +59,13 @@ export default function NavDrawer({
           {/* Profile summary + Account & Key button */}
           <div className="py-[16px] border-b border-white/10 space-y-[12px]">
             <div className="flex items-center gap-[12px]">
-              <span className={`w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br ${getGradientClass(userProfile?.gradient)} shrink-0`}>
-                {displayInitial}
-              </span>
+              <ProfileAvatar
+                initial={displayInitial}
+                gradient={userProfile?.gradient}
+                avatar={userProfile?.avatar || 'initial'}
+                sizeClass="w-[36px] h-[36px] text-[15px]"
+                radiusClass="rounded-[4px]"
+              />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-[6px]">
                   <span className="text-[14px] font-semibold text-white truncate">{displayName}</span>
