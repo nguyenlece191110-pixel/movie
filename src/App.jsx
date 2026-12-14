@@ -445,12 +445,29 @@ export default function App() {
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         activeNav={activeNav}
+        activeGenre={catalogFilter}
         onSelectNav={handleNavChange}
+        onSelectGenre={(genreId) => {
+          setCatalogFilter(genreId);
+          document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onSurpriseMe={() => {
+          const randomMovie = MOVIES_CATALOG[Math.floor(Math.random() * MOVIES_CATALOG.length)];
+          if (randomMovie) {
+            handleSelectMovie(randomMovie);
+            showToast(`Đề xuất ngẫu nhiên: ${randomMovie.seriesName || randomMovie.episodeTitle}`);
+          }
+        }}
         watchlistItems={watchlistItems}
         onPlayItem={(item) => {
           if (item.movieRef) {
             handleSelectMovie(item.movieRef);
           }
+        }}
+        onRemoveWatchlist={(id) => {
+          setWatchlistIds((prev) => prev.filter((x) => x !== id));
+          showToast('Đã xóa khỏi Watchlist');
         }}
         onSignOut={handleSignOut}
         onSwitchProfile={() => {
@@ -458,6 +475,7 @@ export default function App() {
           setActiveProfile(null);
         }}
         userProfile={currentProfile}
+        accountInfo={userAccount}
         onOpenAccountSettings={() => setIsAccountOpen(true)}
       />
 
