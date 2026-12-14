@@ -10,6 +10,7 @@ export default function NavDrawer({
   onOpenPasteModal,
   watchlistItems,
   onPlayItem,
+  onSignOut,
 }) {
   useEffect(() => {
     if (!isOpen) return;
@@ -121,9 +122,20 @@ export default function NavDrawer({
           </div>
         </div>
 
-        <p className="text-[11.5px] text-[var(--text-3)] m-0">
-          {BRAND.name} Stream Player · HLS &amp; Embed
-        </p>
+        <div className="pt-[14px] border-t border-[var(--hairline-soft)] flex items-center justify-between gap-[8px]">
+          <p className="text-[11.5px] text-[var(--text-3)] m-0">
+            {BRAND.name} · KFilms Pro
+          </p>
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="text-[11.5px] font-semibold text-[#e50914] bg-transparent border-0 p-0 cursor-pointer hover:underline"
+            >
+              Đăng xuất
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

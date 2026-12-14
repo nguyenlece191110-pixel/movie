@@ -52,12 +52,11 @@ export default function TopBar({
         href="#top"
         onClick={(e) => {
           e.preventDefault();
-          onSelectNav('series');
+          onSelectNav('all');
         }}
-        className="absolute left-1/2 top-[18px] min-[621px]:top-[22px] -translate-x-1/2 flex items-baseline gap-[2px] text-[18px] min-[621px]:text-[22px] font-extrabold tracking-[0.16em] uppercase text-[var(--text)]"
+        className="absolute left-1/2 top-[18px] min-[621px]:top-[22px] -translate-x-1/2 flex items-baseline text-[19px] min-[621px]:text-[23px] font-black tracking-[0.08em] uppercase text-[#e50914]"
       >
         {BRAND.name}
-        <span className="text-[var(--accent)]">.</span>
       </a>
 
       {/* Right actions */}

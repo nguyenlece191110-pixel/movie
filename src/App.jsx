@@ -6,6 +6,7 @@ import MovieCatalogGrid from './components/MovieCatalogGrid';
 import PasteLinkModal from './components/PasteLinkModal';
 import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
+import LandingGate from './components/LandingGate';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 
@@ -13,6 +14,7 @@ const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
 const STORAGE_LINKS_KEY = 'kinolink.customLinks.v1';
 const STORAGE_WATCHLIST_KEY = 'kinolink.watchlist.v1';
+const STORAGE_USER_KEY = 'lumiflix.user.v1';
 
 function readStorage(key, fallback) {
   try {
@@ -24,6 +26,7 @@ function readStorage(key, fallback) {
 }
 
 export default function App() {
+  const [userAccount, setUserAccount] = useState(() => readStorage(STORAGE_USER_KEY, ''));
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
   const [activeNav, setActiveNav] = useState('all');
   const [catalogFilter, setCatalogFilter] = useState('all');
@@ -76,11 +79,34 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (!userAccount) {
+      document.title = 'LUMIFLIX — Phim hay, xem không giới hạn';
+      return;
+    }
     const label = selectedMovie.category === 'series'
       ? `${selectedMovie.seriesName} — ${selectedMovie.episodeTitle}`
       : selectedMovie.episodeTitle;
-    document.title = `${label} — KinoLink.`;
-  }, [selectedMovie]);
+    document.title = `${label} — LUMIFLIX`;
+  }, [selectedMovie, userAccount]);
+
+  const handleEnterApp = (accountLabel) => {
+    setUserAccount(accountLabel);
+    try {
+      window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(accountLabel));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleSignOut = () => {
+    setUserAccount('');
+    setIsDrawerOpen(false);
+    try {
+      window.localStorage.removeItem(STORAGE_USER_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     try {
@@ -89,13 +115,6 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [customLinks]);
-
-  useEffect(() => {
-    const label = selectedMovie.category === 'series'
-      ? `${selectedMovie.seriesName} — ${selectedMovie.episodeTitle}`
-      : selectedMovie.episodeTitle;
-    document.title = `${label} — KinoLink.`;
-  }, [selectedMovie]);
 
   useEffect(() => {
     try {
@@ -296,6 +315,10 @@ export default function App() {
     document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  if (!userAccount) {
+    return <LandingGate onEnterApp={handleEnterApp} />;
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative">
       <TopBar
@@ -401,6 +424,7 @@ export default function App() {
             setActivePlayerItem(item);
           }
         }}
+        onSignOut={handleSignOut}
       />
 
       {/* Live toast feedback */}

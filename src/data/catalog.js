@@ -1,8 +1,8 @@
 import kfilmsMovies from './kfilmsCatalog.json';
 
 export const BRAND = {
-  name: 'KinoLink',
-  subLabel: 'KFilms Pro Edition',
+  name: 'LUMIFLIX',
+  subLabel: 'Originals',
   profileInitial: 'L',
   profileName: 'Linh',
 };
