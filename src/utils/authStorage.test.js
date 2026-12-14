@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  activateLicenseKey,
+  changeUserPassword,
   evaluatePasswordStrength,
   loginAccount,
   registerAccount,
   sanitizeDisplayName,
+  updateUserProfile,
 } from './authStorage';
 
 function createMemoryStorage() {
@@ -74,5 +77,33 @@ describe('authStorage security', () => {
 
   it('sanitizes HTML characters from display names', () => {
     expect(sanitizeDisplayName('  <b>Minh</b>  ')).toBe('bMinh/b');
+  });
+
+  it('activates license key, updates profile, and changes password', async () => {
+    await registerAccount({
+      name: 'Ngọc',
+      email: 'ngoc@lumiflix.vn',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+
+    const prof = updateUserProfile({ email: 'ngoc@lumiflix.vn', name: 'Bảo Ngọc' });
+    expect(prof.ok).toBe(true);
+    expect(prof.user.name).toBe('Bảo Ngọc');
+
+    const badKey = activateLicenseKey({ email: 'ngoc@lumiflix.vn', key: 'INVALID' });
+    expect(badKey.ok).toBe(false);
+
+    const goodKey = activateLicenseKey({ email: 'ngoc@lumiflix.vn', key: 'LUMI-PRO-2026' });
+    expect(goodKey.ok).toBe(true);
+    expect(goodKey.plan).toBe('Pro');
+
+    const pwRes = await changeUserPassword({
+      email: 'ngoc@lumiflix.vn',
+      currentPassword: 'Password123',
+      newPassword: 'NewPassword123',
+      confirmPassword: 'NewPassword123',
+    });
+    expect(pwRes.ok).toBe(true);
   });
 });

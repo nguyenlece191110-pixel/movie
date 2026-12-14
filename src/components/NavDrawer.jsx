@@ -12,10 +12,11 @@ export default function NavDrawer({
   onPlayItem,
   onSignOut,
   userProfile,
+  onOpenAccountSettings,
 }) {
   const displayName = userProfile?.name || BRAND.profileName;
-  const displayInitial = userProfile?.initial || displayName[0]?.toUpperCase() || BRAND.profileInitial;
-  const displaySubtitle = userProfile?.email || 'Tài khoản đang dùng';
+  const displayInitial = userProfile?.initial || BRAND.profileInitial;
+  const plan = userProfile?.plan || 'Free';
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -53,15 +54,38 @@ export default function NavDrawer({
             </button>
           </div>
 
-          {/* Profile summary */}
-          <div className="flex items-center gap-[12px] py-[16px] border-b border-white/10">
-            <span className="w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shrink-0">
-              {displayInitial}
-            </span>
-            <div className="min-w-0">
-              <div className="text-[14px] font-semibold text-white truncate">{displayName}</div>
-              <div className="text-[12px] text-white/50 truncate">{displaySubtitle}</div>
+          {/* Profile summary + Account & Key button */}
+          <div className="py-[16px] border-b border-white/10 space-y-[12px]">
+            <div className="flex items-center gap-[12px]">
+              <span className="w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shrink-0">
+                {displayInitial}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-[6px]">
+                  <span className="text-[14px] font-semibold text-white truncate">{displayName}</span>
+                  <span className="px-[5px] py-[1px] rounded-[3px] bg-white/10 text-[10px] font-bold text-white/80">
+                    {plan}
+                  </span>
+                </div>
+                <div className="text-[12px] text-white/50 truncate">
+                  {userProfile?.email || 'Tài khoản đang dùng'}
+                </div>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenAccountSettings();
+              }}
+              className="liquid-glass-btn w-full py-[8px] px-[12px] rounded-[6px] text-[12.5px] font-semibold text-white cursor-pointer flex items-center justify-center gap-[8px]"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              Cài đặt tài khoản &amp; Key
+            </button>
           </div>
 
           <ul className="list-none m-0 p-0 py-[16px] space-y-[4px]">

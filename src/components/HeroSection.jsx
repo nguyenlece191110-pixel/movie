@@ -14,6 +14,7 @@ export default function HeroSection({
   onSelectMoreEpisodes,
   onPlayTrailer,
   activeRailTab,
+  autoPlayEnabled = true,
 }) {
   const heroImg = show.backdropUrl || show.posterUrl || '';
   const streamUrl = show.streamUrl || show.episodes?.[0]?.streamUrl || '';
@@ -29,12 +30,12 @@ export default function HeroSection({
   // Brief settle before auto-playing hero background trailer preview
   useEffect(() => {
     setVideoActive(false);
-    if (!streamUrl) return;
+    if (!streamUrl || !autoPlayEnabled) return;
     const timer = setTimeout(() => {
       setVideoActive(true);
     }, HERO_PREVIEW_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [show.id, streamUrl]);
+  }, [show.id, streamUrl, autoPlayEnabled]);
 
   const { isPlaying: isVideoPlaying, failed: videoFailed, remainingSeconds } = useHlsPreview({
     videoRef,

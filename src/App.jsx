@@ -7,6 +7,7 @@ import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
 import LandingGate from './components/LandingGate';
 import AuthPage from './components/AuthPage';
+import AccountSettingsModal from './components/AccountSettingsModal';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 import { getInitialFromName } from './utils/authStorage';
@@ -29,16 +30,10 @@ function normalizeStoredUser(rawUser) {
   if (!rawUser) return null;
   if (typeof rawUser === 'string') {
     const clean = rawUser.trim();
-    if (!clean || clean.toLowerCase() === 'khách') return null;
+    if (!clean) return null;
     return { name: clean, email: '', initial: getInitialFromName(clean) };
   }
   if (typeof rawUser === 'object' && rawUser.name) {
-    if (
-      rawUser.email === 'guest@lumiflix.vn' ||
-      String(rawUser.name).trim().toLowerCase() === 'khách'
-    ) {
-      return null;
-    }
     return rawUser;
   }
   return null;
@@ -57,6 +52,8 @@ export default function App() {
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [autoPlayTrailer, setAutoPlayTrailer] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
 
   const [activePlayerItem, setActivePlayerItem] = useState(null);
@@ -128,6 +125,17 @@ export default function App() {
         window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
       } else {
         window.localStorage.removeItem(STORAGE_USER_KEY);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleUpdateUser = (nextUser) => {
+    setUserAccount(nextUser);
+    try {
+      if (window.localStorage.getItem(STORAGE_USER_KEY)) {
+        window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(nextUser));
       }
     } catch {
       // Ignore storage errors
@@ -328,6 +336,7 @@ export default function App() {
           onSelectMoreEpisodes={handleSelectMoreEpisodes}
           onPlayTrailer={handlePlayTrailer}
           activeRailTab="episodes"
+          autoPlayEnabled={autoPlayTrailer}
         />
 
         <MediaRail
@@ -394,6 +403,18 @@ export default function App() {
         }}
         onSignOut={handleSignOut}
         userProfile={userAccount}
+        onOpenAccountSettings={() => setIsAccountOpen(true)}
+      />
+
+      <AccountSettingsModal
+        isOpen={isAccountOpen}
+        onClose={() => setIsAccountOpen(false)}
+        userProfile={userAccount}
+        onUpdateUser={handleUpdateUser}
+        onSignOut={handleSignOut}
+        autoPlayTrailer={autoPlayTrailer}
+        onToggleAutoPlayTrailer={setAutoPlayTrailer}
+        watchlistCount={watchlistItems.length}
       />
 
       {toast && (

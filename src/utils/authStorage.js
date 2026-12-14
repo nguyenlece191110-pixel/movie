@@ -290,6 +290,137 @@ export async function loginAccount({ email, password }) {
       name: match.name,
       email: match.email,
       initial: match.initial || getInitialFromName(match.name),
+      plan: match.plan || 'Free',
+      licenseKey: match.licenseKey || '',
+      renewalDate: match.renewalDate || '',
     },
+  };
+}
+
+/**
+ * Update display name for a registered account.
+ */
+export function updateUserProfile({ email, name }) {
+  const cleanName = sanitizeDisplayName(name);
+  if (!cleanName || cleanName.length < 2) {
+    return { ok: false, error: 'Tên hiển thị phải có ít nhất 2 ký tự.' };
+  }
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  const initial = getInitialFromName(cleanName);
+  if (idx >= 0) {
+    accounts[idx] = { ...accounts[idx], name: cleanName, initial };
+    writeJson(ACCOUNTS_KEY, accounts);
+  }
+
+  return {
+    ok: true,
+    user: {
+      name: cleanName,
+      email: cleanEmail,
+      initial,
+    },
+  };
+}
+
+/**
+ * Change password for a registered account (verifies current PBKDF2 hash).
+ */
+export async function changeUserPassword({
+  email,
+  currentPassword,
+  newPassword,
+  confirmPassword,
+}) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  if (idx < 0) {
+    return { ok: false, error: 'Tài khoản khách không hỗ trợ đổi mật khẩu.' };
+  }
+
+  const account = accounts[idx];
+  const currentHash = account.salt
+    ? await hashPassword(currentPassword || '', account.salt)
+    : null;
+  const matches = currentHash
+    ? currentHash === account.passwordHash
+    : account.password === currentPassword;
+
+  if (!matches) {
+    return { ok: false, error: 'Mật khẩu hiện tại chưa chính xác.' };
+  }
+
+  const strength = evaluatePasswordStrength(newPassword || '');
+  if (!strength.isValid) {
+    return {
+      ok: false,
+      error: 'Mật khẩu mới phải từ 8 ký tự, gồm chữ hoa, chữ thường và số.',
+    };
+  }
+  if (newPassword !== confirmPassword) {
+    return { ok: false, error: 'Mật khẩu nhập lại không khớp.' };
+  }
+
+  const newSalt = generateSaltHex(16);
+  const newHash = await hashPassword(newPassword, newSalt);
+  accounts[idx] = {
+    ...account,
+    salt: newSalt,
+    passwordHash: newHash,
+  };
+  delete accounts[idx].password;
+  writeJson(ACCOUNTS_KEY, accounts);
+
+  return { ok: true };
+}
+
+/**
+ * Validate and activate a LUMIFLIX License Key (e.g. LUMI-PRO-2026, LUMI-VIP-8888).
+ */
+export function activateLicenseKey({ email, key }) {
+  const cleanKey = (key || '').trim().toUpperCase();
+  if (!/^LUMI-(PRO|VIP|STUDIO)-[A-Z0-9]{4,8}$/.test(cleanKey)) {
+    return {
+      ok: false,
+      error: 'Mã Key không hợp lệ. Định dạng đúng: LUMI-PRO-XXXX hoặc LUMI-VIP-XXXX.',
+    };
+  }
+
+  const plan = cleanKey.includes('-STUDIO-')
+    ? 'Studio'
+    : cleanKey.includes('-VIP-')
+      ? 'VIP'
+      : 'Pro';
+
+  const renewalDate = '15/12/2027';
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  if (idx >= 0) {
+    accounts[idx] = {
+      ...accounts[idx],
+      plan,
+      licenseKey: cleanKey,
+      renewalDate,
+    };
+    writeJson(ACCOUNTS_KEY, accounts);
+  }
+
+  return {
+    ok: true,
+    plan,
+    licenseKey: cleanKey,
+    renewalDate,
   };
 }
