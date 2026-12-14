@@ -252,6 +252,34 @@
   will-change: transform;
 }
 
+.netflix-curve-divider {
+  position: relative;
+  height: 54px;
+  overflow: hidden;
+  background: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.36) 80%, rgba(0, 0, 0, 0.1) 100%), #000;
+}
+
+.netflix-curve-divider::before {
+  content: "";
+  position: absolute;
+  inset: -4px -20% 0 -20%;
+  border-top: 4px solid transparent;
+  border-radius: 50% 50% 0 0;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    linear-gradient(90deg, rgba(33, 13, 22, 1) 16%, rgba(184, 40, 105, 1), rgba(229, 9, 20, 1), rgba(184, 40, 105, 1), rgba(33, 13, 22, 1) 84%) border-box;
+  pointer-events: none;
+}
+
+.netflix-rank-num {
+  font-weight: 900;
+  line-height: 0.82;
+  color: #09090b;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+  user-select: none;
+}
+
 .scrollbar-dark {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
