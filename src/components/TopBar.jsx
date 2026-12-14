@@ -1,6 +1,7 @@
 import React from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
 import LumiflixLogo from './LumiflixLogo';
+import { getGradientClass } from './ProfileGate';
 
 export default function TopBar({
   activeNav,
@@ -95,7 +96,7 @@ export default function TopBar({
           title={displayName}
           className="group flex items-center gap-[8px] bg-transparent border-0 p-0 cursor-pointer text-[14px] font-medium text-white/90 hover:text-white transition-colors"
         >
-          <span className="w-[32px] h-[32px] rounded-[4px] flex items-center justify-center text-[14px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shadow-sm">
+          <span className={`w-[32px] h-[32px] rounded-[4px] flex items-center justify-center text-[14px] font-extrabold text-white bg-gradient-to-br ${getGradientClass(userProfile?.gradient)} shadow-sm`}>
             {displayInitial}
           </span>
           <span className="hidden min-[621px]:inline">{displayName}</span>

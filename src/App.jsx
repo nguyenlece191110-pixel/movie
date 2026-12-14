@@ -7,6 +7,7 @@ import SearchOverlay from './components/SearchOverlay';
 import NavDrawer from './components/NavDrawer';
 import LandingGate from './components/LandingGate';
 import AuthPage from './components/AuthPage';
+import ProfileGate from './components/ProfileGate';
 import AccountSettingsModal from './components/AccountSettingsModal';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
@@ -43,6 +44,7 @@ export default function App() {
   const [userAccount, setUserAccount] = useState(() =>
     normalizeStoredUser(readStorage(STORAGE_USER_KEY, null))
   );
+  const [activeProfile, setActiveProfile] = useState(null);
   const [authView, setAuthView] = useState('landing'); // 'landing' | 'login' | 'register'
   const [prefillEmail, setPrefillEmail] = useState('');
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
@@ -119,6 +121,7 @@ export default function App() {
 
   const handleAuthSuccess = (userObj, remember = true) => {
     setUserAccount(userObj);
+    setActiveProfile(null);
     setAuthView('landing');
     try {
       if (remember) {
@@ -144,6 +147,7 @@ export default function App() {
 
   const handleSignOut = () => {
     setUserAccount(null);
+    setActiveProfile(null);
     setAuthView('landing');
     setIsDrawerOpen(false);
     try {
@@ -295,6 +299,10 @@ export default function App() {
     document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const currentProfile = activeProfile
+    ? { ...userAccount, name: activeProfile.name, initial: activeProfile.initial, gradient: activeProfile.gradient }
+    : userAccount;
+
   if (!userAccount) {
     if (authView === 'login' || authView === 'register') {
       return (
@@ -317,6 +325,16 @@ export default function App() {
     );
   }
 
+  if (!activeProfile) {
+    return (
+      <ProfileGate
+        userAccount={userAccount}
+        onSelectProfile={(profile) => setActiveProfile(profile)}
+        onSignOut={handleSignOut}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative">
       <TopBar
@@ -324,7 +342,7 @@ export default function App() {
         onSelectNav={handleNavChange}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
-        userProfile={userAccount}
+        userProfile={currentProfile}
       />
 
       <main>
@@ -402,7 +420,11 @@ export default function App() {
           }
         }}
         onSignOut={handleSignOut}
-        userProfile={userAccount}
+        onSwitchProfile={() => {
+          setIsDrawerOpen(false);
+          setActiveProfile(null);
+        }}
+        userProfile={currentProfile}
         onOpenAccountSettings={() => setIsAccountOpen(true)}
       />
 

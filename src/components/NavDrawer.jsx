@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
 import MovieAvatar from './MovieAvatar';
 import LumiflixLogo from './LumiflixLogo';
+import { getGradientClass } from './ProfileGate';
 
 export default function NavDrawer({
   isOpen,
@@ -11,6 +12,7 @@ export default function NavDrawer({
   watchlistItems,
   onPlayItem,
   onSignOut,
+  onSwitchProfile,
   userProfile,
   onOpenAccountSettings,
 }) {
@@ -57,7 +59,7 @@ export default function NavDrawer({
           {/* Profile summary + Account & Key button */}
           <div className="py-[16px] border-b border-white/10 space-y-[12px]">
             <div className="flex items-center gap-[12px]">
-              <span className="w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shrink-0">
+              <span className={`w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br ${getGradientClass(userProfile?.gradient)} shrink-0`}>
                 {displayInitial}
               </span>
               <div className="min-w-0 flex-1">
@@ -71,6 +73,15 @@ export default function NavDrawer({
                   {userProfile?.email || 'Tài khoản đang dùng'}
                 </div>
               </div>
+              {onSwitchProfile && (
+                <button
+                  type="button"
+                  onClick={onSwitchProfile}
+                  className="bg-transparent border border-white/15 hover:border-white/40 px-[8px] py-[4px] rounded-[4px] text-[11px] font-medium text-white/75 hover:text-white cursor-pointer shrink-0 transition-colors"
+                >
+                  Đổi hồ sơ
+                </button>
+              )}
             </div>
             <button
               type="button"
