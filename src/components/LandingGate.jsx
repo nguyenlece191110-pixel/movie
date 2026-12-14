@@ -40,12 +40,12 @@ export default function LandingGate({ onEnterApp }) {
       {/* Tilted Movie Poster Collage Wall Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[-18%] grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-[14px] -rotate-[11deg] scale-110 opacity-45"
+        className="pointer-events-none absolute inset-[-14%] grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-[14px] -rotate-[11deg] scale-110 opacity-85 brightness-95 contrast-105"
       >
         {collagePosters.map((movie) => (
           <div
             key={movie.id}
-            className="aspect-[2/3] rounded-[8px] overflow-hidden bg-[#12131a] border border-[rgba(255,255,255,0.08)] shadow-2xl"
+            className="aspect-[2/3] rounded-[8px] overflow-hidden bg-[#12131a] border border-[rgba(255,255,255,0.12)] shadow-2xl"
           >
             <img
               src={movie.posterUrl}
@@ -57,13 +57,13 @@ export default function LandingGate({ onEnterApp }) {
         ))}
       </div>
 
-      {/* Deep cinematic radial + vertical scrim */}
+      {/* Balanced dark vignette scrim — keeps posters clearly visible while text pops */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(6,6,8,0.62) 0%, rgba(6,6,8,0.88) 55%, rgba(6,6,8,0.96) 100%), linear-gradient(180deg, rgba(6,6,8,0.75) 0%, rgba(6,6,8,0.3) 50%, rgba(6,6,8,0.85) 100%)',
+            'radial-gradient(circle at 50% 48%, rgba(6,6,8,0.48) 0%, rgba(6,6,8,0.62) 55%, rgba(6,6,8,0.82) 100%), linear-gradient(180deg, rgba(6,6,8,0.58) 0%, rgba(6,6,8,0.18) 45%, rgba(6,6,8,0.72) 100%)',
         }}
       />
 
