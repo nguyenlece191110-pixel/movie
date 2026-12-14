@@ -393,6 +393,7 @@ export default function App() {
           }
         }}
         onSignOut={handleSignOut}
+        userProfile={userAccount}
       />
 
       {toast && (

@@ -11,7 +11,11 @@ export default function NavDrawer({
   watchlistItems,
   onPlayItem,
   onSignOut,
+  userProfile,
 }) {
+  const displayName = userProfile?.name || BRAND.profileName;
+  const displayInitial = userProfile?.initial || displayName[0]?.toUpperCase() || BRAND.profileInitial;
+  const displaySubtitle = userProfile?.email || 'Tài khoản đang dùng';
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -52,11 +56,11 @@ export default function NavDrawer({
           {/* Profile summary */}
           <div className="flex items-center gap-[12px] py-[16px] border-b border-white/10">
             <span className="w-[36px] h-[36px] rounded-[4px] flex items-center justify-center text-[15px] font-extrabold text-white bg-gradient-to-br from-[#e50914] to-[#b20710] shrink-0">
-              {BRAND.profileInitial}
+              {displayInitial}
             </span>
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold text-white truncate">{BRAND.profileName}</div>
-              <div className="text-[12px] text-white/50">Tài khoản đang dùng</div>
+              <div className="text-[14px] font-semibold text-white truncate">{displayName}</div>
+              <div className="text-[12px] text-white/50 truncate">{displaySubtitle}</div>
             </div>
           </div>
 
