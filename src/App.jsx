@@ -521,14 +521,6 @@ export default function App() {
           setCatalogFilter(genreId);
           document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
-        onOpenSearch={() => setIsSearchOpen(true)}
-        onSurpriseMe={() => {
-          const randomMovie = MOVIES_CATALOG[Math.floor(Math.random() * MOVIES_CATALOG.length)];
-          if (randomMovie) {
-            handleSelectMovie(randomMovie);
-            showToast(`Đề xuất ngẫu nhiên: ${randomMovie.seriesName || randomMovie.episodeTitle}`);
-          }
-        }}
         watchlistItems={watchlistItems}
         onPlayItem={(item) => {
           if (item.movieRef) {

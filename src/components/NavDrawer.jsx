@@ -75,8 +75,6 @@ export default function NavDrawer({
   activeGenre = 'all',
   onSelectNav,
   onSelectGenre,
-  onOpenSearch,
-  onSurpriseMe,
   watchlistItems,
   onPlayItem,
   onRemoveWatchlist,
@@ -218,37 +216,6 @@ export default function NavDrawer({
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
               Cài đặt tài khoản &amp; Key
-            </button>
-          </div>
-
-          {/* Quick Utility Tiles */}
-          <div className="grid grid-cols-2 gap-[8px]">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                if (onOpenSearch) onOpenSearch();
-              }}
-              className="group py-[9px] px-[10px] rounded-[10px] border border-white/12 bg-white/[0.04] text-[12px] font-medium text-white/90 cursor-pointer flex items-center justify-center gap-[6px] hover:bg-white/[0.1] hover:border-white/25 transition-all"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M16.4 16.4 21 21" />
-              </svg>
-              Tìm kiếm
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                if (onSurpriseMe) onSurpriseMe();
-              }}
-              className="group py-[9px] px-[10px] rounded-[10px] border border-[#e50914]/40 bg-[linear-gradient(135deg,rgba(229,9,20,0.22),rgba(229,9,20,0.08))] text-[12px] font-semibold text-[#ff868c] cursor-pointer flex items-center justify-center gap-[6px] hover:border-[#e50914]/70 hover:text-white hover:shadow-[0_0_16px_rgba(229,9,20,0.28)] transition-all"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" />
-              </svg>
-              Phim ngẫu nhiên
             </button>
           </div>
 
