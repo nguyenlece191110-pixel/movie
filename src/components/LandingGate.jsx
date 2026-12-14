@@ -8,13 +8,14 @@ export default function LandingGate({ onEnterApp }) {
   const [loginEmail, setLoginEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Split real posters into 4 horizontal marquee rows for a dynamic moving wall
+  // Split real posters into 5 horizontal marquee rows for seamless edge-to-edge coverage
   const posterRows = useMemo(() => {
     const valid = MOVIES_CATALOG.filter((m) => m.posterUrl);
     if (valid.length === 0) return [];
     const perRow = 10;
-    return [0, 1, 2, 3].map((rowIdx) => {
-      const start = (rowIdx * perRow) % valid.length;
+    const durations = [28, 34, 24, 38, 30];
+    return [0, 1, 2, 3, 4].map((rowIdx) => {
+      const start = (rowIdx * 7) % valid.length;
       const items = [];
       for (let i = 0; i < perRow; i += 1) {
         items.push(valid[(start + i) % valid.length]);
@@ -22,7 +23,7 @@ export default function LandingGate({ onEnterApp }) {
       return {
         id: rowIdx,
         direction: rowIdx % 2 === 0 ? 'poster-marquee-left' : 'poster-marquee-right',
-        duration: [46, 54, 42, 58][rowIdx],
+        duration: durations[rowIdx],
         items,
       };
     });
@@ -56,25 +57,33 @@ export default function LandingGate({ onEnterApp }) {
       {/* Animated Horizontally Scrolling Poster Wall Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[-12%] flex flex-col justify-center gap-[14px] -rotate-[5deg] scale-[1.12] opacity-80"
+        className="pointer-events-none absolute inset-[-18%] flex flex-col justify-center gap-[12px] -rotate-[5deg] scale-[1.08] opacity-90"
       >
         {posterRows.map((row) => (
           <div key={row.id} className="w-full overflow-hidden">
             <div
-              className={`flex w-max gap-[14px] ${row.direction}`}
+              className={row.direction}
               style={{ '--marquee-duration': `${row.duration}s` }}
             >
-              {[...row.items, ...row.items].map((movie, idx) => (
+              {[0, 1].map((dup) => (
                 <div
-                  key={`${row.id}-${movie.id}-${idx}`}
-                  className="w-[150px] sm:w-[175px] lg:w-[196px] aspect-[2/3] shrink-0 rounded-[6px] overflow-hidden bg-[#141414] border border-white/10 shadow-[0_14px_36px_rgba(0,0,0,0.6)]"
+                  key={`${row.id}-track-${dup}`}
+                  className="flex shrink-0 gap-[12px] pr-[12px]"
                 >
-                  <img
-                    src={movie.posterUrl}
-                    alt=""
-                    loading="eager"
-                    className="w-full h-full object-cover brightness-[0.88] contrast-[1.06]"
-                  />
+                  {row.items.map((movie, idx) => (
+                    <div
+                      key={`${row.id}-${dup}-${movie.id}-${idx}`}
+                      className="w-[128px] sm:w-[152px] lg:w-[172px] aspect-[2/3] shrink-0 rounded-[6px] overflow-hidden bg-[#141414] border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.55)]"
+                    >
+                      <img
+                        src={movie.posterUrl}
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-full object-cover brightness-[0.95] contrast-[1.05]"
+                      />
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
@@ -82,13 +91,13 @@ export default function LandingGate({ onEnterApp }) {
         ))}
       </div>
 
-      {/* Netflix-style dark gradient & radial vignette scrim */}
+      {/* Balanced dark scrim — keeps moving posters vivid while keeping hero copy sharp */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.88) 100%), linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.22) 32%, rgba(0,0,0,0.32) 68%, rgba(0,0,0,0.88) 100%)',
+            'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.46) 55%, rgba(0,0,0,0.66) 100%), linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 28%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.82) 100%)',
         }}
       />
 
