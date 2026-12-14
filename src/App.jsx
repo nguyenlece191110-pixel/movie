@@ -29,10 +29,16 @@ function normalizeStoredUser(rawUser) {
   if (!rawUser) return null;
   if (typeof rawUser === 'string') {
     const clean = rawUser.trim();
-    if (!clean) return null;
+    if (!clean || clean.toLowerCase() === 'khách') return null;
     return { name: clean, email: '', initial: getInitialFromName(clean) };
   }
   if (typeof rawUser === 'object' && rawUser.name) {
+    if (
+      rawUser.email === 'guest@lumiflix.vn' ||
+      String(rawUser.name).trim().toLowerCase() === 'khách'
+    ) {
+      return null;
+    }
     return rawUser;
   }
   return null;

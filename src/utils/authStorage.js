@@ -30,6 +30,68 @@ export function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim());
 }
 
+export function validateGmail(email) {
+  return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test((email || '').trim());
+}
+
+export function isAccountRegistered(email) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  return Array.isArray(accounts) && accounts.some((acc) => acc.email === cleanEmail);
+}
+
+export async function sendRegistrationOtp({ name, email }) {
+  try {
+    const res = await fetch('/api/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return {
+        ok: false,
+        needsSetup: Boolean(data.needsSetup),
+        cooldownSec: data.cooldownSec || 0,
+        error: data.error || 'Không thể gửi mã xác minh về Gmail.',
+      };
+    }
+    return {
+      ok: true,
+      cooldownSec: data.cooldownSec || 60,
+      expiresInSec: data.expiresInSec || 300,
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Không kết nối được máy chủ gửi mã OTP.',
+    };
+  }
+}
+
+export async function verifyRegistrationOtp({ email, code }) {
+  try {
+    const res = await fetch('/api/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return {
+        ok: false,
+        error: data.error || 'Mã xác minh chưa chính xác.',
+      };
+    }
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: 'Không kết nối được máy chủ xác minh OTP.',
+    };
+  }
+}
+
 export function sanitizeDisplayName(name) {
   return (name || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 }
