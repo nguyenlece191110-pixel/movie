@@ -145,12 +145,11 @@ export default function AccountSettingsModal({
   const [avatarColor, setAvatarColor] = useState(userProfile?.avatarColor || '#e50914');
   const [bio, setBio] = useState(userProfile?.bio || '');
 
-  // Billing & Key state
-  const [licenseInput, setLicenseInput] = useState(userProfile?.licenseKey || '');
+  // Billing & Key state (never pre-fill already-used key)
+  const [licenseInput, setLicenseInput] = useState('');
   const [paymentLabel, setPaymentLabel] = useState(userProfile?.paymentMethod || 'Visa •••• 4242');
   const [editingPayment, setEditingPayment] = useState(false);
   const [cardInput, setCardInput] = useState('');
-  const [copiedKey, setCopiedKey] = useState(false);
 
   // Security & devices state
   const [currentPw, setCurrentPw] = useState('');
@@ -185,7 +184,7 @@ export default function AccountSettingsModal({
     setLanguage(userProfile?.language || 'Tiếng Việt');
     setAvatarColor(userProfile?.avatarColor || '#e50914');
     setBio(userProfile?.bio || '');
-    setLicenseInput(userProfile?.licenseKey || '');
+    setLicenseInput('');
     setFeedback({ type: '', text: '' });
 
     const onKeyDown = (e) => {
@@ -289,9 +288,10 @@ export default function AccountSettingsModal({
       licenseKey: res.licenseKey,
       renewalDate: res.renewalDate,
     });
+    setLicenseInput('');
     setFeedback({
       type: 'success',
-      text: `Đã kích hoạt gói ${res.plan} (${res.licenseKey}).`,
+      text: `Đã kích hoạt thành công gói ${res.plan}.`,
     });
   };
 
@@ -682,18 +682,13 @@ export default function AccountSettingsModal({
               {activeTab === 'key' && (
                 <div className="space-y-[20px]">
                   {userProfile?.licenseKey && (
-                    <div className="flex items-center justify-between gap-[10px] px-[14px] py-[12px] rounded-[8px] border border-[#38bdf8]/35 bg-[#38bdf8]/10">
-                      <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#7dd3fc]">
-                          Key đang kích hoạt ({currentPlan})
-                        </div>
-                        <div className="text-[14px] font-mono font-bold text-white">
-                          {userProfile.licenseKey}
-                        </div>
+                    <div className="px-[14px] py-[12px] rounded-[8px] border border-[#38bdf8]/35 bg-[#38bdf8]/10">
+                      <div className="text-[12px] font-semibold text-[#7dd3fc]">
+                        Gói {currentPlan} đang hoạt động
                       </div>
-                      <button type="button" onClick={handleCopyKey} className={zBtnClass}>
-                        {copiedKey ? 'Đã copy' : 'Copy Key'}
-                      </button>
+                      <div className="text-[12.5px] text-[#b0aeaa] mt-[2px]">
+                        Tài khoản đã được kích hoạt bản quyền. Mã Key đã sử dụng được ẩn để bảo mật.
+                      </div>
                     </div>
                   )}
 
@@ -705,6 +700,7 @@ export default function AccountSettingsModal({
                       <input
                         id="license-key-input"
                         type="text"
+                        autoComplete="off"
                         value={licenseInput}
                         onChange={(e) => {
                           setLicenseInput(e.target.value.toUpperCase());

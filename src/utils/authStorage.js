@@ -1,6 +1,7 @@
 const ACCOUNTS_KEY = 'lumiflix.accounts.v1';
 const ATTEMPTS_KEY = 'lumiflix.authAttempts.v1';
 const LAST_EMAIL_KEY = 'lumiflix.lastEmail.v1';
+const USED_KEYS_KEY = 'lumiflix.usedKeys.v1';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MS = 60 * 1000;
 
@@ -490,7 +491,15 @@ export function activateLicenseKey({ email, key }) {
   if (!/^LUMI-(PRO|VIP|STUDIO)-[A-Z0-9]{4,8}$/.test(cleanKey)) {
     return {
       ok: false,
-      error: 'Mã Key không hợp lệ. Định dạng đúng: LUMI-PRO-XXXX hoặc LUMI-VIP-XXXX.',
+      error: 'Mã Key không hợp lệ. Vui lòng kiểm tra lại định dạng mã.',
+    };
+  }
+
+  const usedKeys = readJson(USED_KEYS_KEY, []);
+  if (Array.isArray(usedKeys) && usedKeys.includes(cleanKey)) {
+    return {
+      ok: false,
+      error: 'Mã Key này đã được sử dụng trước đó. Vui lòng nhập mã Key mới.',
     };
   }
 
@@ -516,6 +525,8 @@ export function activateLicenseKey({ email, key }) {
     };
     writeJson(ACCOUNTS_KEY, accounts);
   }
+
+  writeJson(USED_KEYS_KEY, [...(Array.isArray(usedKeys) ? usedKeys : []), cleanKey]);
 
   return {
     ok: true,
