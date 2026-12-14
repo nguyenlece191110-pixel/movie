@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
+import InfoModal, { FAQSection } from './InfoModal';
 import { MOVIES_CATALOG } from '../data/catalog';
 import { validateEmail } from '../utils/authStorage';
 
@@ -8,6 +9,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [selectedTrending, setSelectedTrending] = useState(null);
+  const [infoModalType, setInfoModalType] = useState(null);
   const railRef = useRef(null);
 
   const trendingMovies = useMemo(() => {
@@ -202,17 +204,79 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
         </div>
       </section>
 
+      {/* Netflix-style FAQ Accordion */}
+      <FAQSection id="faq" />
+
+      {/* Bottom Repeat Email CTA */}
+      <section className="relative z-10 w-full max-w-[680px] mx-auto px-[24px] pb-[64px] text-center">
+        <p className="text-[15px] min-[621px]:text-[16px] text-white/85 m-0 mb-[16px]">
+          Sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt tài khoản.
+        </p>
+        <form
+          onSubmit={handleGetStarted}
+          className="w-full max-w-[580px] mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-[10px]"
+        >
+          <input
+            type="text"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrorMsg('');
+            }}
+            placeholder="Địa chỉ email"
+            aria-label="Địa chỉ email"
+            className="flex-1 min-w-0 h-[54px] px-[18px] rounded-[4px] border border-white/35 bg-[rgba(22,22,22,0.82)] text-[15.5px] text-white placeholder:text-white/55 focus:outline-none focus:border-white transition-colors"
+          />
+          <button
+            type="submit"
+            className="h-[54px] px-[26px] rounded-[4px] bg-[#e50914] border-0 text-[18px] font-semibold text-white cursor-pointer shrink-0 inline-flex items-center justify-center gap-[8px] transition-colors duration-150 hover:bg-[#c11119] active:scale-[0.99]"
+          >
+            <span>Bắt đầu</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
       {/* Subtle Landing Footer */}
-      <footer className="w-full border-t border-white/10 px-[24px] min-[621px]:px-[56px] py-[28px] text-[12.5px] text-white/45">
+      <footer className="w-full border-t border-white/10 px-[24px] min-[621px]:px-[56px] py-[28px] text-[12.5px] text-white/50">
         <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-[12px]">
           <span>LUMIFLIX · Phim bộ, phim lẻ & anime chất lượng cao</span>
-          <div className="flex items-center gap-[20px]">
-            <span>Câu hỏi thường gặp</span>
-            <span>Điều khoản sử dụng</span>
-            <span>Quyền riêng tư</span>
+          <div className="flex flex-wrap items-center gap-[20px]">
+            <button
+              type="button"
+              onClick={() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Câu hỏi thường gặp
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('help')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Trung tâm trợ giúp
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('terms')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Điều khoản sử dụng
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('privacy')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Quyền riêng tư
+            </button>
           </div>
         </div>
       </footer>
+
+      <InfoModal type={infoModalType} onClose={() => setInfoModalType(null)} />
 
       {/* Netflix-style Trending Movie Preview Modal */}
       {selectedTrending && (

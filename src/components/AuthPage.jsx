@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
+import InfoModal from './InfoModal';
 import {
   evaluatePasswordStrength,
   getLastEmail,
@@ -26,6 +27,7 @@ export default function AuthPage({
   const [rememberMe, setRememberMe] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [infoModalType, setInfoModalType] = useState(null);
 
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
   const savedProfiles = useMemo(() => getSavedProfiles(), [mode]);
@@ -357,17 +359,43 @@ export default function AuthPage({
       </main>
 
       {/* Authentic Netflix subtle dark footer */}
-      <footer className="relative z-10 w-full bg-[rgba(0,0,0,0.75)] border-t border-white/10 px-[24px] min-[621px]:px-[56px] py-[28px] text-[12.5px] text-white/45">
+      <footer className="relative z-10 w-full bg-[rgba(0,0,0,0.75)] border-t border-white/10 px-[24px] min-[621px]:px-[56px] py-[28px] text-[12.5px] text-white/50">
         <div className="max-w-[980px] mx-auto">
           <div className="mb-[14px]">LUMIFLIX · Trải nghiệm xem phim điện ảnh tại nhà</div>
           <div className="flex flex-wrap gap-x-[28px] gap-y-[8px]">
-            <span>Câu hỏi thường gặp</span>
-            <span>Trung tâm trợ giúp</span>
-            <span>Điều khoản sử dụng</span>
-            <span>Quyền riêng tư</span>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('faq')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Câu hỏi thường gặp
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('help')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Trung tâm trợ giúp
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('terms')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Điều khoản sử dụng
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModalType('privacy')}
+              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
+            >
+              Quyền riêng tư
+            </button>
           </div>
         </div>
       </footer>
+
+      <InfoModal type={infoModalType} onClose={() => setInfoModalType(null)} />
     </div>
   );
 }
