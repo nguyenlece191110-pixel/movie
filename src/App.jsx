@@ -1,0 +1,343 @@
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import TopBar from './components/TopBar';
+import HeroSection from './components/HeroSection';
+import MediaRail from './components/MediaRail';
+import MovieCatalogGrid from './components/MovieCatalogGrid';
+import PasteLinkModal from './components/PasteLinkModal';
+import SearchOverlay from './components/SearchOverlay';
+import NavDrawer from './components/NavDrawer';
+import { EXTRAS_ITEMS, MOVIES_CATALOG } from './data/catalog';
+
+const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
+
+const STORAGE_LINKS_KEY = 'kinolink.customLinks.v1';
+const STORAGE_WATCHLIST_KEY = 'kinolink.watchlist.v1';
+
+function readStorage(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export default function App() {
+  const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
+  const [activeNav, setActiveNav] = useState('all');
+  const [catalogFilter, setCatalogFilter] = useState('all');
+  const [activeRailTab, setActiveRailTab] = useState('extras');
+  const [customLinks, setCustomLinks] = useState(() => readStorage(STORAGE_LINKS_KEY, []));
+  const [watchlistIds, setWatchlistIds] = useState(() => readStorage(STORAGE_WATCHLIST_KEY, []));
+
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const [activePlayerItem, setActivePlayerItem] = useState(null);
+  const [activePlaylist, setActivePlaylist] = useState([]);
+  const [toast, setToast] = useState('');
+
+  const selectedMovie = useMemo(
+    () => MOVIES_CATALOG.find((m) => m.id === selectedMovieId) || MOVIES_CATALOG[0],
+    [selectedMovieId]
+  );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(customLinks));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [customLinks]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_WATCHLIST_KEY, JSON.stringify(watchlistIds));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [watchlistIds]);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    window.clearTimeout(window.__kinolinkToastTimer);
+    window.__kinolinkToastTimer = window.setTimeout(() => setToast(''), 2600);
+  };
+
+  const inWatchlist = watchlistIds.includes(selectedMovie.id);
+
+  const handleToggleWatchlist = () => {
+    const label = selectedMovie.category === 'series'
+      ? selectedMovie.seriesName
+      : selectedMovie.episodeTitle;
+    setWatchlistIds((prev) => {
+      const exists = prev.includes(selectedMovie.id);
+      const next = exists
+        ? prev.filter((id) => id !== selectedMovie.id)
+        : [...prev, selectedMovie.id];
+      showToast(exists ? `Đã xóa "${label}" khỏi Watchlist` : `Đã thêm "${label}" vào Watchlist`);
+      return next;
+    });
+  };
+
+  const filteredMovies = useMemo(() => {
+    if (catalogFilter === 'all') return MOVIES_CATALOG;
+    if (catalogFilter === 'films' || catalogFilter === 'series') {
+      return MOVIES_CATALOG.filter((m) => m.category === catalogFilter);
+    }
+    return MOVIES_CATALOG.filter((m) => m.genre === catalogFilter);
+  }, [catalogFilter]);
+
+  const railItems = useMemo(() => {
+    if (activeRailTab === 'episodes') return selectedMovie.episodes || [];
+    if (activeRailTab === 'links') return customLinks;
+    return EXTRAS_ITEMS;
+  }, [activeRailTab, customLinks, selectedMovie]);
+
+  const allSearchable = useMemo(() => {
+    const catalogEntries = MOVIES_CATALOG.map((movie) => ({
+      id: `movie-${movie.id}`,
+      movieId: movie.id,
+      title: movie.category === 'series' ? `${movie.seriesName} — ${movie.episodeTitle}` : movie.episodeTitle,
+      kind: `${movie.genreLabel} · ${movie.year}`,
+      duration: movie.badge,
+      posterUrl: movie.posterUrl,
+      posterTheme: movie.posterTheme,
+      streamUrl: movie.streamUrl,
+      isCatalogMovie: true,
+      movieRef: movie,
+    }));
+    return [...customLinks, ...catalogEntries, ...EXTRAS_ITEMS];
+  }, [customLinks]);
+
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return allSearchable.slice(0, 8);
+    return allSearchable.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.kind.toLowerCase().includes(q)
+    );
+  }, [allSearchable, searchQuery]);
+
+  const watchlistItems = useMemo(
+    () =>
+      watchlistIds
+        .map((id) => MOVIES_CATALOG.find((m) => m.id === id))
+        .filter(Boolean)
+        .map((movie) => ({
+          id: movie.id,
+          title: movie.category === 'series' ? movie.seriesName : movie.episodeTitle,
+          kind: movie.genreLabel,
+          duration: movie.meta[0],
+          posterUrl: movie.posterUrl,
+          posterTheme: movie.posterTheme,
+          streamUrl: movie.streamUrl,
+          movieRef: movie,
+        })),
+    [watchlistIds]
+  );
+
+  const handleSelectMovie = (movie) => {
+    setSelectedMovieId(movie.id);
+    if (movie.episodes && movie.episodes.length > 1) {
+      setActiveRailTab('episodes');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleQuickPlayMovie = (movie) => {
+    setSelectedMovieId(movie.id);
+    const list = movie.episodes && movie.episodes.length > 0
+      ? movie.episodes
+      : [
+          {
+            id: movie.id,
+            title: movie.episodeTitle,
+            kind: movie.genreLabel,
+            duration: movie.meta[0],
+            streamUrl: movie.streamUrl,
+          },
+        ];
+    setActivePlaylist(list);
+    setActivePlayerItem(list[0]);
+  };
+
+  const handlePlayHero = () => {
+    handleQuickPlayMovie(selectedMovie);
+  };
+
+  const handlePlayTrailer = () => {
+    setActivePlaylist([]);
+    setActivePlayerItem({
+      id: `${selectedMovie.id}-trailer`,
+      title: `${selectedMovie.episodeTitle} — Trailer`,
+      kind: 'Trailer',
+      duration: '1:42',
+      streamUrl: selectedMovie.trailerUrl,
+    });
+  };
+
+  const handlePlayRailItem = (item) => {
+    setActivePlaylist(railItems);
+    setActivePlayerItem(item);
+  };
+
+  const handlePlayCustomLink = (newItem, save) => {
+    let nextLinks = customLinks;
+    if (save) {
+      nextLinks = [newItem, ...customLinks];
+      setCustomLinks(nextLinks);
+      setActiveRailTab('links');
+      showToast(`Đã lưu "${newItem.title}"`);
+    }
+    setActivePlaylist(save ? nextLinks : [newItem]);
+    setActivePlayerItem(newItem);
+  };
+
+  const handleAddBulkLinks = (items) => {
+    const nextLinks = [...items, ...customLinks];
+    setCustomLinks(nextLinks);
+    setActiveRailTab('links');
+    setActivePlaylist(nextLinks);
+    setActivePlayerItem(items[0]);
+    showToast(`Đã nhập ${items.length} link phim`);
+  };
+
+  const handleRemoveCustomLink = (id) => {
+    setCustomLinks((prev) => prev.filter((item) => item.id !== id));
+    showToast('Đã xóa link khỏi danh sách');
+  };
+
+  const handleSelectMoreEpisodes = () => {
+    setActiveRailTab('episodes');
+    document.getElementById('media-rail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleNavChange = (navId) => {
+    setActiveNav(navId);
+    setCatalogFilter(navId);
+    document.getElementById('movie-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] relative">
+      <TopBar
+        activeNav={activeNav}
+        onSelectNav={handleNavChange}
+        onOpenDrawer={() => setIsDrawerOpen(true)}
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenPasteModal={() => setIsPasteModalOpen(true)}
+        savedCount={customLinks.length}
+      />
+
+      <main>
+        <HeroSection
+          show={selectedMovie}
+          inWatchlist={inWatchlist}
+          onPlay={handlePlayHero}
+          onToggleWatchlist={handleToggleWatchlist}
+          onSelectMoreEpisodes={handleSelectMoreEpisodes}
+          onPlayTrailer={handlePlayTrailer}
+          onOpenPasteModal={() => setIsPasteModalOpen(true)}
+          activeRailTab={activeRailTab}
+        />
+
+        <MediaRail
+          activeTab={activeRailTab}
+          onTabChange={setActiveRailTab}
+          items={railItems}
+          onPlayItem={handlePlayRailItem}
+          onRemoveCustomLink={handleRemoveCustomLink}
+          onOpenPasteModal={() => setIsPasteModalOpen(true)}
+          savedCount={customLinks.length}
+        />
+
+        <MovieCatalogGrid
+          movies={filteredMovies}
+          selectedMovieId={selectedMovie.id}
+          activeFilter={catalogFilter}
+          onFilterChange={(f) => {
+            setCatalogFilter(f);
+            if (f === 'all' || f === 'films' || f === 'series') {
+              setActiveNav(f);
+            }
+          }}
+          onSelectMovie={handleSelectMovie}
+          onQuickPlayMovie={handleQuickPlayMovie}
+        />
+      </main>
+
+      {/* Modals & Overlays */}
+      <PasteLinkModal
+        isOpen={isPasteModalOpen}
+        onClose={() => setIsPasteModalOpen(false)}
+        onPlayCustom={handlePlayCustomLink}
+        onAddBulkLinks={handleAddBulkLinks}
+      />
+
+      {activePlayerItem && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(6,6,8,0.92)] text-[14px] text-[var(--text-2)]">
+              Đang khởi tạo trình phát...
+            </div>
+          }
+        >
+          <TheaterPlayer
+            item={activePlayerItem}
+            playlist={activePlaylist}
+            onSelectItem={setActivePlayerItem}
+            onClose={() => setActivePlayerItem(null)}
+          />
+        </Suspense>
+      )}
+
+      <SearchOverlay
+        isOpen={isSearchOpen}
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        results={searchResults}
+        onSelectItem={(item) => {
+          if (item.isCatalogMovie && item.movieRef) {
+            handleSelectMovie(item.movieRef);
+            return;
+          }
+          setActivePlaylist(allSearchable.filter((x) => !x.isCatalogMovie));
+          setActivePlayerItem(item);
+        }}
+        onClose={() => setIsSearchOpen(false)}
+      />
+
+      <NavDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        activeNav={activeNav}
+        onSelectNav={handleNavChange}
+        onOpenPasteModal={() => setIsPasteModalOpen(true)}
+        watchlistItems={watchlistItems}
+        onPlayItem={(item) => {
+          if (item.movieRef) {
+            handleSelectMovie(item.movieRef);
+          } else {
+            setActivePlaylist([]);
+            setActivePlayerItem(item);
+          }
+        }}
+      />
+
+      {/* Live toast feedback */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-[24px] right-[24px] z-40 px-[16px] py-[10px] rounded-[5px] border border-[rgba(51,191,174,0.45)] bg-[var(--surface)] text-[13px] font-medium text-[var(--text)] card-shadow"
+        >
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
