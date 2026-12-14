@@ -27,7 +27,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
       return;
     }
     setErrorMsg('');
-    onOpenRegister(trimmed);
+    onOpenLogin(trimmed);
   };
 
   const scrollRail = (dir) => {
@@ -58,7 +58,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             </button>
             <button
               type="button"
-              onClick={onOpenLogin}
+              onClick={() => onOpenLogin(email.trim())}
               className="px-[18px] py-[7px] rounded-[4px] border-0 bg-[#e50914] text-[14px] font-semibold text-white cursor-pointer transition-colors duration-150 hover:bg-[#c11119]"
             >
               Đăng nhập
@@ -342,7 +342,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
                 type="button"
                 onClick={() => {
                   setSelectedTrending(null);
-                  onOpenRegister(email.trim());
+                  onOpenLogin(email.trim());
                 }}
                 className="px-[24px] h-[46px] rounded-[4px] bg-[#e50914] border-0 text-[16px] font-semibold text-white cursor-pointer inline-flex items-center gap-[8px] hover:bg-[#c11119] transition-colors"
               >

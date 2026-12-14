@@ -417,7 +417,10 @@ export default function App() {
     }
     return (
       <LandingGate
-        onOpenLogin={() => setAuthView('login')}
+        onOpenLogin={(emailVal) => {
+          setPrefillEmail(emailVal || '');
+          setAuthView('login');
+        }}
         onOpenRegister={(emailVal) => {
           setPrefillEmail(emailVal || '');
           setAuthView('register');
