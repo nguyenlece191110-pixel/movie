@@ -37,21 +37,11 @@ export default function MovieCatalogGrid({
           </p>
         </div>
 
-        <div className="relative">
-          {/* Subtle ambient light behind glass dock so refraction & translucency pop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-[14px] -inset-y-[8px] rounded-full blur-lg opacity-75"
-            style={{
-              background:
-                'radial-gradient(ellipse at 20% 50%, rgba(229, 9, 20, 0.34), transparent 52%), radial-gradient(ellipse at 55% 50%, rgba(56, 189, 248, 0.22), transparent 52%), radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, 0.16), transparent 50%)',
-            }}
-          />
-          <div
-            role="tablist"
-            aria-label="Lọc thể loại phim"
-            className="liquid-glass-dock relative inline-flex flex-wrap items-center gap-[4px] p-[4px] rounded-[20px] min-[621px]:rounded-full"
-          >
+        <div
+          role="tablist"
+          aria-label="Lọc thể loại phim"
+          className="flex flex-wrap items-center gap-[8px]"
+        >
           {GENRE_FILTERS.map((filter) => {
             const isSelected = activeFilter === filter.id;
             return (
@@ -61,17 +51,16 @@ export default function MovieCatalogGrid({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onFilterChange(filter.id)}
-                className={`px-[15px] py-[7px] rounded-full text-[12.5px] tracking-[0.01em] cursor-pointer transition-all duration-300 ease-cinema ${
+                className={`px-[15px] py-[6px] rounded-full border text-[13px] cursor-pointer transition-colors duration-150 ${
                   isSelected
-                    ? 'liquid-glass-pill-active font-semibold'
-                    : 'border border-transparent bg-transparent font-medium text-[rgba(243,242,240,0.72)] hover:text-[#ffffff] hover:bg-[rgba(255,255,255,0.08)]'
+                    ? 'bg-white border-white text-[#141414] font-semibold'
+                    : 'bg-transparent border-white/25 text-white/75 font-medium hover:border-white/70 hover:text-white'
                 }`}
               >
                 {filter.label}
               </button>
             );
           })}
-          </div>
         </div>
       </div>
 
@@ -84,7 +73,7 @@ export default function MovieCatalogGrid({
           <button
             type="button"
             onClick={() => onFilterChange('all')}
-            className="mt-[8px] px-[14px] py-[8px] rounded-[4px] border border-[var(--accent)] bg-[rgba(51,191,174,0.14)] text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)] cursor-pointer"
+            className="mt-[8px] px-[16px] py-[8px] rounded-[4px] border border-white/35 bg-transparent text-[13px] font-medium text-white cursor-pointer hover:border-white hover:bg-white/10 transition-colors"
           >
             Xem tất cả phim
           </button>
@@ -108,7 +97,7 @@ export default function MovieCatalogGrid({
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="liquid-glass-btn px-[22px] py-[10px] rounded-full text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#ffffff] cursor-pointer transition-all duration-300 ease-cinema"
+            className="px-[26px] py-[10px] rounded-[4px] border border-white/35 bg-transparent text-[13.5px] font-medium text-white/90 cursor-pointer hover:border-white hover:bg-white/10 hover:text-white transition-colors"
           >
             Xem thêm phim ({movies.length - visibleCount} phim còn lại)
           </button>
