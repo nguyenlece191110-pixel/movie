@@ -311,6 +311,115 @@ function LandscapeCarouselRow({
   );
 }
 
+function SpotlightCollectionRow({
+  items,
+  selectedMovieId,
+  topTenIds,
+  onSelectMovie,
+  onQuickPlayMovie,
+  onExploreAll,
+}) {
+  const railRef = useRef(null);
+  if (!items || items.length === 0) return null;
+
+  const scroll = (dir) => {
+    railRef.current?.scrollBy({
+      left: dir * Math.max(320, railRef.current.clientWidth * 0.75),
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <div
+      className="relative -mx-[14px] min-[621px]:-mx-[40px] px-[14px] min-[621px]:px-[40px] py-[44px] sm:py-[56px] overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 65% 88% at 24% 50%, rgba(194, 124, 24, 0.34) 0%, rgba(112, 66, 14, 0.24) 38%, rgba(11, 11, 14, 0.94) 76%), linear-gradient(180deg, #0b0b0e 0%, rgba(28, 18, 8, 0.45) 18%, rgba(28, 18, 8, 0.45) 82%, #0b0b0e 100%)',
+      }}
+    >
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-[28px] lg:gap-[36px]">
+        {/* Left editorial metallic gold lockup */}
+        <div className="lg:w-[270px] shrink-0 text-center flex flex-col items-center">
+          <div
+            className="text-[30px] sm:text-[34px] font-semibold tracking-[0.06em] uppercase leading-[1.06] select-none"
+            style={{
+              fontFamily: 'Georgia, "Times New Roman", serif',
+              background: 'linear-gradient(180deg, #fef3c7 0%, #eab354 52%, #a16207 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            LUMIFLIX
+            <br />
+            SPOTLIGHT
+          </div>
+
+          <div className="w-full max-w-[220px] flex items-center gap-[8px] my-[10px]">
+            <span className="h-px flex-1 bg-[#eab354]/45" />
+            <span className="text-[9.5px] font-semibold tracking-[0.18em] uppercase text-[#fde68a]/90 whitespace-nowrap">
+              Tuyển tập đề cử
+            </span>
+            <span className="h-px flex-1 bg-[#eab354]/45" />
+          </div>
+
+          <p className="text-[13px] leading-[1.5] text-white/80 m-0 mb-[18px] max-w-[250px]">
+            Mùa phim đỉnh cao bắt đầu tại đây. Khám phá các bộ phim và series đột phá được yêu thích nhất.
+          </p>
+
+          <button
+            type="button"
+            onClick={onExploreAll}
+            className="h-[40px] px-[22px] rounded-full border-0 bg-white text-[#111] text-[13px] font-bold cursor-pointer transition-all duration-150 hover:bg-white/90 active:scale-[0.98] shadow-lg"
+          >
+            Khám phá tất cả
+          </button>
+        </div>
+
+        {/* Right horizontal 16:9 card strip */}
+        <div className="relative flex-1 min-w-0">
+          <button
+            type="button"
+            onClick={() => scroll(-1)}
+            aria-label="Cuộn Spotlight sang trái"
+            className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div
+            ref={railRef}
+            className="scrollbar-dark flex gap-[12px] overflow-x-auto pt-[6px] pb-[8px] snap-x snap-mandatory"
+          >
+            {items.map((movie) => (
+              <LandscapePreviewCard
+                key={movie.id}
+                movie={movie}
+                isCurrent={movie.id === selectedMovieId}
+                isTopTen={topTenIds.has(movie.id)}
+                onSelectMovie={onSelectMovie}
+                onQuickPlayMovie={onQuickPlayMovie}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scroll(1)}
+            aria-label="Cuộn Spotlight sang phải"
+            className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function MovieCatalogGrid({
   movies,
   selectedMovieId,
@@ -333,6 +442,13 @@ export default function MovieCatalogGrid({
   }, [movies]);
 
   const topTenIds = useMemo(() => new Set(topTenItems.map((m) => m.id)), [topTenItems]);
+
+  const spotlightItems = useMemo(() => {
+    return [...movies]
+      .filter((m) => (m.backdropUrl || m.posterUrl) && Number(m.rating || 0) >= 7.8)
+      .sort((a, b) => Number(b.year || 0) - Number(a.year || 0) || Number(b.rating || 0) - Number(a.rating || 0))
+      .slice(0, 12);
+  }, [movies]);
 
   const genreRows = useMemo(() => {
     if (activeFilter !== 'all') return [];
@@ -416,6 +532,15 @@ export default function MovieCatalogGrid({
       {activeFilter === 'all' ? (
         <div className="space-y-[34px]">
           <TopTenRow items={topTenItems} onSelectMovie={onSelectMovie} />
+
+          <SpotlightCollectionRow
+            items={spotlightItems}
+            selectedMovieId={selectedMovieId}
+            topTenIds={topTenIds}
+            onSelectMovie={onSelectMovie}
+            onQuickPlayMovie={onQuickPlayMovie}
+            onExploreAll={() => onFilterChange('series')}
+          />
 
           {genreRows.map((row) => (
             <LandscapeCarouselRow
