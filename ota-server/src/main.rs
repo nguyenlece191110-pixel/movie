@@ -13,16 +13,13 @@ use semver::Version;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::HashMap,
     fs,
-    io::Read,
     net::SocketAddr,
     path::{Path as StdPath, PathBuf},
     sync::Arc,
 };
 use tokio::sync::RwLock;
 use tower_http::cors::{Any, CorsLayer};
-use zip::ZipArchive;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -70,94 +67,7 @@ pub struct AppState {
     pub public_base_url: String,
     pub admin_token: String,
     pub manifest: Arc<RwLock<Option<OtaManifest>>>,
-    pub pwa_assets: Arc<RwLock<HashMap<String, Vec<u8>>>>,
     pub auth: AuthState,
-}
-
-fn load_pwa_assets_from_bundle(bundles_dir: &StdPath, manifest: Option<&OtaManifest>) -> HashMap<String, Vec<u8>> {
-    let mut map = HashMap::new();
-    let Some(m) = manifest else {
-        return map;
-    };
-    let zip_path = bundles_dir.join(&m.bundle_file);
-    let Ok(bytes) = fs::read(zip_path) else {
-        return map;
-    };
-    let Ok(mut archive) = ZipArchive::new(std::io::Cursor::new(bytes)) else {
-        return map;
-    };
-    for i in 0..archive.len() {
-        if let Ok(mut file) = archive.by_index(i) {
-            if file.is_dir() {
-                continue;
-            }
-            let name = file.name().trim_start_matches('/').to_string();
-            let mut buf = Vec::new();
-            if file.read_to_end(&mut buf).is_ok() {
-                map.insert(name, buf);
-            }
-        }
-    }
-    map
-}
-
-fn guess_mime(path: &str) -> &'static str {
-    if path.ends_with(".html") {
-        "text/html; charset=utf-8"
-    } else if path.ends_with(".js") || path.ends_with(".mjs") {
-        "application/javascript; charset=utf-8"
-    } else if path.ends_with(".css") {
-        "text/css; charset=utf-8"
-    } else if path.ends_with(".json") || path.ends_with(".webmanifest") {
-        "application/json; charset=utf-8"
-    } else if path.ends_with(".png") {
-        "image/png"
-    } else if path.ends_with(".jpg") || path.ends_with(".jpeg") {
-        "image/jpeg"
-    } else if path.ends_with(".svg") {
-        "image/svg+xml"
-    } else if path.ends_with(".ico") {
-        "image/x-icon"
-    } else {
-        "application/octet-stream"
-    }
-}
-
-async fn serve_pwa_asset(
-    State(state): State<AppState>,
-    uri: axum::http::Uri,
-) -> impl IntoResponse {
-    let raw_path = uri.path().trim_start_matches('/');
-    let rel = if raw_path.is_empty() { "index.html" } else { raw_path };
-
-    let assets = state.pwa_assets.read().await;
-    let (key, bytes) = if let Some(b) = assets.get(rel) {
-        (rel, b.clone())
-    } else if !rel.contains('.') {
-        let Some(index_bytes) = assets.get("index.html") else {
-            return (StatusCode::NOT_FOUND, "LUMIFLIX PWA bundle not loaded").into_response();
-        };
-        ("index.html", index_bytes.clone())
-    } else {
-        return (StatusCode::NOT_FOUND, "Asset not found").into_response();
-    };
-
-    let cache = if key == "index.html" {
-        "no-store"
-    } else {
-        "public, max-age=86400"
-    };
-
-    (
-        StatusCode::OK,
-        [
-            ("content-type", guess_mime(key)),
-            ("cache-control", cache),
-            ("x-robots-tag", "noindex, nofollow"),
-        ],
-        bytes,
-    )
-        .into_response()
 }
 
 pub fn is_newer_version(current: &str, latest: &str) -> bool {
@@ -311,8 +221,6 @@ async fn publish_manifest(
         let _ = fs::write(manifest_path, json_str);
     }
     *state.manifest.write().await = Some(manifest.clone());
-    *state.pwa_assets.write().await =
-        load_pwa_assets_from_bundle(&state.bundles_dir, Some(&manifest));
 
     (
         StatusCode::OK,
@@ -365,7 +273,6 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/updates/check", get(check_update))
         .route("/api/v1/updates/bundle/{filename}", get(download_bundle))
         .route("/api/v1/admin/publish", post(publish_manifest))
-        .fallback(serve_pwa_asset)
         .with_state(state)
         .merge(auth_router)
         .layer(cors)
@@ -390,7 +297,6 @@ async fn main() {
         .unwrap_or_else(|_| "lumiflix-dev-admin".to_string());
 
     let initial_manifest = load_manifest(&data_dir);
-    let initial_pwa_assets = load_pwa_assets_from_bundle(&bundles_dir, initial_manifest.as_ref());
     let auth = AuthState::load(&data_dir);
     let state = AppState {
         data_dir,
@@ -398,7 +304,6 @@ async fn main() {
         public_base_url,
         admin_token,
         manifest: Arc::new(RwLock::new(initial_manifest)),
-        pwa_assets: Arc::new(RwLock::new(initial_pwa_assets)),
         auth,
     };
 

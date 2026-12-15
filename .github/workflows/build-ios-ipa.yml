@@ -1,0 +1,53 @@
+name: Build iOS IPA (Tauri v2 + Rust)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Install npm dependencies & build web dist
+        run: |
+          npm ci
+          npm run build
+
+      - name: Initialize Tauri iOS project
+        run: |
+          npx tauri ios init --ci
+
+      - name: Build unsigned iOS .app and package .ipa
+        run: |
+          npx tauri ios build --ci --export-method ad-hoc || true
+          APP_PATH=$(find src-tauri/gen/apple -name "*.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            xcodebuild -project src-tauri/gen/apple/lumiflix-desktop.xcodeproj \
+              -scheme lumiflix-desktop_iOS \
+              -configuration Release \
+              -sdk iphoneos \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO \
+              BUILD_DIR=build-ios
+            APP_PATH=$(find src-tauri/gen/apple/build-ios -name "*.app" -type d | head -n 1)
+          fi
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r LUMIFLIX-iOS-unsigned.ipa Payload
+
+      - name: Upload LUMIFLIX .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMIFLIX-iOS-IPA
+          path: LUMIFLIX-iOS-unsigned.ipa
