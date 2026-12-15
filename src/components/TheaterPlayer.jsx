@@ -188,31 +188,38 @@ export default function TheaterPlayer({
       return;
     }
     const canvas = document.createElement('canvas');
-    let hits = 0;
     let misses = 0;
     let tainted = false;
 
-    const timer = window.setInterval(() => {
+    const runCheck = () => {
       const video = videoRef.current;
       if (!video || video.paused || tainted) return;
       try {
         const detected = detectTopBannerText(video, canvas);
         if (detected) {
-          hits++;
           misses = 0;
-          if (hits >= 2) setAutoBannerActive(true);
+          setAutoBannerActive(true);
         } else {
           misses++;
-          hits = 0;
-          if (misses >= 3) setAutoBannerActive(false);
+          if (misses >= 2) setAutoBannerActive(false);
         }
       } catch {
         // Canvas tainted by non-CORS source; stop polling cleanly
         tainted = true;
       }
-    }, 450);
+    };
 
-    return () => window.clearInterval(timer);
+    runCheck();
+    const timer = window.setInterval(runCheck, 140);
+    const videoEl = videoRef.current;
+    videoEl?.addEventListener('seeked', runCheck);
+    videoEl?.addEventListener('playing', runCheck);
+
+    return () => {
+      window.clearInterval(timer);
+      videoEl?.removeEventListener('seeked', runCheck);
+      videoEl?.removeEventListener('playing', runCheck);
+    };
   }, [maskMode, isIframe, status, item?.id, item?.streamUrl]);
 
   const handleSkipIntro = (e) => {
@@ -812,7 +819,7 @@ export default function TheaterPlayer({
             background:
               'linear-gradient(180deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
           }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-200"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-100"
         />
       )}
       {!isIframe && effectiveBottomMask && (
@@ -822,7 +829,7 @@ export default function TheaterPlayer({
             background:
               'linear-gradient(0deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
           }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-200"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-100"
         />
       )}
 
