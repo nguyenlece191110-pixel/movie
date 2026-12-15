@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.9.zip",
-    "bundleSizeBytes":  1246027,
+    "bundleFile":  "lumiflix-web-v1.0.10.zip",
+    "bundleSizeBytes":  1146548,
     "changelog":  [
-                      "Loc bo phim VN cu (\u003c2025), them 6 phim VN hot 2025-2026 \u0026 15 phim tam ly toi pham quoc te"
+                      "Xoa 131 phim tam ly toi pham cu (\u003c2024), chi giu 292 phim moi 2024-2026"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:05:06.0091255Z",
-    "sha256":  "013f6a34248d747b0d41afcd9e097d11b14f272bb353c43eadbae83f563415f1",
-    "version":  "1.0.9"
+    "releasedAt":  "2026-12-15T05:08:56.5849692Z",
+    "sha256":  "4ae5002fa5a1bb88329ef83a88396a53323f6d15f85e59f05f233a74a613058c",
+    "version":  "1.0.10"
 }
