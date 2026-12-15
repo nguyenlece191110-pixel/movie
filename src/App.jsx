@@ -12,7 +12,7 @@ import AccountSettingsModal from './components/AccountSettingsModal';
 import NetflixFooter from './components/NetflixFooter';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
-import { getInitialFromName, getPlanSpec, recordBandwidthUsage, warmUpAuthServer } from './utils/authStorage';
+import { getInitialFromName, getPlanSpec, persistPlanSnapshot, recordBandwidthUsage, warmUpAuthServer } from './utils/authStorage';
 import {
   getWatchHistory,
   recordWatchProgress,
@@ -191,9 +191,13 @@ export default function App() {
 
   const handleUpdateUser = (nextUser) => {
     setUserAccount(nextUser);
+    persistPlanSnapshot(nextUser);
     try {
       if (window.localStorage.getItem(STORAGE_USER_KEY)) {
         window.localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(nextUser));
+      }
+      if (window.sessionStorage?.getItem(STORAGE_USER_KEY)) {
+        window.sessionStorage.setItem(STORAGE_USER_KEY, JSON.stringify(nextUser));
       }
     } catch {
       // Ignore storage errors

@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.28.zip",
-  "bundleSizeBytes": 1163020,
+  "bundleFile": "lumiflix-web-v1.0.29.zip",
+  "bundleSizeBytes": 1163457,
   "changelog": [
-    "Nang cap hieu ung den Ambilight xanh-do 2 ben man hinh muot ma hon"
+    "Sua loi mat goi dang ky sau khi de lau hoac dang nhap lai"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-15T06:38:38.822652200+00:00",
-  "sha256": "076d130052f234e3fc7dc96948c61da4bcd5c3400512670c7a90212fbb2782d2",
-  "version": "1.0.28"
+  "releasedAt": "2026-12-15T15:26:33.745119100+00:00",
+  "sha256": "20e233b62dc737c44dda52e2f35d2b861e19efd866c736fc558380c81428235a",
+  "version": "1.0.29"
 }

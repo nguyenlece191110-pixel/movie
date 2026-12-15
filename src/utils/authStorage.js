@@ -360,6 +360,39 @@ async function cacheLocalAccountSnapshot({ password, user }) {
 }
 
 /**
+ * Persist plan / key / invoice updates to lumiflix.accounts.v1 so re-login or Render reset never loses the plan.
+ */
+export function persistPlanSnapshot(user) {
+  const cleanEmail = (user?.email || '').trim().toLowerCase();
+  if (!cleanEmail) return;
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const list = Array.isArray(accounts) ? [...accounts] : [];
+  const idx = list.findIndex((acc) => acc.email === cleanEmail);
+  const patch = {
+    name: user.name || (idx >= 0 ? list[idx].name : 'LUMIFLIX'),
+    email: cleanEmail,
+    initial: user.initial || (idx >= 0 ? list[idx].initial : getInitialFromName(user.name || 'L')),
+    plan: user.plan || (idx >= 0 ? list[idx].plan : 'Free') || 'Free',
+    licenseKey: user.licenseKey !== undefined ? user.licenseKey : (idx >= 0 ? list[idx].licenseKey : ''),
+    renewalDate: user.renewalDate !== undefined ? user.renewalDate : (idx >= 0 ? list[idx].renewalDate : ''),
+    paymentMethod: user.paymentMethod !== undefined ? user.paymentMethod : (idx >= 0 ? list[idx].paymentMethod : ''),
+    bandwidthUsedGb: Number(user.bandwidthUsedGb ?? (idx >= 0 ? list[idx].bandwidthUsedGb : 0)) || 0,
+    registeredDevices: Array.isArray(user.registeredDevices)
+      ? user.registeredDevices
+      : (idx >= 0 && Array.isArray(list[idx].registeredDevices) ? list[idx].registeredDevices : []),
+    invoices: Array.isArray(user.invoices)
+      ? user.invoices
+      : (idx >= 0 && Array.isArray(list[idx].invoices) ? list[idx].invoices : []),
+  };
+  if (idx >= 0) {
+    list[idx] = { ...list[idx], ...patch };
+  } else {
+    list.unshift({ ...patch, createdAt: new Date().toISOString() });
+  }
+  writeJson(ACCOUNTS_KEY, list);
+}
+
+/**
  * Register a new LUMIFLIX account with salted PBKDF2 password hash.
  */
 export async function registerAccount({ name, email, password, confirmPassword }) {
@@ -477,8 +510,33 @@ export async function loginAccount({ email, password }) {
   if (remote) {
     if (remote.data.ok) {
       clearFailedAttempts(cleanEmail);
-      await cacheLocalAccountSnapshot({ password, user: remote.data.user });
-      return { ok: true, user: remote.data.user };
+      const localAccounts = readJson(ACCOUNTS_KEY, []);
+      const localMatch = Array.isArray(localAccounts)
+        ? localAccounts.find((acc) => acc.email === cleanEmail)
+        : null;
+
+      let mergedUser = remote.data.user;
+      if (mergedUser?.plan === 'Free' && localMatch?.plan && localMatch.plan !== 'Free') {
+        mergedUser = {
+          ...mergedUser,
+          plan: localMatch.plan,
+          licenseKey: localMatch.licenseKey || mergedUser.licenseKey || '',
+          renewalDate: localMatch.renewalDate || mergedUser.renewalDate || '',
+          paymentMethod: localMatch.paymentMethod || mergedUser.paymentMethod || '',
+          invoices: Array.isArray(localMatch.invoices) ? localMatch.invoices : [],
+        };
+        if (localMatch.licenseKey) {
+          void postRemoteAuth('/api/v1/auth/activate-key', {
+            email: cleanEmail,
+            key: localMatch.licenseKey,
+          });
+        }
+      } else if (Array.isArray(localMatch?.invoices) && !Array.isArray(mergedUser?.invoices)) {
+        mergedUser = { ...mergedUser, invoices: localMatch.invoices };
+      }
+
+      await cacheLocalAccountSnapshot({ password, user: mergedUser });
+      return { ok: true, user: mergedUser };
     }
 
     // If Render Free wiped ephemeral accounts.json on redeploy, auto-recover from verified local PBKDF2 snapshot
@@ -869,19 +927,29 @@ export function activateLicenseKey({ email, key }) {
   const renewalDate = '15/12/2027';
   const cleanEmail = (email || '').trim().toLowerCase();
   const accounts = readJson(ACCOUNTS_KEY, []);
-  const idx = Array.isArray(accounts)
-    ? accounts.findIndex((acc) => acc.email === cleanEmail)
-    : -1;
+  const list = Array.isArray(accounts) ? [...accounts] : [];
+  const idx = list.findIndex((acc) => acc.email === cleanEmail);
 
   if (idx >= 0) {
-    accounts[idx] = {
-      ...accounts[idx],
+    list[idx] = {
+      ...list[idx],
       plan,
       licenseKey: cleanKey,
       renewalDate,
     };
-    writeJson(ACCOUNTS_KEY, accounts);
+  } else if (cleanEmail) {
+    list.unshift({
+      email: cleanEmail,
+      name: cleanEmail.split('@')[0] || 'LUMIFLIX',
+      plan,
+      licenseKey: cleanKey,
+      renewalDate,
+      bandwidthUsedGb: 0,
+      registeredDevices: [],
+      createdAt: new Date().toISOString(),
+    });
   }
+  writeJson(ACCOUNTS_KEY, list);
 
   writeJson(USED_KEYS_KEY, [...(Array.isArray(usedKeys) ? usedKeys : []), cleanKey]);
   void postRemoteAuth('/api/v1/auth/activate-key', { email: cleanEmail, key: cleanKey });

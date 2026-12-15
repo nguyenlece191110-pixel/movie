@@ -5,6 +5,7 @@ import {
   changeUserPassword,
   evaluatePasswordStrength,
   loginAccount,
+  persistPlanSnapshot,
   purchaseSubscriptionPlan,
   recordBandwidthUsage,
   registerAccount,
@@ -157,5 +158,27 @@ describe('authStorage security', () => {
     const rm = removeDeviceHwid({ email: 'hung@lumiflix.vn', hwid: 'HW-9999-8888-7777' });
     expect(rm.ok).toBe(true);
     expect(rm.registeredDevices).toHaveLength(1);
+  });
+
+  it('persists upgraded Studio plan across logout and re-login', async () => {
+    await registerAccount({
+      name: 'Tuấn Anh',
+      email: 'studio@lumiflix.vn',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+
+    persistPlanSnapshot({
+      name: 'Tuấn Anh',
+      email: 'studio@lumiflix.vn',
+      plan: 'Studio',
+      renewalDate: '15/12/2027',
+      paymentMethod: 'VietQR Techcombank',
+    });
+
+    const relogin = await loginAccount({ email: 'studio@lumiflix.vn', password: 'Password123' });
+    expect(relogin.ok).toBe(true);
+    expect(relogin.user.plan).toBe('Studio');
+    expect(relogin.user.renewalDate).toBe('15/12/2027');
   });
 });
