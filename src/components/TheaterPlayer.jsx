@@ -71,8 +71,37 @@ export default function TheaterPlayer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [trailerEnded, setTrailerEnded] = useState(false);
+  const [introSkipped, setIntroSkipped] = useState(false);
 
   const trailerCap = item?.maxDurationSeconds || (item?.isTrailer ? 30 : 0);
+  const introStartSeconds = Number(item?.introStartSeconds) || 3;
+  const introEndSeconds = Number(item?.introEndSeconds) || 85;
+  const showSkipIntro =
+    !isIframe &&
+    !item?.isTrailer &&
+    !trailerCap &&
+    !introSkipped &&
+    status === 'ready' &&
+    duration >= Math.max(180, introEndSeconds + 30) &&
+    currentTime >= introStartSeconds &&
+    currentTime < introEndSeconds;
+
+  useEffect(() => {
+    setIntroSkipped(false);
+  }, [item?.id, item?.streamUrl]);
+
+  const handleSkipIntro = (e) => {
+    e?.stopPropagation?.();
+    const video = videoRef.current;
+    if (!video) return;
+    const target = clampSeekTime(introEndSeconds, duration || introEndSeconds);
+    video.currentTime = target;
+    setCurrentTime(target);
+    setIntroSkipped(true);
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  };
 
   // Seek bar hover preview state
   const [hoverTime, setHoverTime] = useState(null);
@@ -657,6 +686,21 @@ export default function TheaterPlayer({
       </div>
 
       {/* Netflix-style Bottom Controls HUD (for HTML5 / HLS video) */}
+      {/* Netflix-style floating "Bỏ qua giới thiệu" button */}
+      {showSkipIntro && (
+        <button
+          type="button"
+          onClick={handleSkipIntro}
+          aria-label="Bỏ qua phần giới thiệu"
+          className="absolute right-[18px] min-[621px]:right-[36px] bottom-[106px] min-[621px]:bottom-[118px] z-40 inline-flex items-center gap-[8px] px-[20px] py-[10px] rounded-[6px] border border-white/80 bg-white/92 hover:bg-white text-[#111] text-[14px] min-[621px]:text-[15px] font-bold tracking-[0.01em] cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.65)] transition-all duration-150 hover:scale-[1.03] active:scale-[0.98]"
+        >
+          <span>Bỏ qua giới thiệu</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z" />
+          </svg>
+        </button>
+      )}
+
       {!isIframe && status !== 'error' && (
         <div
           onClick={(e) => e.stopPropagation()}
