@@ -3,7 +3,7 @@ import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
 import { FAQSection } from './InfoModal';
 import NetflixFooter from './NetflixFooter';
-import { MOVIES_CATALOG } from '../data/catalog';
+import { MOVIES_CATALOG, pickUniqueTopMovies } from '../data/catalog';
 import { validateEmail } from '../utils/authStorage';
 
 export default function LandingGate({ onOpenLogin, onOpenRegister }) {
@@ -12,12 +12,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
   const [selectedTrending, setSelectedTrending] = useState(null);
   const railRef = useRef(null);
 
-  const trendingMovies = useMemo(() => {
-    return [...MOVIES_CATALOG]
-      .filter((m) => m.posterUrl)
-      .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
-      .slice(0, 10);
-  }, []);
+  const trendingMovies = useMemo(() => pickUniqueTopMovies(MOVIES_CATALOG, 10), []);
 
   const handleGetStarted = (e) => {
     e.preventDefault();

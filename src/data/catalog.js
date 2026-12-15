@@ -32,3 +32,31 @@ export const GENRE_FILTERS = [
 export const MOVIES_CATALOG = kfilmsMovies;
 
 export const FEATURED_SHOW = MOVIES_CATALOG[0];
+
+/**
+ * Pick top-rated unique movies without duplicate titles, franchise seasons, or posters.
+ */
+export function pickUniqueTopMovies(movies, count = 10) {
+  const seenTitles = new Set();
+  const seenPosters = new Set();
+  const sorted = [...movies]
+    .filter((m) => m.posterUrl)
+    .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+
+  const picked = [];
+  for (const m of sorted) {
+    const rawTitle = String(m.seriesName || m.episodeTitle || '').trim().toLowerCase();
+    const baseTitle = rawTitle
+      .replace(/\s*[\(\[]?\s*(phần|season|part|mùa|s)\s*\d+\s*[\)\]]?\s*$/i, '')
+      .trim();
+    const posterKey = String(m.posterUrl || '').trim().toLowerCase();
+    if ((baseTitle && seenTitles.has(baseTitle)) || (posterKey && seenPosters.has(posterKey))) {
+      continue;
+    }
+    if (baseTitle) seenTitles.add(baseTitle);
+    if (posterKey) seenPosters.add(posterKey);
+    picked.push(m);
+    if (picked.length >= count) break;
+  }
+  return picked;
+}

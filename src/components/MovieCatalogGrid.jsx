@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import HoverPreviewCard from './HoverPreviewCard';
 import NetflixHoverModal from './NetflixHoverModal';
-import { GENRE_FILTERS } from '../data/catalog';
+import { GENRE_FILTERS, pickUniqueTopMovies } from '../data/catalog';
 
 const PAGE_SIZE = 24;
 
@@ -478,12 +478,7 @@ export default function MovieCatalogGrid({
     setVisibleCount(PAGE_SIZE);
   }, [activeFilter, movies.length]);
 
-  const topTenItems = useMemo(() => {
-    return [...movies]
-      .filter((m) => m.posterUrl)
-      .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
-      .slice(0, 10);
-  }, [movies]);
+  const topTenItems = useMemo(() => pickUniqueTopMovies(movies, 10), [movies]);
 
   const topTenIds = useMemo(() => new Set(topTenItems.map((m) => m.id)), [topTenItems]);
 
