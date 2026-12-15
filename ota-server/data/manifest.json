@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.27.zip",
-    "bundleSizeBytes":  1172779,
-    "changelog":  [
-                      "Them 19 phim chong khung bo, dac nhiem \u0026 tinh bao quoc te moi (tong 38 phim)"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T06:36:06.3833827Z",
-    "sha256":  "cc242b65526181ed7b83681fa6aeab76ab17eeac653af65fd7c7c86357db04af",
-    "version":  "1.0.27"
+  "bundleFile": "lumiflix-web-v1.0.28.zip",
+  "bundleSizeBytes": 1163020,
+  "changelog": [
+    "Nang cap hieu ung den Ambilight xanh-do 2 ben man hinh muot ma hon"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T06:38:38.822652200+00:00",
+  "sha256": "076d130052f234e3fc7dc96948c61da4bcd5c3400512670c7a90212fbb2782d2",
+  "version": "1.0.28"
 }

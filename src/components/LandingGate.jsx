@@ -41,11 +41,11 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
         {/* Alternating Red/Blue PD Side Lights */}
         <div
           aria-hidden="true"
-          className="pd-light-left pointer-events-none fixed inset-y-0 left-0 w-[120px] min-[621px]:w-[220px] z-[5]"
+          className="pd-light-left pointer-events-none fixed inset-y-0 left-0 w-[34vw] max-w-[420px] z-[5]"
         />
         <div
           aria-hidden="true"
-          className="pd-light-right pointer-events-none fixed inset-y-0 right-0 w-[120px] min-[621px]:w-[220px] z-[5]"
+          className="pd-light-right pointer-events-none fixed inset-y-0 right-0 w-[34vw] max-w-[420px] z-[5]"
         />
 
         {/* Top Landing Header */}
