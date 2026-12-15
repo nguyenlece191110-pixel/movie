@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lumiflix-rust-api
+    runtime: docker
+    rootDir: ota-server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: "8787"
+      - key: OTA_DATA_DIR
+        value: /app/data
+      - key: LUMIFLIX_ADMIN_TOKEN
+        generateValue: true

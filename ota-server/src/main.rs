@@ -264,6 +264,7 @@ async fn main() {
     let _ = fs::create_dir_all(&bundles_dir);
 
     let public_base_url = std::env::var("OTA_PUBLIC_URL")
+        .or_else(|_| std::env::var("RENDER_EXTERNAL_URL"))
         .unwrap_or_else(|_| format!("http://127.0.0.1:{}", port));
     let admin_token = std::env::var("LUMIFLIX_ADMIN_TOKEN")
         .unwrap_or_else(|_| "lumiflix-dev-admin".to_string());
