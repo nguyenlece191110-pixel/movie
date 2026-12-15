@@ -469,16 +469,18 @@ export default function App() {
           autoPlayEnabled={autoPlayTrailer}
         />
 
-        <MediaRail
-          historyItems={watchHistory}
-          onResumeItem={handlePlayRailItem}
-          onRemoveItem={handleRemoveHistoryItem}
-        />
-
         <MovieCatalogGrid
           movies={filteredMovies}
           selectedMovieId={selectedMovie.id}
           activeFilter={catalogFilter}
+          continueWatchingSlot={
+            <MediaRail
+              embedded
+              historyItems={watchHistory}
+              onResumeItem={handlePlayRailItem}
+              onRemoveItem={handleRemoveHistoryItem}
+            />
+          }
           onFilterChange={(f) => {
             setCatalogFilter(f);
             if (f === 'all' || f === 'films' || f === 'series') {

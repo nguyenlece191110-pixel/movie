@@ -439,6 +439,7 @@ export default function MovieCatalogGrid({
   onFilterChange,
   onSelectMovie,
   onQuickPlayMovie,
+  continueWatchingSlot = null,
 }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -538,10 +539,12 @@ export default function MovieCatalogGrid({
         </div>
       )}
 
-      {/* 2026 Netflix Home View: Top 10 thin outlined numbers + immediate 16:9 landscape rows */}
+      {/* 2026 Netflix Home View: Top 10 pulled right up under Hero, then Tiếp tục xem & 16:9 rows */}
       {activeFilter === 'all' ? (
         <div className="space-y-[28px] sm:space-y-[32px]">
           <TopTenRow items={topTenItems} onSelectMovie={onSelectMovie} />
+
+          {continueWatchingSlot}
 
           {genreRows.slice(0, 2).map((row) => (
             <LandscapeCarouselRow
