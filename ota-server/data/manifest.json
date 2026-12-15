@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.12.zip",
-    "bundleSizeBytes":  1157367,
+    "bundleFile":  "lumiflix-web-v1.0.13.zip",
+    "bundleSizeBytes":  1158118,
     "changelog":  [
-                      "Them 19 phim chong khung bo \u0026 toi pham quoc te (2020-2026) va muc phan loai rieng"
+                      "Nang cap nen toi ambient aurora chuyen dong nhe + film grain cho trang chu"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:15:18.4199993Z",
-    "sha256":  "693e79b9433d5785bad869c502abeb6211b5452683f1c51ab89c8b005e0c157c",
-    "version":  "1.0.12"
+    "releasedAt":  "2026-12-15T05:19:08.6095055Z",
+    "sha256":  "92f754531fd408d8f25d2417bfca58be167face91314ba4f7c92ae9ec631c06b",
+    "version":  "1.0.13"
 }

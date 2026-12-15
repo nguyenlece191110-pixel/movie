@@ -530,8 +530,14 @@ export default function MovieCatalogGrid({
     <section
       id="movie-catalog"
       aria-label="Thư viện phim và series"
-      className="relative z-[2] w-full bg-[#0b0b0e] px-[14px] min-[621px]:px-[40px] pt-[8px] pb-[84px] min-[621px]:pb-[96px]"
+      className="lumiflix-ambient-bg relative z-[2] w-full px-[14px] min-[621px]:px-[40px] pt-[8px] pb-[84px] min-[621px]:pb-[96px]"
     >
+      {/* Fixed drifting ambient cinema glows & subtle film grain */}
+      <div aria-hidden="true" className="lumiflix-ambient-orb lumiflix-ambient-orb-crimson" />
+      <div aria-hidden="true" className="lumiflix-ambient-orb lumiflix-ambient-orb-blue" />
+      <div aria-hidden="true" className="lumiflix-ambient-grain" />
+
+      <div className="relative z-[2]">
       {/* On filtered tabs, show header + filter pills at top. On Home ('all'), flow directly into Top 10 + 16:9 rows like Netflix. */}
       {activeFilter !== 'all' && (
         <div className="flex flex-wrap items-center justify-between gap-[14px] mb-[22px]">
@@ -682,6 +688,7 @@ export default function MovieCatalogGrid({
           )}
         </>
       )}
+      </div>
     </section>
   );
 }

@@ -572,7 +572,7 @@ export default function App() {
         />
       </main>
 
-      <NetflixFooter className="border-t border-white/8" />
+      <NetflixFooter className="relative z-[2] border-t border-white/8 bg-gradient-to-b from-transparent via-[#07070a]/75 to-[#050507]" />
 
       {activePlayerItem && (
         <Suspense
