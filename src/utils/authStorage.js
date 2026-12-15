@@ -1,5 +1,40 @@
 import { getDeviceHwid, getDeviceLabel } from './hwid';
 
+function getAuthApiBase() {
+  try {
+    const saved = window.localStorage.getItem('lumiflix.otaEndpoint.v1');
+    if (saved) return saved.replace(/\/+$/, '');
+  } catch {
+    // ignore
+  }
+  const envUrl = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_AUTH_API_URL || import.meta.env?.VITE_OTA_API_URL : '';
+  return (envUrl || 'http://127.0.0.1:8787').replace(/\/+$/, '');
+}
+
+async function postRemoteAuth(path, body) {
+  if (typeof fetch !== 'function' || (typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test')) {
+    return null;
+  }
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+  try {
+    const res = await fetch(`${getAuthApiBase()}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctrl?.signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (!data) return null;
+    return { status: res.status, data };
+  } catch {
+    // Server offline/unreachable -> allow caller to fall back cleanly
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 const ACCOUNTS_KEY = 'lumiflix.accounts.v1';
 const ATTEMPTS_KEY = 'lumiflix.authAttempts.v1';
 const LAST_EMAIL_KEY = 'lumiflix.lastEmail.v1';
@@ -306,6 +341,23 @@ export async function registerAccount({ name, email, password, confirmPassword }
     return { ok: false, error: 'Mật khẩu nhập lại không khớp.' };
   }
 
+  const currentHwid = getDeviceHwid();
+  const deviceLabel = getDeviceLabel();
+
+  const remote = await postRemoteAuth('/api/v1/auth/register', {
+    name: cleanName,
+    email: cleanEmail,
+    password,
+    hwid: currentHwid,
+    deviceLabel,
+  });
+  if (remote) {
+    if (!remote.data.ok) {
+      return { ok: false, error: remote.data.error || 'Đăng ký thất bại.' };
+    }
+    return { ok: true, user: remote.data.user };
+  }
+
   const accounts = readJson(ACCOUNTS_KEY, []);
   if (Array.isArray(accounts) && accounts.some((acc) => acc.email === cleanEmail)) {
     return { ok: false, error: 'Email này đã được đăng ký. Vui lòng đăng nhập.' };
@@ -313,7 +365,6 @@ export async function registerAccount({ name, email, password, confirmPassword }
 
   const salt = generateSaltHex(16);
   const passwordHash = await hashPassword(password, salt);
-  const currentHwid = getDeviceHwid();
 
   const newAccount = {
     name: cleanName,
@@ -372,6 +423,21 @@ export async function loginAccount({ email, password }) {
     return { ok: false, error: 'Vui lòng nhập mật khẩu.' };
   }
 
+  const currentHwid = getDeviceHwid();
+  const remote = await postRemoteAuth('/api/v1/auth/login', {
+    email: cleanEmail,
+    password,
+    hwid: currentHwid,
+    deviceLabel: getDeviceLabel(),
+  });
+  if (remote) {
+    if (!remote.data.ok) {
+      return { ok: false, error: remote.data.error || 'Email hoặc mật khẩu chưa chính xác.' };
+    }
+    clearFailedAttempts(cleanEmail);
+    return { ok: true, user: remote.data.user };
+  }
+
   const accounts = readJson(ACCOUNTS_KEY, []);
   const match = Array.isArray(accounts)
     ? accounts.find((acc) => acc.email === cleanEmail)
@@ -408,7 +474,6 @@ export async function loginAccount({ email, password }) {
 
   // Enforce per-plan HWID device limit
   const spec = getPlanSpec(match.plan || 'Free');
-  const currentHwid = getDeviceHwid();
   const devices = Array.isArray(match.registeredDevices) ? [...match.registeredDevices] : [];
   const hasCurrent = devices.some((d) => d.hwid === currentHwid);
 
@@ -701,6 +766,7 @@ export function activateLicenseKey({ email, key }) {
   }
 
   writeJson(USED_KEYS_KEY, [...(Array.isArray(usedKeys) ? usedKeys : []), cleanKey]);
+  void postRemoteAuth('/api/v1/auth/activate-key', { email: cleanEmail, key: cleanKey });
 
   return {
     ok: true,

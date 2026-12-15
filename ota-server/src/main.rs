@@ -1,3 +1,6 @@
+mod auth;
+
+use auth::AuthState;
 use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode},
@@ -63,6 +66,7 @@ pub struct AppState {
     pub public_base_url: String,
     pub admin_token: String,
     pub manifest: Arc<RwLock<Option<OtaManifest>>>,
+    pub auth: AuthState,
 }
 
 pub fn is_newer_version(current: &str, latest: &str) -> bool {
@@ -229,13 +233,22 @@ pub fn build_router(state: AppState) -> Router {
         .allow_methods(Any)
         .allow_headers(Any);
 
+    let auth_router = Router::new()
+        .route("/api/v1/auth/register", post(auth::register))
+        .route("/api/v1/auth/login", post(auth::login))
+        .route("/api/v1/auth/activate-key", post(auth::activate_key))
+        .route("/api/v1/auth/devices/remove", post(auth::remove_device))
+        .route("/api/v1/auth/bandwidth", post(auth::record_bandwidth))
+        .with_state(state.auth.clone());
+
     Router::new()
         .route("/api/v1/health", get(health))
         .route("/api/v1/updates/check", get(check_update))
         .route("/api/v1/updates/bundle/{filename}", get(download_bundle))
         .route("/api/v1/admin/publish", post(publish_manifest))
-        .layer(cors)
         .with_state(state)
+        .merge(auth_router)
+        .layer(cors)
 }
 
 #[tokio::main]
@@ -256,12 +269,14 @@ async fn main() {
         .unwrap_or_else(|_| "lumiflix-dev-admin".to_string());
 
     let initial_manifest = load_manifest(&data_dir);
+    let auth = AuthState::load(&data_dir);
     let state = AppState {
         data_dir,
         bundles_dir,
         public_base_url,
         admin_token,
         manifest: Arc::new(RwLock::new(initial_manifest)),
+        auth,
     };
 
     let app = build_router(state);
