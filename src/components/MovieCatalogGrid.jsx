@@ -126,19 +126,25 @@ export default function MovieCatalogGrid({
     const vietnam = movies.filter((m) => m.country === 'vietnam');
     const tokusatsu = movies.filter((m) => m.subgenre === 'tokusatsu');
     const animation = movies.filter((m) => m.genre === 'animation');
+    const horror = movies.filter((m) => m.genre === 'horror');
+    const comedy = movies.filter((m) => m.genre === 'comedy');
+    const romance = movies.filter((m) => m.genre === 'romance');
     const drama = movies.filter((m) => m.genre === 'drama');
 
     return [
       { id: 'trending', title: 'Thịnh hành nhất', items: byRating.slice(0, 14) },
       { id: 'vietnam', title: 'Phim Việt Nam mới nhất', items: vietnam.slice(0, 18), filterId: 'vietnam' },
+      { id: 'action', title: 'Hành động', items: action.slice(0, 18), filterId: 'action' },
+      { id: 'thriller', title: 'Tâm lý · Trinh thám', items: thriller.slice(0, 18), filterId: 'thriller' },
+      { id: 'horror', title: 'Kinh dị', items: horror.slice(0, 18), filterId: 'horror' },
+      { id: 'comedy', title: 'Hài hước', items: comedy.slice(0, 18), filterId: 'comedy' },
+      { id: 'romance', title: 'Tình cảm', items: romance.slice(0, 18), filterId: 'romance' },
+      { id: 'sci-fi', title: 'Viễn tưởng', items: sciFi.slice(0, 18), filterId: 'sci-fi' },
       { id: 'animation', title: 'Hoạt hình · Anime', items: animation.slice(0, 18), filterId: 'animation' },
       { id: 'tokusatsu', title: 'Siêu nhân · Tokusatsu', items: tokusatsu.slice(0, 18), filterId: 'tokusatsu' },
-      { id: 'series', title: 'Phim bộ nổi bật', items: series.slice(0, 16), filterId: 'series' },
-      { id: 'films', title: 'Phim lẻ đáng xem', items: films.slice(0, 16), filterId: 'films' },
-      { id: 'action', title: 'Hành động', items: action.slice(0, 16), filterId: 'action' },
-      { id: 'thriller', title: 'Tâm lý · Trinh thám', items: thriller.slice(0, 18), filterId: 'thriller' },
-      { id: 'sci-fi', title: 'Viễn tưởng', items: sciFi.slice(0, 16), filterId: 'sci-fi' },
-      { id: 'drama', title: 'Chính kịch & Tình cảm', items: drama.slice(0, 16), filterId: 'drama' },
+      { id: 'series', title: 'Phim bộ nổi bật', items: series.slice(0, 18), filterId: 'series' },
+      { id: 'films', title: 'Phim lẻ đáng xem', items: films.slice(0, 18), filterId: 'films' },
+      { id: 'drama', title: 'Chính kịch', items: drama.slice(0, 18), filterId: 'drama' },
     ].filter((row) => row.items.length > 0);
   }, [movies, activeFilter]);
 
