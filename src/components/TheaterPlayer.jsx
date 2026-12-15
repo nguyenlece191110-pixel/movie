@@ -5,6 +5,14 @@ import { clampSeekTime, formatTime } from '../utils/playerTime';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const PROGRESS_KEY = 'kinolink.playbackProgress.v1';
+const MASK_BANNER_KEY = 'lumiflix.maskBannerMode.v1';
+const MASK_MODES = ['off', 'bottom', 'top', 'both'];
+const MASK_LABELS = {
+  off: 'Che banner QC (Tắt)',
+  bottom: 'Che banner QC: Dưới',
+  top: 'Che banner QC: Trên',
+  both: 'Che banner QC: Trên & Dưới',
+};
 
 function readProgress(url) {
   try {
@@ -72,6 +80,26 @@ export default function TheaterPlayer({
   const [copied, setCopied] = useState(false);
   const [trailerEnded, setTrailerEnded] = useState(false);
   const [introSkipped, setIntroSkipped] = useState(false);
+  const [maskMode, setMaskMode] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem(MASK_BANNER_KEY);
+      return MASK_MODES.includes(saved) ? saved : 'off';
+    } catch {
+      return 'off';
+    }
+  });
+
+  const cycleMaskMode = () => {
+    setMaskMode((curr) => {
+      const next = MASK_MODES[(MASK_MODES.indexOf(curr) + 1) % MASK_MODES.length];
+      try {
+        window.localStorage.setItem(MASK_BANNER_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const trailerCap = item?.maxDurationSeconds || (item?.isTrailer ? 30 : 0);
 
@@ -687,6 +715,20 @@ export default function TheaterPlayer({
       </div>
 
       {/* Netflix-style Bottom Controls HUD (for HTML5 / HLS video) */}
+      {/* Optional frosted banner-mask overlay to obscure burned-in sponsor text */}
+      {!isIframe && (maskMode === 'top' || maskMode === 'both') && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[11%] z-[8] bg-gradient-to-b from-black/92 via-black/78 to-transparent backdrop-blur-[10px]"
+        />
+      )}
+      {!isIframe && (maskMode === 'bottom' || maskMode === 'both') && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[11.5%] z-[8] bg-gradient-to-t from-black/92 via-black/78 to-transparent backdrop-blur-[10px]"
+        />
+      )}
+
       {/* Netflix-style floating "Bỏ qua giới thiệu" button */}
       {showSkipIntro && (
         <button
@@ -931,6 +973,28 @@ export default function TheaterPlayer({
                   </svg>
                 </button>
               )}
+
+              {/* Banner mask toggle (hide hardcoded sponsor text at top/bottom edge) */}
+              <button
+                type="button"
+                onClick={cycleMaskMode}
+                aria-label={MASK_LABELS[maskMode]}
+                title={MASK_LABELS[maskMode]}
+                className={`h-[40px] min-w-[40px] px-[6px] rounded-full bg-transparent border-0 flex items-center justify-center gap-[4px] cursor-pointer hover:scale-110 active:scale-95 transition-all duration-150 ${
+                  maskMode !== 'off' ? 'text-[#46d369]' : 'text-white/90 hover:text-white'
+                }`}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 14.5h18" />
+                  {maskMode !== 'off' && <path d="M7 17h10" />}
+                </svg>
+                {maskMode !== 'off' && (
+                  <span className="hidden md:inline text-[11px] font-semibold whitespace-nowrap">
+                    {maskMode === 'bottom' ? 'Dưới' : maskMode === 'top' ? 'Trên' : 'T+D'}
+                  </span>
+                )}
+              </button>
 
               {/* Speed selector */}
               <button

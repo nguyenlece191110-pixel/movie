@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.19.zip",
-    "bundleSizeBytes":  1160389,
+    "bundleFile":  "lumiflix-web-v1.0.20.zip",
+    "bundleSizeBytes":  1160907,
     "changelog":  [
-                      "Sua loi man hinh den khi mo phim (khai bao isIframe truoc showSkipIntro)"
+                      "Them nut Che banner QC (mo mep duoi/tren/ca hai) luu tuy chon trong trinh phat phim"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:45:02.3956726Z",
-    "sha256":  "8fc3302e480d9bfcb23e9861469a3ab9da027c883fe4a1f3a8af19f8755aa601",
-    "version":  "1.0.19"
+    "releasedAt":  "2026-12-15T05:53:29.9408967Z",
+    "sha256":  "5d0fd924543d29937391a880a50e34a883a22a5627a21ab3e628867e588c7971",
+    "version":  "1.0.20"
 }
