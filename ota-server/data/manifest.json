@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.3.zip",
-    "bundleSizeBytes":  1242538,
+    "bundleFile":  "lumiflix-web-v1.0.4.zip",
+    "bundleSizeBytes":  1243420,
     "changelog":  [
-                      "Them 35 phim Viet Nam moi (nang tong so phim Viet Nam len 60)"
+                      "Them Lam Giau Voi Ma 1 \u0026 2 (FHD), sua nguon phat va phan loai Tho Oi!! (2026)"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T04:37:20.6848591Z",
-    "sha256":  "eb43938247d1ddc4d15c9dae0cabd7ff49fdba0cf1df2a2cfd92692bb1935e0a",
-    "version":  "1.0.3"
+    "releasedAt":  "2026-12-15T04:46:21.6232249Z",
+    "sha256":  "b84571178c815392f0f74b5ed1a9c3940fb8a26cc6e820216f06697a939df52d",
+    "version":  "1.0.4"
 }

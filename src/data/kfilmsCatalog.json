@@ -107701,9 +107701,19 @@
     "cast": [],
     "posterUrl": "https://image.tmdb.org/t/p/w780/xoz3AcRfLpT3m780dAJweHX1JcH.jpg",
     "backdropUrl": "",
-    "streamUrl": "",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260531%2FmazEQT6f%2Findex.m3u8",
     "episodesJsonUrl": "https://films-addon.pages.dev/episodes/Th%E1%BB%8F%20%C6%A0i%21%21.json",
-    "episodes": []
+    "episodes": [
+      {
+        "id": "6ef6e8c2803636c9b9a2f7b741ccc4a20557c0e1",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260531%2FmazEQT6f%2Findex.m3u8",
+        "posterUrl": "https://image.tmdb.org/t/p/w780/xoz3AcRfLpT3m780dAJweHX1JcH.jpg"
+      }
+    ],
+    "country": "vietnam"
   },
   {
     "id": "kfs-138",
@@ -112825,6 +112835,90 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250401%2Fzzmc4Tbr%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/upload/vod/20250401-1/445bfd62084ed76dfa42e97524bb8b09.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-d07c64d029ea",
+    "category": "films",
+    "genre": "comedy",
+    "genreLabel": "Hài hước",
+    "country": "vietnam",
+    "seriesName": "Làm Giàu Với Ma",
+    "episodeTitle": "Full",
+    "tagline": "2024 · Hài hước · Việt Nam",
+    "rating": "6.5",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trong Làm Giàu Với Ma, Tuấn Trần vào vai Lanh - một thanh niên lêu lổng, ngỗ ngược, dính vào cờ bạc nợ nần. Trên quãng đường chạy trốn khỏi đám giang hồ chủ nợ hung hăng, anh vô tình &quot;đụng&quot; phải ma nữ Na (Diệp Bảo Ngọc) và bị cô nàng nhờ vả giúp mình tìm gặp đứa con mà cô đã phải lìa xa từ lúc chào đời. Đổi lại, cô sẽ dùng quyền năng tâm linh để giúp anh &quot;làm giàu&quot;.",
+    "cast": [
+      "Tuấn Trần",
+      "Diệp Bảo Ngọc",
+      "Hoài Linh",
+      "Lê Giang",
+      "La Thành",
+      "Quang Minh"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250323-1/1b5a22c27996cde1f32b19c449853063.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250323-1/5c8b4a2c724d8cbee887c0b90767633d.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250814%2F7EdgqAni%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9c8730d08d979c178300b6c722639d5a4d179acc",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250814%2F7EdgqAni%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250323-1/1b5a22c27996cde1f32b19c449853063.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-7a9cf8108722",
+    "category": "films",
+    "genre": "comedy",
+    "genreLabel": "Hài hước",
+    "country": "vietnam",
+    "seriesName": "Làm Giàu Với Ma 2: Cuộc Chiến Hột Xoàn",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Hài hước · Việt Nam",
+    "rating": "8.0",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Hành trình đầy bi hài của 5 con người với những toan tính khác nhau nhằm đưa thi thể minh tinh Anh Thư (Ngọc Xuân) về quê nhà, đổi lại, hồn ma của cô hứa sẽ trả cho họ chiếc nhẫn kim cương trị giá 9 tỷ. Ai sẽ là người giành được phần thưởng, hay chuyến đi sẽ bộc lộ phần xấu xa nhất bên trong họ?",
+    "cast": [
+      "Tuấn Trần",
+      "Diệp Bảo Ngọc",
+      "Hoài Linh",
+      "Võ Tấn Phát",
+      "La Thành",
+      "Ngọc Xuân"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260101-1/86f6ed61a2f142f36ec35040a3377b7f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260101-1/3d7252b82b44a1ac1c4e282013145a02.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260101%2F4Hxke0cC%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6a5cdc646a8e17af305fa2901e5c948e68bebd93",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260101%2F4Hxke0cC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260101-1/86f6ed61a2f142f36ec35040a3377b7f.jpg"
       }
     ]
   }
