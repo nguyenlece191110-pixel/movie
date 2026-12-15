@@ -54,12 +54,18 @@ pub fn run() {
                 WebviewUrl::CustomProtocol("lumiflix://localhost/index.html".parse().unwrap())
             };
 
-            WebviewWindowBuilder::new(app, "main", url)
-                .title("LUMIFLIX")
-                .inner_size(1320.0, 820.0)
-                .min_inner_size(960.0, 620.0)
-                .background_color(tauri::window::Color(6, 6, 8, 255))
-                .build()?;
+            let mut builder = WebviewWindowBuilder::new(app, "main", url)
+                .background_color(tauri::window::Color(6, 6, 8, 255));
+
+            #[cfg(desktop)]
+            {
+                builder = builder
+                    .title("LUMIFLIX")
+                    .inner_size(1320.0, 820.0)
+                    .min_inner_size(960.0, 620.0);
+            }
+
+            builder.build()?;
 
             Ok(())
         })

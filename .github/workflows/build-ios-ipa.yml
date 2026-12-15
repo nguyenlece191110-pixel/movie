@@ -31,6 +31,7 @@ jobs:
       - name: Build unsigned iOS .app and package .ipa
         run: |
           set -euo pipefail
+          export PATH="$PWD/node_modules/.bin:$PATH"
           PROJ=$(find src-tauri/gen/apple -maxdepth 1 -name "*.xcodeproj" | head -n 1)
           echo "Detected Xcode project: $PROJ"
           SCHEME=$(xcodebuild -list -project "$PROJ" | awk '/Schemes:/{flag=1;next} flag && NF{print $1; exit}')
