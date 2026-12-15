@@ -98992,5 +98992,88 @@
         "posterUrl": "https://phimimg.com/upload/vod/20250203-1/95a6fb53e746ba4b4d0997a23af4396b.jpg"
       }
     ]
+  },
+  {
+    "id": "kf-6a50ea2622c0",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Bố Già",
+    "episodeTitle": "Bố Già",
+    "tagline": "2021 · Chính kịch · Đạo diễn Trấn Thành",
+    "rating": "8.0",
+    "year": "2021",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2021",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện về Ba Sang - con thứ hai trong 4 anh em ồn ào: Giàu, Sang, Phú, Quý. Ba Sang là một người ga lăng, “quá” tốt bụng và luôn hy sinh vì người khác dù họ có muốn hay không. Quân - Ba Sang’s son là một Youtuber trẻ hiện đại.",
+    "cast": [
+      "Trấn Thành",
+      "Tuấn Trần",
+      "Ngân Chi",
+      "Ngọc Giàu",
+      "Lê Giang"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250119-1/78ea9e50373b3ac2e51a8fa6b147984f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250119-1/f42aefe12ee48db50ee7c465efb85798.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250119%2FFdJUVZy5%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "4361a49bdc066771ad47eed97b6d0a9474d0a6da",
+        "title": "Bố Già",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250119%2FFdJUVZy5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250119-1/78ea9e50373b3ac2e51a8fa6b147984f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-2597bd6b5f08",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "country": "vietnam",
+    "seriesName": "Nhà Bà Nữ",
+    "episodeTitle": "Nhà Bà Nữ",
+    "tagline": "2023 · Chính kịch · Đạo diễn Trấn Thành",
+    "rating": "6.0",
+    "year": "2023",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2023",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện xoay quanh gia đình bà Nữ gồm ba thế hệ sống cùng nhau trong một ngôi nhà. Bà Nữ một tay cáng đáng mọi sự, nổi tiếng với quán bánh canh cua và cũng khét tiếng với việc kiểm soát cuộc sống của tất cả mọi người, từ con gái đến con rể. Mọi chuyện diễn ra bình thường cho đến khi cô con gái út si mê anh chàng điển trai xuất thân từ một gia đình giàu có. Truyện phim khắc họa mối quan hệ phức tạp, đa chiều xảy ra với các thành viên trong gia đình. Câu tagline (thông điệp) chính &quot;Ai cũng có lỗi, nhưng ai cũng nghĩ mình là... nạn nhân&quot; chứa nhiều ẩn ý về nội dung bộ phim muốn gửi gắm.",
+    "cast": [
+      "Uyen An",
+      "Song Luân",
+      "Lê Giang",
+      "Khả Như",
+      "Trấn Thành",
+      "Ngọc Giàu"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20230922-1/8e7ee122a3ca993f858a005ab9b8211d.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20230922-1/d2cfd0e655a35fd296702ab53226061e.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20230923%2Fz3jgK5cd%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a2eaf604e43d8fb10bab1e66d8d4ff8deb09a94f",
+        "title": "Nhà Bà Nữ",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20230923%2Fz3jgK5cd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20230922-1/8e7ee122a3ca993f858a005ab9b8211d.jpg"
+      }
+    ]
   }
 ]
