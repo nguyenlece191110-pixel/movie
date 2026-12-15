@@ -2,7 +2,7 @@ use crate::auth::AuthState;
 use axum::{
     extract::{Query, State},
     http::{HeaderMap, StatusCode},
-    response::IntoResponse,
+    response::{Html, IntoResponse},
     Json,
 };
 use serde::{Deserialize, Serialize};
@@ -275,6 +275,110 @@ pub async fn admin_approve_order(
             Json(serde_json::json!({ "ok": false, "error": err })),
         ),
     }
+}
+
+pub async fn admin_list_orders(
+    State(auth): State<AuthState>,
+    headers: HeaderMap,
+    admin_token: String,
+) -> impl IntoResponse {
+    let provided = headers
+        .get("authorization")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
+    if admin_token.is_empty() || provided != format!("Bearer {}", admin_token) {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(serde_json::json!({ "ok": false, "error": "Unauthorized" })),
+        );
+    }
+    let store = auth.data.read().await;
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({ "ok": true, "orders": store.billing_orders })),
+    )
+}
+
+pub async fn admin_page() -> Html<&'static str> {
+    Html(
+        r#"<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LUMIFLIX Admin — Duyệt đơn VietQR</title>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#090a0f;color:#f5f5f5;padding:24px}
+    .wrap{max-width:720px;margin:0 auto}
+    h1{font-size:20px;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#e50914;display:inline-block}
+    .card{background:#13141c;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px;margin-bottom:16px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    input{flex:1;min-width:220px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#0b0c12;color:#fff;font-size:14px}
+    button{padding:10px 16px;border-radius:8px;border:0;background:#e50914;color:#fff;font-weight:600;cursor:pointer}
+    button.sec{background:#232533}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .order{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+    .order:first-child{border-top:0}
+    .badge{font-size:12px;padding:3px 8px;border-radius:999px;font-weight:600}
+    .pending{background:rgba(56,189,248,.15);color:#7dd3fc}
+    .paid{background:rgba(52,211,153,.15);color:#6ee7b7}
+    .muted{color:#9a9aa5;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><span class="dot"></span>LUMIFLIX Admin — Duyệt đơn VietQR</h1>
+    <div class="card">
+      <div class="row">
+        <input id="tok" type="password" placeholder="Dán LUMIFLIX_ADMIN_TOKEN vào đây" />
+        <button onclick="loadOrders()">Tải danh sách đơn</button>
+      </div>
+      <div id="msg" class="muted" style="margin-top:8px"></div>
+    </div>
+    <div id="list" class="card">Chưa tải dữ liệu.</div>
+  </div>
+  <script>
+    const tokEl = document.getElementById('tok');
+    tokEl.value = sessionStorage.getItem('lumi_adm') || '';
+    async function loadOrders() {
+      const t = tokEl.value.trim();
+      if (!t) return;
+      sessionStorage.setItem('lumi_adm', t);
+      const r = await fetch('/api/v1/admin/billing/orders', { headers: { Authorization: 'Bearer ' + t } });
+      const d = await r.json();
+      if (!d.ok) { document.getElementById('msg').textContent = 'Sai Admin Token!'; return; }
+      document.getElementById('msg').textContent = 'Đã tải ' + d.orders.length + ' đơn hàng.';
+      const list = document.getElementById('list');
+      if (!d.orders.length) { list.innerHTML = '<div class="muted">Chưa có đơn VietQR nào.</div>'; return; }
+      const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      list.innerHTML = d.orders.map(o => `
+        <div class="order row">
+          <div>
+            <div><strong>#${esc(o.orderId)}</strong> · Gói <strong>${esc(o.plan)}</strong> (${Number(o.amountVnd).toLocaleString('vi-VN')}đ)</div>
+            <div class="muted">${esc(o.email)} · ${esc(o.memo)}</div>
+          </div>
+          <div class="row">
+            <span class="badge ${o.status === 'paid' ? 'paid' : 'pending'}">${o.status === 'paid' ? 'Đã duyệt' : 'Chờ duyệt'}</span>
+            ${o.status !== 'paid' ? `<button onclick="approve('${esc(o.orderId)}')">Duyệt ngay</button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+    async function approve(orderId) {
+      const t = tokEl.value.trim();
+      const r = await fetch('/api/v1/admin/billing/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify({ orderId })
+      });
+      const d = await r.json();
+      if (d.ok) { document.getElementById('msg').textContent = 'Đã duyệt đơn #' + orderId + ' -> gói ' + d.plan; loadOrders(); }
+    }
+    if (tokEl.value) loadOrders();
+  </script>
+</body>
+</html>"#,
+    )
 }
 
 #[cfg(test)]

@@ -237,8 +237,10 @@ pub fn build_router(state: AppState) -> Router {
     let admin_token_export = state.admin_token.clone();
     let admin_token_import = state.admin_token.clone();
     let admin_token_approve = state.admin_token.clone();
+    let admin_token_list = state.admin_token.clone();
 
     let auth_router = Router::new()
+        .route("/admin", get(billing::admin_page))
         .route("/api/v1/auth/register", post(auth::register))
         .route("/api/v1/auth/login", post(auth::login))
         .route("/api/v1/auth/sync", post(auth::sync_account))
@@ -248,6 +250,10 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/billing/orders", post(billing::create_order))
         .route("/api/v1/billing/status", get(billing::get_order_status))
         .route("/api/v1/billing/webhook", post(billing::bank_webhook))
+        .route(
+            "/api/v1/admin/billing/orders",
+            get(move |st, headers| billing::admin_list_orders(st, headers, admin_token_list.clone())),
+        )
         .route(
             "/api/v1/admin/billing/approve",
             post(move |st, headers, body| billing::admin_approve_order(st, headers, admin_token_approve.clone(), body)),
