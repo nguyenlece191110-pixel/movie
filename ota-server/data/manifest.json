@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.24.zip",
-    "bundleSizeBytes":  1162035,
+    "bundleFile":  "lumiflix-web-v1.0.25.zip",
+    "bundleSizeBytes":  1162853,
     "changelog":  [
-                      "Sua loi hien thi ten phim bi thanh \u0027Full\u0027/\u0027Tap Full\u0027 cho 115 phim le"
+                      "Sua loi tieu de goc trai trinh phat phim bi hien \u0027Full\u0027 cho 161 phim le"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T06:19:55.8422563Z",
-    "sha256":  "eac54f7cc10549cd4407dc10f8f8732f3427ba59fb62c6f1da3d7cd8a5b2c45d",
-    "version":  "1.0.24"
+    "releasedAt":  "2026-12-15T06:23:09.5895368Z",
+    "sha256":  "43f965e3eb6c986300b30fc2ad482ac6dbd30bd88dab5fe7ad31652d1c047a4b",
+    "version":  "1.0.25"
 }
