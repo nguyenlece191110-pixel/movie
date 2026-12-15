@@ -72,12 +72,12 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             Phim hay, xem không giới hạn.
           </h1>
 
-          <p className="text-[17px] min-[621px]:text-[20px] font-medium text-white/95 m-0 mb-[24px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-            Phim bộ, phim lẻ, anime. Mọi lúc, mọi nơi.
+          <p className="text-[18px] min-[621px]:text-[22px] font-bold text-white m-0 mb-[22px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+            Giá từ 79.000 ₫. Hủy bất kỳ lúc nào.
           </p>
 
-          <p className="text-[14px] min-[621px]:text-[16px] text-white/85 m-0 mb-[18px] max-w-[560px]">
-            Sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt tài khoản.
+          <p className="text-[14.5px] min-[621px]:text-[16px] text-white/90 m-0 mb-[18px] max-w-[620px] leading-[1.45]">
+            Bạn đã sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt lại tư cách thành viên của bạn.
           </p>
 
           <form
