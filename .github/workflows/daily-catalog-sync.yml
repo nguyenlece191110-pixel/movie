@@ -2,6 +2,7 @@ name: Daily Anime & New Movies OTA Sync
 
 on:
   schedule:
+    # 02:00 UTC = 09:00 sáng theo giờ Việt Nam (UTC+7)
     - cron: '0 2 * * *'
   workflow_dispatch:
 

@@ -73,7 +73,7 @@ async function buildMovieEntry(slug) {
     const episodes = rawEps.map((ep, idx) => {
       const epRawName = String(ep.name || '').trim();
       const title =
-        !isSeries && (/^full$/i.test(epRawName) || !epRawName)
+        !isSeries && (/^(full|tập full|hd|fhd|sd|cam)$/i.test(epRawName) || !epRawName)
           ? m.name
           : epRawName.startsWith('Tập')
             ? epRawName
@@ -90,8 +90,12 @@ async function buildMovieEntry(slug) {
 
     const { genre, genreLabel } = mapGenre(m.category || [], m.type);
     const year = String(m.year || '2026');
-    const badge = isSeries ? `${m.episode_current || `${episodes.length} Tập`}` : m.quality || 'HD';
+    const yearNum = Number(year) || 0;
     const isVietnam = (m.country || []).some((c) => c.slug === 'viet-nam');
+    // Respect catalog freshness rules
+    if (isVietnam && yearNum < 2025) return null;
+    if (genre === 'thriller' && yearNum < 2024) return null;
+    const badge = isSeries ? `${m.episode_current || `${episodes.length} Tập`}` : m.quality || 'HD';
 
     return {
       id: `kf-${makeHash(slug).slice(0, 12)}`,
@@ -162,8 +166,8 @@ async function main() {
     return;
   }
 
-  const finalCatalog = [existing[0], ...newlyAdded, ...existing.slice(1)];
-  fs.writeFileSync(CATALOG_PATH, JSON.stringify(finalCatalog), 'utf8');
+  const finalCatalog = [...existing, ...newlyAdded];
+  fs.writeFileSync(CATALOG_PATH, JSON.stringify(finalCatalog, null, 2), 'utf8');
   console.log(`Synced daily catalog: +${addedCount} new movies, ${updatedCount} series episodes updated.`);
 }
 
