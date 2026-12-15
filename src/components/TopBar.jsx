@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { BRAND, NAV_LINKS } from '../data/catalog';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BRAND, MOVIES_CATALOG, NAV_LINKS } from '../data/catalog';
 import LumiflixLogo from './LumiflixLogo';
 import { ProfileAvatar } from './ProfileGate';
 
@@ -13,13 +13,50 @@ export default function TopBar({
   onSearchQueryChange,
   searchResults = [],
   onSelectSearchItem,
+  onSelectMovie,
   userProfile,
 }) {
   const displayName = userProfile?.name || BRAND.profileName;
   const displayInitial = userProfile?.initial || BRAND.profileInitial;
   const [searchExpanded, setSearchExpanded] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [hasUnread, setHasUnread] = useState(true);
   const searchWrapRef = useRef(null);
   const searchInputRef = useRef(null);
+  const notifWrapRef = useRef(null);
+
+  const notifications = useMemo(() => {
+    const candidates = MOVIES_CATALOG.filter((m) => m.backdropUrl || m.posterUrl);
+    const newest = [...candidates].sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+    const topAction = candidates.find((m) => m.genre === 'action') || newest[4];
+    const picks = [
+      { movie: newest[0], title: 'Gợi ý phim đáng xem', desc: 'Khám phá tuyển chọn dành cho bạn.', time: '2 ngày trước', stacked: true },
+      { movie: newest[1], title: 'Xem lại khoảnh khắc yêu thích', desc: 'Xem tiếp những gì bạn đã thích.', time: '4 ngày trước', stacked: true },
+      { movie: newest[2], title: 'Phim mới ra mắt', desc: newest[2]?.seriesName || newest[2]?.episodeTitle || '', time: '6 ngày trước' },
+      { movie: newest[3], title: 'Đừng bỏ lỡ', desc: `Trải nghiệm thêm ${newest[3]?.seriesName || newest[3]?.episodeTitle || ''}`, time: '1 tuần trước' },
+      { movie: topAction, title: 'Phim hành động chọn lọc cho bạn', desc: `Xem ngay ${topAction?.seriesName || topAction?.episodeTitle || ''}`, time: '1 tuần trước' },
+      { movie: newest[5], title: 'Phim mới ra mắt', desc: newest[5]?.seriesName || newest[5]?.episodeTitle || '', time: '1 tuần trước' },
+    ];
+    return picks.filter((n) => n.movie);
+  }, []);
+
+  useEffect(() => {
+    if (!notifOpen) return;
+    const onPointerDown = (e) => {
+      if (notifWrapRef.current && !notifWrapRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setNotifOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [notifOpen]);
 
   useEffect(() => {
     if (!searchExpanded) return;
@@ -256,19 +293,78 @@ export default function TopBar({
           </svg>
         </button>
 
-        <button
-          type="button"
-          onClick={onOpenDrawer}
-          aria-label="Thông báo"
-          title="Thông báo & Tài khoản"
-          className="relative hidden sm:flex bg-transparent border-0 text-white/85 hover:text-white cursor-pointer p-[4px] transition-transform duration-150 hover:scale-110"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-          </svg>
-          <span className="absolute top-[3px] right-[3px] w-[7px] h-[7px] rounded-full bg-[#e50914] ring-2 ring-[#0b0b0e]" />
-        </button>
+        <div ref={notifWrapRef} className="relative hidden sm:block">
+          <button
+            type="button"
+            onClick={() => {
+              setNotifOpen((v) => !v);
+              setHasUnread(false);
+            }}
+            aria-label="Thông báo"
+            aria-expanded={notifOpen}
+            title="Thông báo"
+            className="relative flex bg-transparent border-0 text-white/90 hover:text-white cursor-pointer p-[4px] transition-transform duration-150 hover:scale-110"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            {hasUnread && (
+              <span className="absolute top-[2px] right-[2px] w-[8px] h-[8px] rounded-full bg-[#e50914] ring-2 ring-[#0b0b0e]" />
+            )}
+          </button>
+
+          {notifOpen && (
+            <div
+              role="menu"
+              aria-label="Danh sách thông báo"
+              className="scrollbar-dark absolute right-[-10px] top-[calc(100%+12px)] w-[372px] max-h-[520px] overflow-y-auto rounded-[12px] bg-[#1f1f22]/96 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.88)] backdrop-blur-xl py-[8px] z-50"
+            >
+              {notifications.map((item, idx) => {
+                const thumb = item.movie.backdropUrl || item.movie.posterUrl;
+                return (
+                  <button
+                    key={`${item.movie.id}-${idx}`}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setNotifOpen(false);
+                      onSelectMovie?.(item.movie);
+                    }}
+                    className="w-full flex items-center gap-[14px] px-[16px] py-[12px] bg-transparent border-0 text-left cursor-pointer hover:bg-white/8 transition-colors"
+                  >
+                    <div className="relative shrink-0 w-[112px] h-[64px]">
+                      {item.stacked && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 translate-x-[4px] translate-y-[4px] rounded-[6px] bg-white/18 border border-white/10"
+                        />
+                      )}
+                      <img
+                        src={thumb}
+                        alt={item.movie.seriesName || item.movie.episodeTitle}
+                        loading="lazy"
+                        className="relative z-10 w-full h-full rounded-[6px] object-cover bg-[#141417] shadow-md"
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-[2px]">
+                      <div className="text-[14.5px] font-bold leading-[1.25] text-white line-clamp-2">
+                        {item.title}
+                      </div>
+                      <div className="text-[12.5px] text-white/75 line-clamp-2 leading-[1.3]">
+                        {item.desc}
+                      </div>
+                      <div className="text-[11.5px] text-white/45 pt-[1px]">
+                        {item.time}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         <button
           type="button"

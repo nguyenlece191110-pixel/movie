@@ -462,6 +462,7 @@ export default function App() {
             handleSelectMovie(item.movieRef);
           }
         }}
+        onSelectMovie={handleSelectMovie}
         userProfile={currentProfile}
       />
 
