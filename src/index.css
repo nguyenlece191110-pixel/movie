@@ -222,20 +222,24 @@
 
 .netflix-curve-divider {
   position: relative;
-  height: 54px;
+  height: 78px;
   overflow: hidden;
-  background: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.36) 80%, rgba(0, 0, 0, 0.1) 100%), #000;
+  background: transparent;
+  pointer-events: none;
 }
 
 .netflix-curve-divider::before {
   content: "";
   position: absolute;
-  inset: -4px -20% 0 -20%;
+  top: 0;
+  left: -30%;
+  right: -30%;
+  height: 220px;
   border-top: 4px solid transparent;
   border-radius: 50% 50% 0 0;
   background:
-    linear-gradient(#000, #000) padding-box,
-    linear-gradient(90deg, rgba(33, 13, 22, 1) 16%, rgba(184, 40, 105, 1), rgba(229, 9, 20, 1), rgba(184, 40, 105, 1), rgba(33, 13, 22, 1) 84%) border-box;
+    radial-gradient(50% 100% at 50% 0%, rgba(64, 97, 231, 0.42) 0%, rgba(28, 43, 108, 0.22) 38%, rgba(0, 0, 0, 0.96) 76%, #000 100%) padding-box,
+    linear-gradient(90deg, rgba(33, 13, 22, 0.6) 14%, rgba(184, 40, 105, 0.95) 36%, rgba(229, 9, 20, 1) 50%, rgba(184, 40, 105, 0.95) 64%, rgba(33, 13, 22, 0.6) 86%) border-box;
   pointer-events: none;
 }
 

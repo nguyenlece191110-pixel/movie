@@ -115,7 +115,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
       </section>
 
       {/* Iconic Netflix curved red/pink glow divider */}
-      <div aria-hidden="true" className="netflix-curve-divider w-full -mt-[28px] z-10" />
+      <div aria-hidden="true" className="netflix-curve-divider w-full -mt-[56px] z-10" />
 
       {/* Netflix "Hiện đang thịnh hành" Top 10 Section */}
       <section
