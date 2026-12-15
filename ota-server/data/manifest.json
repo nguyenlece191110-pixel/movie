@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.8.zip",
-  "bundleSizeBytes": 1234480,
-  "changelog": [
-    "Tu dong khoi phuc tai khoan sau khi Render redeploy OTA"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T05:03:05.476353400+00:00",
-  "sha256": "070e6d3907649817f947f4d2bd3944a50c7c1e126f07d48b7b78881e415e5074",
-  "version": "1.0.8"
+    "bundleFile":  "lumiflix-web-v1.0.9.zip",
+    "bundleSizeBytes":  1246027,
+    "changelog":  [
+                      "Loc bo phim VN cu (\u003c2025), them 6 phim VN hot 2025-2026 \u0026 15 phim tam ly toi pham quoc te"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T05:05:06.0091255Z",
+    "sha256":  "013f6a34248d747b0d41afcd9e097d11b14f272bb353c43eadbae83f563415f1",
+    "version":  "1.0.9"
 }
