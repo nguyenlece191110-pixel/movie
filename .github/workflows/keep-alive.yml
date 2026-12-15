@@ -1,0 +1,14 @@
+name: Keep Render Rust API Awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping LUMIFLIX Rust API Health
+        run: |
+          curl -fsS --max-time 45 "https://lumiflix-rust-api.onrender.com/api/v1/health"

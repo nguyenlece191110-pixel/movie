@@ -11,12 +11,23 @@ function getAuthApiBase() {
   return (envUrl || 'https://lumiflix-rust-api.onrender.com').replace(/\/+$/, '');
 }
 
+export function warmUpAuthServer() {
+  if (typeof fetch !== 'function' || (typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test')) {
+    return;
+  }
+  try {
+    fetch(`${getAuthApiBase()}/api/v1/health`, { method: 'GET' }).catch(() => {});
+  } catch {
+    // ignore
+  }
+}
+
 async function postRemoteAuth(path, body) {
   if (typeof fetch !== 'function' || (typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test')) {
     return null;
   }
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 28000) : null;
   try {
     const res = await fetch(`${getAuthApiBase()}${path}`, {
       method: 'POST',

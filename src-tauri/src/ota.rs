@@ -163,7 +163,7 @@ pub async fn check_for_update(
 
     let url = format!("{}/api/v1/updates/check?version={}", base, current_version);
     let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(10))
+        .timeout(std::time::Duration::from_secs(30))
         .build()
         .map_err(|e| e.to_string())?;
 

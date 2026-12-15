@@ -479,6 +479,58 @@ pub async fn record_bandwidth(
     )
 }
 
+pub async fn export_accounts(
+    State(auth): State<AuthState>,
+    headers: axum::http::HeaderMap,
+    admin_token: String,
+) -> impl IntoResponse {
+    let provided = headers
+        .get("authorization")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
+    if admin_token.is_empty() || provided != format!("Bearer {}", admin_token) {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(serde_json::json!({ "ok": false, "error": "Unauthorized" })),
+        );
+    }
+    let store = auth.data.read().await;
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({
+            "ok": true,
+            "accountsCount": store.accounts.len(),
+            "data": &*store
+        })),
+    )
+}
+
+pub async fn import_accounts(
+    State(auth): State<AuthState>,
+    headers: axum::http::HeaderMap,
+    admin_token: String,
+    Json(payload): Json<AuthStoreData>,
+) -> impl IntoResponse {
+    let provided = headers
+        .get("authorization")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
+    if admin_token.is_empty() || provided != format!("Bearer {}", admin_token) {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(serde_json::json!({ "ok": false, "error": "Unauthorized" })),
+        );
+    }
+    let mut store = auth.data.write().await;
+    let count = payload.accounts.len();
+    *store = payload;
+    let _ = auth.persist(&store);
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({ "ok": true, "restoredAccounts": count })),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

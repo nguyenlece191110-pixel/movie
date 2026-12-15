@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.0.zip",
-  "bundleSizeBytes": 1197431,
+  "bundleFile": "lumiflix-web-v1.0.1.zip",
+  "bundleSizeBytes": 1200862,
   "changelog": [
-    "Phien ban dau tien LUMIFLIX Windows + OTA"
+    "Chong ngu Render Free, tang timeout 28-30s, danh thuc server som & API sao luu tai khoan"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-15T03:55:06.420057200+00:00",
-  "sha256": "1b2d1fcb6a9634d7285f7eafe7c3a700fbb1a67732e9218f6d2e963b3eb0fc24",
-  "version": "1.0.0"
+  "releasedAt": "2026-12-15T04:29:01.673040100+00:00",
+  "sha256": "198ff764eb02c626b4229457f5964f08741b92881b71ae8fd2bff3c1ed028f9b",
+  "version": "1.0.1"
 }

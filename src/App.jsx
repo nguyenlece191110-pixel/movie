@@ -13,7 +13,7 @@ import NetflixFooter from './components/NetflixFooter';
 import OtaUpdateBanner from './components/OtaUpdateBanner';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
-import { getInitialFromName, getPlanSpec, recordBandwidthUsage } from './utils/authStorage';
+import { getInitialFromName, getPlanSpec, recordBandwidthUsage, warmUpAuthServer } from './utils/authStorage';
 import {
   getWatchHistory,
   recordWatchProgress,
@@ -68,6 +68,10 @@ export default function App() {
   const [activePlayerItem, setActivePlayerItem] = useState(null);
   const [activePlaylist, setActivePlaylist] = useState([]);
   const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    warmUpAuthServer();
+  }, []);
   const [remoteEpisodesMap, setRemoteEpisodesMap] = useState({});
   const [watchHistory, setWatchHistory] = useState([]);
 

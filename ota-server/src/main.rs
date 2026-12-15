@@ -233,12 +233,23 @@ pub fn build_router(state: AppState) -> Router {
         .allow_methods(Any)
         .allow_headers(Any);
 
+    let admin_token_export = state.admin_token.clone();
+    let admin_token_import = state.admin_token.clone();
+
     let auth_router = Router::new()
         .route("/api/v1/auth/register", post(auth::register))
         .route("/api/v1/auth/login", post(auth::login))
         .route("/api/v1/auth/activate-key", post(auth::activate_key))
         .route("/api/v1/auth/devices/remove", post(auth::remove_device))
         .route("/api/v1/auth/bandwidth", post(auth::record_bandwidth))
+        .route(
+            "/api/v1/admin/accounts/export",
+            get(move |st, headers| auth::export_accounts(st, headers, admin_token_export.clone())),
+        )
+        .route(
+            "/api/v1/admin/accounts/import",
+            post(move |st, headers, body| auth::import_accounts(st, headers, admin_token_import.clone(), body)),
+        )
         .with_state(state.auth.clone());
 
     Router::new()
