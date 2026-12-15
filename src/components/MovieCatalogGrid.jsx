@@ -544,8 +544,6 @@ export default function MovieCatalogGrid({
         <div className="space-y-[28px] sm:space-y-[32px]">
           <TopTenRow items={topTenItems} onSelectMovie={onSelectMovie} />
 
-          {continueWatchingSlot}
-
           {genreRows.slice(0, 2).map((row) => (
             <LandscapeCarouselRow
               key={row.id}
@@ -585,6 +583,8 @@ export default function MovieCatalogGrid({
               );
             })}
           </div>
+
+          {continueWatchingSlot}
 
           <SpotlightCollectionRow
             items={spotlightItems}
