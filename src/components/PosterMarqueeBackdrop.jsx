@@ -11,7 +11,7 @@ export default function PosterMarqueeBackdrop() {
     if (valid.length === 0) return [];
     const perRow = 8;
     // Ultra-calm constant pixel-per-second drift speeds (identical on 60Hz, 120Hz, 144Hz & mobile)
-    const speedsPxPerSec = [10, 8, 11, 7, 9];
+    const speedsPxPerSec = [8, 6.5, 9, 6, 7.5];
 
     return [0, 1, 2, 3, 4].map((rowIdx) => {
       const start = (rowIdx * 6) % valid.length;
@@ -33,36 +33,61 @@ export default function PosterMarqueeBackdrop() {
     if (reducedMotion) return undefined;
 
     const offsets = posterRows.map(() => 0);
-    let lastTime = performance.now();
+    const halfWidths = posterRows.map(() => 0);
+    let speedScale = window.innerWidth < 640 ? 0.65 : 1;
+    let lastTime = null; // Strictly use rAF's own monotonic timestamp (fixes Safari/iOS drift)
     let rafId = 0;
     let isVisible = !document.hidden;
 
+    const measureAll = () => {
+      speedScale = window.innerWidth < 640 ? 0.65 : 1;
+      for (let i = 0; i < posterRows.length; i += 1) {
+        const el = trackRefs.current[i];
+        halfWidths[i] = el ? el.scrollWidth / 2 : 0;
+      }
+    };
+
+    measureAll();
+
+    // Cache measurements outside the animation loop (zero forced reflow per frame)
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measureAll);
+      trackRefs.current.forEach((el) => {
+        if (el) ro.observe(el);
+      });
+    }
+    window.addEventListener('resize', measureAll, { passive: true });
+
     const onVisibilityChange = () => {
       isVisible = !document.hidden;
-      lastTime = performance.now();
+      lastTime = null;
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     const tick = (now) => {
       if (isVisible) {
-        const dt = Math.min(Math.max((now - lastTime) / 1000, 0), MAX_DELTA_SEC);
-        const isSmallScreen = window.innerWidth < 640;
-        const speedScale = isSmallScreen ? 0.65 : 1;
+        if (lastTime === null) {
+          lastTime = now;
+        } else {
+          const dt = Math.min(Math.max((now - lastTime) / 1000, 0), MAX_DELTA_SEC);
+          lastTime = now;
 
-        for (let i = 0; i < posterRows.length; i += 1) {
-          const el = trackRefs.current[i];
-          if (!el) continue;
-          const halfWidth = el.scrollWidth / 2;
-          if (halfWidth <= 0) continue;
+          for (let i = 0; i < posterRows.length; i += 1) {
+            const el = trackRefs.current[i];
+            const halfWidth = halfWidths[i];
+            if (!el || halfWidth <= 0) continue;
 
-          offsets[i] -= posterRows[i].speed * speedScale * dt;
-          if (-offsets[i] >= halfWidth) {
-            offsets[i] += halfWidth;
+            offsets[i] -= posterRows[i].speed * speedScale * dt;
+            if (-offsets[i] >= halfWidth) {
+              offsets[i] += halfWidth;
+            }
+            el.style.transform = `translate3d(${offsets[i].toFixed(2)}px, 0, 0)`;
           }
-          el.style.transform = `translate3d(${offsets[i].toFixed(2)}px, 0, 0)`;
         }
+      } else {
+        lastTime = null;
       }
-      lastTime = now;
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -70,6 +95,8 @@ export default function PosterMarqueeBackdrop() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measureAll);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [posterRows]);
@@ -91,7 +118,7 @@ export default function PosterMarqueeBackdrop() {
                 trackRefs.current[rowIdx] = el;
               }}
               className="flex w-max will-change-transform"
-              style={{ backfaceVisibility: 'hidden' }}
+              style={{ backfaceVisibility: 'hidden', transform: 'translate3d(0px, 0, 0)' }}
             >
               {[0, 1].map((dup) => (
                 <div

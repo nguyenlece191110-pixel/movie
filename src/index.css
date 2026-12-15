@@ -220,38 +220,6 @@
   border-color: rgba(51, 191, 174, 0.5);
 }
 
-@keyframes poster-marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes poster-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.poster-marquee-left {
-  display: flex;
-  width: max-content;
-  animation: poster-marquee-left var(--marquee-duration, 280s) linear infinite;
-  will-change: transform;
-}
-
-.poster-marquee-right {
-  display: flex;
-  width: max-content;
-  animation: poster-marquee-right var(--marquee-duration, 280s) linear infinite;
-  will-change: transform;
-}
-
 .netflix-curve-divider {
   position: relative;
   height: 54px;
