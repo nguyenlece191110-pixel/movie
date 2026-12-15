@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.15.zip",
-  "bundleSizeBytes": 1149125,
-  "changelog": [
-    "Sua loi man hinh den Tai khoan & Key + Tu dong cap nhat Anime moi moi ngay"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T05:28:55.898917300+00:00",
-  "sha256": "1b5f3a785aa0a26e43148fb91b62e2f7bdcebff73f0bfecdecef88d3c7b622ed",
-  "version": "1.0.15"
+    "bundleFile":  "lumiflix-web-v1.0.16.zip",
+    "bundleSizeBytes":  1158539,
+    "changelog":  [
+                      "Cat gon dai anh poster bi tran o mep duoi AuthPage / ProfileGate"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T05:31:03.4790446Z",
+    "sha256":  "6a3ee1e564349579b99eac9cf012d96d4efaecd0bb66c096cd0d05a511f3d58b",
+    "version":  "1.0.16"
 }
