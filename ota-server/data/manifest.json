@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.25.zip",
-    "bundleSizeBytes":  1162853,
-    "changelog":  [
-                      "Sua loi tieu de goc trai trinh phat phim bi hien \u0027Full\u0027 cho 161 phim le"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T06:23:09.5895368Z",
-    "sha256":  "43f965e3eb6c986300b30fc2ad482ac6dbd30bd88dab5fe7ad31652d1c047a4b",
-    "version":  "1.0.25"
+  "bundleFile": "lumiflix-web-v1.0.26.zip",
+  "bundleSizeBytes": 1153858,
+  "changelog": [
+    "Them hieu ung den nhay xanh-do 2 ben man hinh"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T06:32:04.299947600+00:00",
+  "sha256": "731a08fef500549845f0ae71cf90f7e75a8273dbb34dfef45c628558d11ba8f8",
+  "version": "1.0.26"
 }

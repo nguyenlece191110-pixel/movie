@@ -38,6 +38,15 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
       {/* Hero Section with scoped animated poster marquee */}
       <section className="relative min-h-[min(86vh,780px)] w-full overflow-hidden flex flex-col">
         <PosterMarqueeBackdrop />
+        {/* Alternating Red/Blue PD Side Lights */}
+        <div
+          aria-hidden="true"
+          className="pd-light-left pointer-events-none fixed inset-y-0 left-0 w-[120px] min-[621px]:w-[220px] z-[5]"
+        />
+        <div
+          aria-hidden="true"
+          className="pd-light-right pointer-events-none fixed inset-y-0 right-0 w-[120px] min-[621px]:w-[220px] z-[5]"
+        />
 
         {/* Top Landing Header */}
         <header className="relative z-10 flex items-center justify-between px-[24px] min-[621px]:px-[56px] py-[22px]">

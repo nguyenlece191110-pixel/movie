@@ -343,6 +343,35 @@
   background-size: 180px 180px;
 }
 
+@keyframes pd-strobe-red {
+  0%, 10% { opacity: 1; }
+  14%, 20% { opacity: 0.12; }
+  24%, 36% { opacity: 0.95; }
+  42%, 100% { opacity: 0.08; }
+}
+
+@keyframes pd-strobe-blue {
+  0%, 48% { opacity: 0.08; }
+  52%, 62% { opacity: 1; }
+  66%, 72% { opacity: 0.12; }
+  76%, 88% { opacity: 0.95; }
+  94%, 100% { opacity: 0.08; }
+}
+
+.pd-light-left {
+  background: radial-gradient(ellipse at 0% 50%, rgba(239, 18, 34, 0.72) 0%, rgba(229, 9, 20, 0.26) 42%, transparent 75%);
+  box-shadow: inset 4px 0 28px rgba(255, 36, 48, 0.65);
+  animation: pd-strobe-red 1.15s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.pd-light-right {
+  background: radial-gradient(ellipse at 100% 50%, rgba(0, 122, 255, 0.75) 0%, rgba(20, 160, 255, 0.28) 42%, transparent 75%);
+  box-shadow: inset -4px 0 28px rgba(38, 148, 255, 0.65);
+  animation: pd-strobe-blue 1.15s ease-in-out infinite;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
