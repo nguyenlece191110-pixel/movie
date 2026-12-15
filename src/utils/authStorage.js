@@ -798,6 +798,49 @@ export async function changeUserPassword({
 }
 
 /**
+ * Reset password for an existing account stored on this device.
+ */
+export async function resetLocalPassword({ email, newPassword, confirmPassword }) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!validateEmail(cleanEmail)) {
+    return { ok: false, error: 'Vui lòng nhập địa chỉ email hợp lệ.' };
+  }
+
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const idx = Array.isArray(accounts)
+    ? accounts.findIndex((acc) => acc.email === cleanEmail)
+    : -1;
+
+  if (idx < 0) {
+    return { ok: false, error: 'Không tìm thấy tài khoản với email này trên thiết bị.' };
+  }
+
+  const strength = evaluatePasswordStrength(newPassword || '');
+  if (!strength.isValid) {
+    return {
+      ok: false,
+      error: 'Mật khẩu mới phải từ 8 ký tự, gồm chữ hoa, chữ thường và số.',
+    };
+  }
+  if (newPassword !== confirmPassword) {
+    return { ok: false, error: 'Mật khẩu nhập lại không khớp.' };
+  }
+
+  const newSalt = generateSaltHex(16);
+  const newHash = await hashPassword(newPassword, newSalt);
+  accounts[idx] = {
+    ...accounts[idx],
+    salt: newSalt,
+    passwordHash: newHash,
+  };
+  delete accounts[idx].password;
+  writeJson(ACCOUNTS_KEY, accounts);
+  clearLoginFailures(cleanEmail);
+
+  return { ok: true, email: cleanEmail };
+}
+
+/**
  * Validate and activate a LUMIFLIX License Key (e.g. LUMI-PRO-2026, LUMI-VIP-8888).
  */
 export function activateLicenseKey({ email, key }) {

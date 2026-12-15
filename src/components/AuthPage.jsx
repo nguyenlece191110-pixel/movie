@@ -8,12 +8,13 @@ import {
   getSavedProfiles,
   loginAccount,
   registerAccount,
+  resetLocalPassword,
   saveLastEmail,
   storeBrowserCredential,
 } from '../utils/authStorage';
 
 export default function AuthPage({
-  initialMode = 'login', // 'login' | 'register'
+  initialMode = 'login', // 'login' | 'register' | 'forgot'
   initialEmail = '',
   onSuccess,
   onBackToLanding,
@@ -27,6 +28,7 @@ export default function AuthPage({
   const [rememberMe, setRememberMe] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
   const savedProfiles = useMemo(() => getSavedProfiles(), [mode]);
@@ -43,6 +45,7 @@ export default function AuthPage({
   const switchMode = (nextMode) => {
     setMode(nextMode);
     setErrorMsg('');
+    setSuccessMsg('');
     setPassword('');
     setConfirmPassword('');
     if (nextMode === 'login' && !email) {
@@ -55,9 +58,28 @@ export default function AuthPage({
     e.preventDefault();
     if (isSubmitting) return;
     setErrorMsg('');
+    setSuccessMsg('');
     setIsSubmitting(true);
 
     try {
+      if (mode === 'forgot') {
+        const res = await resetLocalPassword({
+          email,
+          newPassword: password,
+          confirmPassword,
+        });
+        if (!res.ok) {
+          setErrorMsg(res.error);
+          return;
+        }
+        saveLastEmail(res.email);
+        setPassword('');
+        setConfirmPassword('');
+        setMode('login');
+        setSuccessMsg('Đã đặt lại mật khẩu thành công! Vui lòng đăng nhập bằng mật khẩu mới.');
+        return;
+      }
+
       if (mode === 'register') {
         const res = await registerAccount({ name, email, password, confirmPassword });
         if (!res.ok) {
@@ -95,6 +117,7 @@ export default function AuthPage({
   };
 
   const isRegister = mode === 'register';
+  const isForgot = mode === 'forgot';
 
   const inputClass =
     'w-full h-[52px] px-[16px] rounded-[4px] border border-white/28 bg-[rgba(22,22,22,0.82)] text-[15px] text-white placeholder:text-white/50 focus:outline-none focus:border-white focus:bg-[rgba(28,28,28,0.92)] transition-colors';
@@ -127,7 +150,7 @@ export default function AuthPage({
       <main className="relative z-10 flex-1 flex items-center justify-center px-[16px] pt-[8px] pb-[64px]">
         <div className="w-full max-w-[450px] rounded-[4px] bg-[rgba(0,0,0,0.78)] backdrop-blur-sm px-[28px] py-[36px] sm:px-[60px] sm:py-[48px] shadow-[0_24px_64px_rgba(0,0,0,0.8)]">
           <h1 className="text-[32px] font-bold tracking-[-0.015em] leading-[1.2] text-white m-0 mb-[24px]">
-            {isRegister ? 'Đăng ký' : 'Đăng nhập'}
+            {isRegister ? 'Đăng ký' : isForgot ? 'Quên mật khẩu' : 'Đăng nhập'}
           </h1>
 
           {/* Saved profiles quick-pick (Sign In only) */}
@@ -213,15 +236,15 @@ export default function AuthPage({
                 id="auth-password"
                 name="password"
                 type={showPassword ? 'text' : 'password'}
-                autoComplete={isRegister ? 'new-password' : 'current-password'}
+                autoComplete={isRegister || isForgot ? 'new-password' : 'current-password'}
                 autoFocus={!isRegister && Boolean(email)}
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
                   setErrorMsg('');
                 }}
-                placeholder={isRegister ? 'Mật khẩu (≥ 8 ký tự, hoa, thường, số)' : 'Mật khẩu'}
-                aria-label="Mật khẩu"
+                placeholder={isRegister || isForgot ? 'Mật khẩu mới (≥ 8 ký tự, hoa, thường, số)' : 'Mật khẩu'}
+                aria-label={isForgot ? 'Mật khẩu mới' : 'Mật khẩu'}
                 className={`${inputClass} pr-[44px]`}
               />
               <button
@@ -244,7 +267,7 @@ export default function AuthPage({
               </button>
             </div>
 
-            {isRegister && password.length > 0 && (
+            {(isRegister || isForgot) && password.length > 0 && (
               <div className="space-y-[6px] -mt-[4px]">
                 <div className="grid grid-cols-4 gap-[4px]">
                   {[1, 2, 3, 4].map((bar) => (
@@ -277,7 +300,7 @@ export default function AuthPage({
               </div>
             )}
 
-            {isRegister && (
+            {(isRegister || isForgot) && (
               <div>
                 <input
                   id="auth-confirm-password"
@@ -289,10 +312,19 @@ export default function AuthPage({
                     setConfirmPassword(e.target.value);
                     setErrorMsg('');
                   }}
-                  placeholder="Nhập lại mật khẩu"
-                  aria-label="Nhập lại mật khẩu"
+                  placeholder={isForgot ? 'Nhập lại mật khẩu mới' : 'Nhập lại mật khẩu'}
+                  aria-label={isForgot ? 'Nhập lại mật khẩu mới' : 'Nhập lại mật khẩu'}
                   className={inputClass}
                 />
+              </div>
+            )}
+
+            {successMsg && (
+              <div
+                role="status"
+                className="px-[14px] py-[10px] rounded-[4px] bg-emerald-500/18 border border-emerald-400/50 text-[13px] text-emerald-200 leading-[1.4]"
+              >
+                {successMsg}
               </div>
             )}
 
@@ -314,27 +346,43 @@ export default function AuthPage({
                 ? 'Đang xử lý...'
                 : isRegister
                   ? 'Đăng ký'
-                  : 'Đăng nhập'}
+                  : isForgot
+                    ? 'Đặt lại mật khẩu'
+                    : 'Đăng nhập'}
             </button>
 
             <div className="flex items-center justify-between pt-[2px]">
-              <label className="flex items-center gap-[8px] text-[13.5px] text-white/80 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="accent-white w-[15px] h-[15px] cursor-pointer"
-                />
-                Ghi nhớ tôi
-              </label>
+              {!isForgot ? (
+                <label className="flex items-center gap-[8px] text-[13.5px] text-white/80 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="accent-white w-[15px] h-[15px] cursor-pointer"
+                  />
+                  Ghi nhớ tôi
+                </label>
+              ) : (
+                <span />
+              )}
 
-              {!isRegister && (
+              {!isRegister && !isForgot && (
                 <button
                   type="button"
-                  onClick={() => switchMode('register')}
-                  className="bg-transparent border-0 p-0 text-[13px] text-white/60 hover:text-white hover:underline cursor-pointer"
+                  onClick={() => switchMode('forgot')}
+                  className="bg-transparent border-0 p-0 text-[13px] text-white/75 hover:text-white hover:underline cursor-pointer"
                 >
-                  Cần trợ giúp?
+                  Quên mật khẩu?
+                </button>
+              )}
+
+              {isForgot && (
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                  className="bg-transparent border-0 p-0 text-[13px] text-white/75 hover:text-white hover:underline cursor-pointer"
+                >
+                  ← Quay lại đăng nhập
                 </button>
               )}
             </div>
