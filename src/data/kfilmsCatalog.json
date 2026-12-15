@@ -99075,5 +99075,47 @@
         "posterUrl": "https://phimimg.com/upload/vod/20230922-1/8e7ee122a3ca993f858a005ab9b8211d.jpg"
       }
     ]
+  },
+  {
+    "id": "kf-064026ce25db",
+    "category": "films",
+    "genre": "romance",
+    "genreLabel": "Tình cảm",
+    "country": "vietnam",
+    "seriesName": "Mai",
+    "episodeTitle": "Mai",
+    "tagline": "2024 · Tình cảm · Đạo diễn Trấn Thành",
+    "rating": "8.2",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "18+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "MAI xoay quanh câu chuyện về cuộc đời của một người phụ nữ cùng tên với bộ phim. Trên First-look Poster, Phương Anh Đào tạo ấn tượng mạnh với cái nhìn tĩnh lặng, xuyên thấu, đặc biệt, trên bờ môi nữ diễn viên là hình ảnh cô đang nằm nghiêng trên mặt nước. Được phủ một màn sương mờ ảo, poster đậm chất nghệ thuật của Mai gây tò mò với lời tựa: “Quá khứ chưa ngủ yên, ngày mai liệu sẽ đến?”.",
+    "cast": [
+      "Phương Anh Đào",
+      "Tuấn Trần",
+      "Trấn Thành",
+      "Hồng Đào",
+      "Uyển Ân",
+      "Ngọc Giàu"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240423-1/7b281d88350fd638d84dc9abb5b6b0a6.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240423-1/afb71c134b82ad08f21b8d9127c70fc6.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240517%2FkHTjz9g4%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "bd19b6f12f41f18e08a8e94ef7c18c42ff4486ab",
+        "title": "Mai",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240517%2FkHTjz9g4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240423-1/7b281d88350fd638d84dc9abb5b6b0a6.jpg"
+      }
+    ]
   }
 ]

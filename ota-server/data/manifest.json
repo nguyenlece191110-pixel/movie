@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.30.zip",
-    "bundleSizeBytes":  1174158,
+    "bundleFile":  "lumiflix-web-v1.0.31.zip",
+    "bundleSizeBytes":  1174601,
     "changelog":  [
-                      "Them phim dao dien Tran Thanh: Bo Gia (2021, FHD) va Nha Ba Nu (2023, HD)"
+                      "Them phim Mai (2024, FHD) cua dao dien Tran Thanh"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T17:18:16.6569802Z",
-    "sha256":  "c22c88cdfc0f140db4b0e6936409d5382b5e738b947ce2a80c050176b3f33bfc",
-    "version":  "1.0.30"
+    "releasedAt":  "2026-12-15T17:20:40.5940715Z",
+    "sha256":  "3a50c2b0d9f49802447dd93834dba8b2668d272f6ae3fa725b087c54e0a02d80",
+    "version":  "1.0.31"
 }
