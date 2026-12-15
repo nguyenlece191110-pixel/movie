@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.22.zip",
-    "bundleSizeBytes":  1161505,
+    "bundleFile":  "lumiflix-web-v1.0.23.zip",
+    "bundleSizeBytes":  1161551,
     "changelog":  [
-                      "Tang toc nhan dien banner QC tu dong (450ms -\u003e 140ms, bat tuc thi)"
+                      "Chuyen dai che banner QC sang lam mo Gaussian blur trong suot 22.5% che kin ca 2 dong"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T06:04:02.9535427Z",
-    "sha256":  "aa6a6d4aed11801a04394003a1004f11f916ec2faa2a58bccbbc12e33c611798",
-    "version":  "1.0.22"
+    "releasedAt":  "2026-12-15T06:08:38.6337887Z",
+    "sha256":  "c1684095170bb25fdefd89f9b706cdd1e85986c09ab7068afd3ced2fe6d1dd9e",
+    "version":  "1.0.23"
 }

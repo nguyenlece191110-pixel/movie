@@ -26,8 +26,8 @@ function detectTopBannerText(video, canvas) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return false;
 
-  // Sample only top 18% band where sponsor text appears
-  ctx.drawImage(video, 0, 0, vw, Math.round(vh * 0.18), 0, 0, cw, ch);
+  // Sample top 22% band where 2-line sponsor text appears
+  ctx.drawImage(video, 0, 0, vw, Math.round(vh * 0.22), 0, 0, cw, ch);
   const { data } = ctx.getImageData(0, 0, cw, ch);
 
   const xStart = Math.floor(cw * 0.06);
@@ -811,25 +811,31 @@ export default function TheaterPlayer({
       </div>
 
       {/* Netflix-style Bottom Controls HUD (for HTML5 / HLS video) */}
-      {/* Full-coverage frosted banner-mask overlay (auto or manual) */}
+      {/* Full-coverage pure Gaussian blur mask (no solid black bar) */}
       {!isIframe && effectiveTopMask && (
         <div
           aria-hidden="true"
           style={{
-            background:
-              'linear-gradient(180deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
+            background: 'rgba(0, 0, 0, 0.12)',
+            backdropFilter: 'blur(26px) saturate(1.15)',
+            WebkitBackdropFilter: 'blur(26px) saturate(1.15)',
+            maskImage: 'linear-gradient(180deg, #000 0%, #000 84%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 84%, transparent 100%)',
           }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-100"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[22.5%] z-[8] transition-opacity duration-100"
         />
       )}
       {!isIframe && effectiveBottomMask && (
         <div
           aria-hidden="true"
           style={{
-            background:
-              'linear-gradient(0deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
+            background: 'rgba(0, 0, 0, 0.12)',
+            backdropFilter: 'blur(26px) saturate(1.15)',
+            WebkitBackdropFilter: 'blur(26px) saturate(1.15)',
+            maskImage: 'linear-gradient(0deg, #000 0%, #000 84%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(0deg, #000 0%, #000 84%, transparent 100%)',
           }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[22.5%] z-[8] transition-opacity duration-100"
         />
       )}
 
