@@ -137,21 +137,25 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             type="button"
             onClick={() => scrollRail(-1)}
             aria-label="Cuộn sang trái"
-            className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-20 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+            className="flex absolute left-[2px] sm:left-[-32px] top-1/2 -translate-y-1/2 z-30 w-[26px] h-[52px] rounded-full border border-white/15 bg-black/75 hover:bg-black/95 hover:border-white/40 backdrop-blur-md text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl opacity-0 group-hover/rail:opacity-100 focus:opacity-100"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
 
-          {/* Horizontal Top 10 cards */}
+          {/* Horizontal Top 10 cards with tall thin-outlined SVG numerals tucked behind left edge */}
           <div
             ref={railRef}
-            className="scrollbar-dark flex items-end gap-[22px] sm:gap-[32px] overflow-x-auto pl-[18px] sm:pl-[26px] pr-[16px] pt-[14px] pb-[20px] snap-x snap-mandatory"
+            className="scrollbar-dark flex items-center gap-[10px] sm:gap-[16px] overflow-x-auto pl-0 pr-[16px] pt-[6px] pb-[10px] snap-x snap-mandatory"
           >
             {trendingMovies.map((movie, idx) => {
               const title = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
               const rank = idx + 1;
+              const showNewTag = Number(movie.year) >= 2025;
+              const isDouble = rank >= 10;
+              const svgViewBox = isDouble ? '0 0 184 200' : rank === 1 ? '0 0 86 200' : '0 0 124 200';
+              const svgWidthClass = isDouble ? 'w-[144px] sm:w-[166px]' : rank === 1 ? 'w-[68px] sm:w-[78px]' : 'w-[98px] sm:w-[114px]';
 
               return (
                 <button
@@ -159,32 +163,46 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
                   type="button"
                   onClick={() => setSelectedTrending(movie)}
                   aria-label={`Hạng ${rank}: ${title}`}
-                  className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer text-left transition-transform duration-300 ease-cinema hover:scale-[1.06] hover:z-10"
+                  className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-stretch transition-transform duration-200 ease-cinema hover:scale-[1.03] hover:z-20"
                 >
-                  <div className="relative w-[150px] sm:w-[176px] aspect-[2/3] rounded-[8px] overflow-hidden bg-[#141414] shadow-[0_14px_34px_rgba(0,0,0,0.8)] border border-white/10 group-hover:border-white/30 transition-colors">
+                  <svg
+                    aria-hidden="true"
+                    viewBox={svgViewBox}
+                    preserveAspectRatio="xMaxYMid meet"
+                    className={`select-none pointer-events-none h-[172px] sm:h-[198px] ${svgWidthClass} shrink-0 mr-[-18px] sm:mr-[-22px] z-0 overflow-visible`}
+                  >
+                    <text
+                      x={isDouble ? '181' : rank === 1 ? '83' : '121'}
+                      y="196"
+                      textAnchor="end"
+                      fill="#000000"
+                      stroke="rgba(145, 145, 152, 0.65)"
+                      strokeWidth="2.4"
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                      fontFamily='"Helvetica Neue", Arial, sans-serif'
+                      fontWeight="700"
+                      fontSize={isDouble ? '254' : '270'}
+                      letterSpacing={isDouble ? '-16' : '-6'}
+                    >
+                      {rank}
+                    </text>
+                  </svg>
+
+                  <div className="relative z-10 w-[115px] sm:w-[132px] h-[172px] sm:h-[198px] rounded-[8px] overflow-hidden bg-[#141414] shadow-[0_14px_32px_rgba(0,0,0,0.85)] border border-white/10 group-hover:border-white/40 transition-colors">
                     <img
                       src={movie.posterUrl}
                       alt={title}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
-                    />
+                    {showNewTag && (
+                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap px-[8px] py-[2px] rounded-t-[3px] bg-[#e50914] text-white text-[9.5px] font-bold tracking-[0.01em] shadow">
+                        Mới thêm
+                      </span>
+                    )}
                   </div>
-
-                  {/* Iconic Netflix hollow stroke rank number */}
-                  <span
-                    aria-hidden="true"
-                    className={`netflix-rank-num absolute bottom-[6px] z-10 pointer-events-none ${
-                      rank === 10
-                        ? 'left-[-34px] sm:left-[-42px] text-[82px] sm:text-[98px] tracking-[-0.08em]'
-                        : 'left-[-20px] sm:left-[-26px] text-[92px] sm:text-[108px]'
-                    }`}
-                  >
-                    {rank}
-                  </span>
                 </button>
               );
             })}
@@ -195,9 +213,9 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             type="button"
             onClick={() => scrollRail(1)}
             aria-label="Cuộn sang phải"
-            className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-20 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+            className="flex absolute right-[2px] sm:right-[-32px] top-1/2 -translate-y-1/2 z-30 w-[26px] h-[52px] rounded-full border border-white/15 bg-black/75 hover:bg-black/95 hover:border-white/40 backdrop-blur-md text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl opacity-0 group-hover/rail:opacity-100 focus:opacity-100"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
