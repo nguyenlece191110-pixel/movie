@@ -1,5 +1,6 @@
 mod auth;
 mod billing;
+mod playlist;
 
 use auth::AuthState;
 use axum::{
@@ -238,9 +239,15 @@ pub fn build_router(state: AppState) -> Router {
     let admin_token_import = state.admin_token.clone();
     let admin_token_approve = state.admin_token.clone();
     let admin_token_list = state.admin_token.clone();
+    let admin_token_m3u = state.admin_token.clone();
+    let data_dir_m3u = state.data_dir.clone();
 
     let auth_router = Router::new()
         .route("/admin", get(billing::admin_page))
+        .route(
+            "/api/v1/playlist.m3u",
+            get(move |st, q| playlist::get_playlist_m3u(st, q, admin_token_m3u.clone(), data_dir_m3u.clone())),
+        )
         .route("/api/v1/auth/register", post(auth::register))
         .route("/api/v1/auth/login", post(auth::login))
         .route("/api/v1/auth/sync", post(auth::sync_account))

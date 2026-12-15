@@ -1005,6 +1005,39 @@ export default function AccountSettingsModal({
                   >
                     Lưu toàn bộ hồ sơ
                   </button>
+
+                  {/* iOS VLC / SenPlayer M3U Playlist Box */}
+                  {userProfile?.playlistToken && (
+                    <div className="mt-[8px] border border-white/10 bg-[#14151c] rounded-[8px] p-[14px] space-y-[8px]">
+                      <div className="flex items-center justify-between gap-[8px]">
+                        <div>
+                          <div className="text-[13px] font-semibold text-white">
+                            Xem trên iPhone / iPad (VLC · SenPlayer · Infuse)
+                          </div>
+                          <div className="text-[12px] text-[#9a9aa5]">
+                            Dán link Playlist .m3u này vào app VLC trên iOS để xem toàn bộ kho phim không cần cài .ipa.
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const url = `https://lumiflix-rust-api.onrender.com/api/v1/playlist.m3u?email=${encodeURIComponent(
+                              userProfile.email || ''
+                            )}&token=${encodeURIComponent(userProfile.playlistToken)}`;
+                            try {
+                              await navigator.clipboard.writeText(url);
+                              setFeedback({ type: 'success', text: 'Đã copy link Playlist .m3u cho iOS (VLC/SenPlayer).' });
+                            } catch {
+                              setFeedback({ type: 'error', text: url });
+                            }
+                          }}
+                          className="shrink-0 h-[32px] px-[12px] rounded-[6px] border border-white/15 bg-white/[0.08] hover:bg-white/[0.16] text-[12px] font-semibold text-white cursor-pointer"
+                        >
+                          Copy link .m3u
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </form>
               )}
 

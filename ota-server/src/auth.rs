@@ -56,6 +56,7 @@ pub struct PublicUser {
     pub bandwidth_used_gb: f64,
     pub registered_devices: Vec<RegisteredDevice>,
     pub current_hwid: String,
+    pub playlist_token: String,
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -265,6 +266,7 @@ fn initial_from_name(name: &str) -> String {
 }
 
 fn to_public(acc: &StoredAccount, current_hwid: String) -> PublicUser {
+    let playlist_token = crate::playlist::compute_playlist_token(&acc.email, &acc.salt);
     PublicUser {
         id: acc.id.clone(),
         name: acc.name.clone(),
@@ -276,6 +278,7 @@ fn to_public(acc: &StoredAccount, current_hwid: String) -> PublicUser {
         bandwidth_used_gb: acc.bandwidth_used_gb,
         registered_devices: acc.registered_devices.clone(),
         current_hwid,
+        playlist_token,
     }
 }
 

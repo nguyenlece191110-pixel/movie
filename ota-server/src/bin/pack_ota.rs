@@ -30,6 +30,11 @@ fn main() {
     let bundles_dir = data_dir.join("bundles");
     fs::create_dir_all(&bundles_dir).expect("create bundles dir");
 
+    let catalog_src = PathBuf::from("../src/data/kfilmsCatalog.json");
+    if catalog_src.exists() {
+        let _ = fs::copy(&catalog_src, data_dir.join("catalog.json"));
+    }
+
     let bundle_file = format!("lumiflix-web-v{}.zip", version);
     let bundle_path = bundles_dir.join(&bundle_file);
 
