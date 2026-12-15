@@ -34,17 +34,17 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
       {/* Netflix-style top search bar */}
       <div className="w-full max-w-[1040px] mx-auto px-[20px] min-[621px]:px-[40px] pt-[36px] min-[621px]:pt-[56px] pb-[20px]">
         <div className="flex items-center gap-[14px]">
-          <div className="flex-1 flex items-center gap-[14px] h-[54px] px-[18px] rounded-[4px] bg-[#141414]/95 border border-white/25 focus-within:border-white transition-colors shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
+          <div className="flex-1 flex items-center gap-[14px] h-[52px] px-[20px] rounded-full bg-[#1b1b1e]/95 border border-white/35 focus-within:border-white/65 transition-colors shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
             <svg
-              width="21"
-              height="21"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.1"
+              strokeWidth="2.3"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-white/75 shrink-0"
+              className="text-white/95 shrink-0"
               aria-hidden="true"
             >
               <circle cx="11" cy="11" r="7" />
@@ -55,9 +55,9 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
               type="text"
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
-              placeholder="Tên phim, series, thể loại..."
-              aria-label="Tìm kiếm phim, series hoặc thể loại"
-              className="flex-1 min-w-0 bg-transparent border-0 text-[16px] text-white placeholder:text-white/45 focus:outline-none"
+              placeholder="Tên phim, diễn viên, thể loại"
+              aria-label="Tìm kiếm phim, diễn viên hoặc thể loại"
+              className="flex-1 min-w-0 bg-transparent border-0 text-[16px] text-white caret-white placeholder:text-white/45 focus:outline-none"
             />
             {hasQuery && (
               <button
