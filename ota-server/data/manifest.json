@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.17.zip",
-  "bundleSizeBytes": 1150668,
-  "changelog": [
-    "Ho tro iOS PWA (Them vao Man hinh chinh) phuc vu truc tiep tu Rust server"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T05:39:53.976988300+00:00",
-  "sha256": "3c3e1426210d9c97f226151abd9005317a05ef36012a1e1e0aa3a3695420198b",
-  "version": "1.0.17"
+    "bundleFile":  "lumiflix-web-v1.0.18.zip",
+    "bundleSizeBytes":  1160396,
+    "changelog":  [
+                      "Them nut Bo qua gioi thieu (Skip Intro) giong Netflix trong trinh phat phim"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T05:41:39.5052797Z",
+    "sha256":  "35034b26c68c02aa4eb2a312506d956f7aaaaa3ab8023d7d7d19afa9a6d717f9",
+    "version":  "1.0.18"
 }
