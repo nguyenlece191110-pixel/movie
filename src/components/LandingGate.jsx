@@ -204,13 +204,135 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
         </div>
       </section>
 
+      {/* Netflix "Thêm lý do để tham gia" 4-card section */}
+      <section
+        aria-label="Thêm lý do để tham gia"
+        className="relative z-10 w-full max-w-[1280px] mx-auto px-[24px] min-[621px]:px-[56px] pb-[64px]"
+      >
+        <h2 className="text-[22px] min-[621px]:text-[26px] font-bold tracking-[-0.015em] text-white m-0 mb-[18px]">
+          Thêm lý do để tham gia
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+          {[
+            {
+              title: 'Thưởng thức trên TV của bạn',
+              desc: 'Xem trên TV thông minh, Playstation, Xbox, Chromecast, Apple TV, đầu phát Blu-ray và nhiều thiết bị khác.',
+              icon: (
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nf-tv-screen" x1="10" y1="14" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#1e1b4b" />
+                      <stop offset="48%" stopColor="#a21caf" />
+                      <stop offset="100%" stopColor="#e50914" />
+                    </linearGradient>
+                    <linearGradient id="nf-tv-frame" x1="6" y1="12" x2="58" y2="46" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#c084fc" />
+                      <stop offset="100%" stopColor="#f43f5e" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="8" y="14" width="48" height="30" rx="4" fill="url(#nf-tv-screen)" stroke="url(#nf-tv-frame)" strokeWidth="2.4" />
+                  <path d="M24 44h16l4 6H20l4-6z" fill="url(#nf-tv-frame)" opacity="0.85" />
+                  <rect x="20" y="50" width="24" height="3" rx="1.5" fill="#f472b6" opacity="0.8" />
+                </svg>
+              ),
+            },
+            {
+              title: 'Tải xuống nội dung để xem ngoại tuyến',
+              desc: 'Lưu lại những nội dung yêu thích một cách dễ dàng và luôn có thứ để xem.',
+              icon: (
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nf-dl-bg" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#f9a8d4" />
+                      <stop offset="45%" stopColor="#e879f9" />
+                      <stop offset="100%" stopColor="#9333ea" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="22" fill="url(#nf-dl-bg)" />
+                  <circle cx="32" cy="32" r="22" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
+                  <path d="M32 20v18m0 0-8-8m8 8 8-8" stroke="#3b0764" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M21 44h22" stroke="#3b0764" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
+                </svg>
+              ),
+            },
+            {
+              title: 'Xem ở mọi nơi',
+              desc: 'Phát trực tuyến không giới hạn phim và series trên điện thoại, máy tính bảng, máy tính xách tay và TV.',
+              icon: (
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nf-scope" x1="14" y1="50" x2="50" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#e50914" />
+                      <stop offset="55%" stopColor="#ec4899" />
+                      <stop offset="100%" stopColor="#f5d0fe" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 42l22-22 10 10-22 22a4 4 0 0 1-5.6 0l-4.4-4.4a4 4 0 0 1 0-5.6z" fill="url(#nf-scope)" />
+                  <ellipse cx="43" cy="25" rx="7.5" ry="5" transform="rotate(45 43 25)" fill="#fdf4ff" stroke="#c026d3" strokeWidth="2" />
+                  <path d="M19 19l1.2 2.8L23 23l-2.8 1.2L19 27l-1.2-2.8L15 23l2.8-1.2L19 19z" fill="#fb7185" />
+                  <circle cx="48" cy="46" r="2.2" fill="#e11d48" />
+                  <circle cx="14" cy="28" r="1.4" fill="#f9a8d4" />
+                </svg>
+              ),
+            },
+            {
+              title: 'Tạo hồ sơ cho trẻ em',
+              desc: 'Đưa các em vào những cuộc phiêu lưu với nhân vật được yêu thích trong một không gian riêng. Tính năng này đi kèm miễn phí với tư cách thành viên của bạn.',
+              icon: (
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="nf-kid-1" x1="10" y1="14" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#fbcfe8" />
+                      <stop offset="100%" stopColor="#f472b6" />
+                    </linearGradient>
+                    <linearGradient id="nf-kid-2" x1="26" y1="26" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#f43f5e" />
+                      <stop offset="100%" stopColor="#9333ea" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="10" y="16" width="28" height="28" rx="6" fill="url(#nf-kid-1)" />
+                  <circle cx="19" cy="27" r="2" fill="#831843" />
+                  <circle cx="29" cy="27" r="2" fill="#831843" />
+                  <path d="M19 33c2.5 3 7.5 3 10 0" stroke="#831843" strokeWidth="2.2" strokeLinecap="round" />
+                  <rect x="26" y="26" width="28" height="28" rx="6" fill="url(#nf-kid-2)" stroke="#1a1228" strokeWidth="2" />
+                  <circle cx="35" cy="38" r="2" fill="#fff1f2" />
+                  <circle cx="45" cy="38" r="2" fill="#fff1f2" />
+                  <path d="M35 44c2.8 3.2 7.2 3.2 10 0" stroke="#fff1f2" strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
+              ),
+            },
+          ].map((card) => (
+            <div
+              key={card.title}
+              style={{
+                background: 'linear-gradient(149deg, #192247 0%, #210e17 96.86%)',
+              }}
+              className="rounded-[16px] p-[24px] pb-[20px] min-h-[256px] flex flex-col justify-between gap-[16px] border border-white/6 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+            >
+              <div>
+                <h3 className="text-[20px] min-[621px]:text-[22px] font-bold leading-[1.25] tracking-[-0.01em] text-white m-0 mb-[12px]">
+                  {card.title}
+                </h3>
+                <p className="text-[14.5px] leading-[1.45] text-white/70 m-0">
+                  {card.desc}
+                </p>
+              </div>
+              <div className="flex justify-end items-end">
+                {card.icon}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Netflix-style FAQ Accordion */}
       <FAQSection id="faq" />
 
       {/* Bottom Repeat Email CTA */}
       <section className="relative z-10 w-full max-w-[680px] mx-auto px-[24px] pb-[64px] text-center">
-        <p className="text-[15px] min-[621px]:text-[16px] text-white/85 m-0 mb-[16px]">
-          Sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt tài khoản.
+        <p className="text-[15px] min-[621px]:text-[16px] text-white/90 m-0 mb-[16px]">
+          Bạn đã sẵn sàng xem chưa? Nhập email để tạo hoặc kích hoạt lại tư cách thành viên của bạn.
         </p>
         <form
           onSubmit={handleGetStarted}
