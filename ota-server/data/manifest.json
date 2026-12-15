@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.2.zip",
-  "bundleSizeBytes": 1200897,
-  "changelog": [
-    "Hien thi thong bao Can cap nhat ngay khi mo app"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T04:35:07.753778300+00:00",
-  "sha256": "715ef73016840e1d02aa7a77e41eb9ca5f6e7d10beaa5a3ddc90e7b8698c7edb",
-  "version": "1.0.2"
+    "bundleFile":  "lumiflix-web-v1.0.3.zip",
+    "bundleSizeBytes":  1242538,
+    "changelog":  [
+                      "Them 35 phim Viet Nam moi (nang tong so phim Viet Nam len 60)"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T04:37:20.6848591Z",
+    "sha256":  "eb43938247d1ddc4d15c9dae0cabd7ff49fdba0cf1df2a2cfd92692bb1935e0a",
+    "version":  "1.0.3"
 }
