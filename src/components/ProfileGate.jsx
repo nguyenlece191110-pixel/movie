@@ -114,9 +114,9 @@ function loadAccountProfiles(userAccount) {
   }
 
   const defaultName = userAccount?.name || 'Thành viên';
-  return [
+  const defaultProfile = [
     {
-      id: `profile-${Date.now()}`,
+      id: 'profile-primary',
       name: defaultName,
       initial: (defaultName[0] || 'L').toUpperCase(),
       gradient: 'crimson',
@@ -125,6 +125,8 @@ function loadAccountProfiles(userAccount) {
       isKids: false,
     },
   ];
+  saveAccountProfiles(userAccount, defaultProfile);
+  return defaultProfile;
 }
 
 function saveAccountProfiles(userAccount, profiles) {

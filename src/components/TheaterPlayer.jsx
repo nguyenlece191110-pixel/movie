@@ -208,15 +208,32 @@ export default function TheaterPlayer({
       video.play().catch(() => {});
     }
 
-    return () => {
+    const flushProgress = () => {
       if (video && parsed?.url) {
         saveProgress(parsed.url, video.currentTime, video.duration);
-        onProgressUpdateRef.current?.({
-          item,
-          currentTime: video.currentTime,
-          duration: video.duration,
-        });
+        if (video.currentTime > 1) {
+          onProgressUpdateRef.current?.({
+            item,
+            currentTime: video.currentTime,
+            duration: video.duration,
+          });
+        }
       }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) flushProgress();
+    };
+
+    video.addEventListener('pause', flushProgress);
+    window.addEventListener('pagehide', flushProgress);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      video.removeEventListener('pause', flushProgress);
+      window.removeEventListener('pagehide', flushProgress);
+      document.removeEventListener('visibilitychange', onVisibility);
+      flushProgress();
       if (hlsRef.current) {
         hlsRef.current.destroy();
         hlsRef.current = null;

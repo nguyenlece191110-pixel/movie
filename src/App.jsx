@@ -80,7 +80,7 @@ export default function App() {
       setWatchHistory([]);
       return;
     }
-    setWatchHistory(getWatchHistory(historyScopeKey));
+    setWatchHistory(getWatchHistory(historyScopeKey, MOVIES_CATALOG));
   }, [userAccount, historyScopeKey]);
 
   const selectedMovie = useMemo(() => {
