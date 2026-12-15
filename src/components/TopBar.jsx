@@ -12,6 +12,10 @@ export default function TopBar({
   searchQuery = '',
   onSearchQueryChange,
   searchResults = [],
+  searchHistory = [],
+  onSaveSearchHistory,
+  onRemoveSearchHistory,
+  onClearSearchHistory,
   onSelectSearchItem,
   onSelectMovie,
   userProfile,
@@ -197,6 +201,11 @@ export default function TopBar({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange?.(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && searchQuery.trim()) {
+                    onSaveSearchHistory?.(searchQuery.trim());
+                  }
+                }}
                 placeholder="Tên phim, diễn viên, thể loại"
                 aria-label="Tìm kiếm phim, diễn viên hoặc thể loại"
                 className="flex-1 min-w-0 bg-transparent border-0 text-[13.5px] text-white caret-white placeholder:text-white/45 focus:outline-none"
@@ -230,6 +239,56 @@ export default function TopBar({
             </div>
           )}
 
+          {/* Recent search history dropdown when expanded and input is empty */}
+          {searchExpanded && !searchQuery.trim() && searchHistory.length > 0 && (
+            <div className="scrollbar-dark absolute right-0 top-[calc(100%+10px)] w-[320px] max-h-[340px] overflow-y-auto rounded-[12px] bg-[#141417]/98 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-lg p-[8px] z-50">
+              <div className="flex items-center justify-between px-[8px] pt-[4px] pb-[6px]">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.04em] text-white/50">
+                  Tìm kiếm gần đây
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onClearSearchHistory?.()}
+                  className="bg-transparent border-0 p-0 text-[11.5px] text-white/50 hover:text-white cursor-pointer"
+                >
+                  Xóa tất cả
+                </button>
+              </div>
+              {searchHistory.map((term) => (
+                <div
+                  key={term}
+                  className="group flex items-center gap-[6px] rounded-[8px] hover:bg-white/10 transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSearchQueryChange?.(term);
+                      onSaveSearchHistory?.(term);
+                      searchInputRef.current?.focus();
+                    }}
+                    className="flex-1 min-w-0 flex items-center gap-[10px] px-[8px] py-[8px] bg-transparent border-0 text-left cursor-pointer text-[13.5px] text-white/90 hover:text-white"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/45 shrink-0" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span className="truncate">{term}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveSearchHistory?.(term)}
+                    aria-label={`Xóa "${term}"`}
+                    className="bg-transparent border-0 p-[8px] text-white/40 hover:text-white cursor-pointer opacity-70 group-hover:opacity-100 shrink-0"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Live dropdown results under expanded pill */}
           {showDropdown && (
             <div className="scrollbar-dark absolute right-0 top-[calc(100%+10px)] w-[360px] max-h-[420px] overflow-y-auto rounded-[12px] bg-[#141417]/98 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-lg p-[8px] z-50">
@@ -243,6 +302,7 @@ export default function TopBar({
                     key={item.id}
                     type="button"
                     onClick={() => {
+                      onSaveSearchHistory?.(searchQuery.trim() || item.title);
                       onSelectSearchItem?.(item);
                       onSearchQueryChange?.('');
                       setSearchExpanded(false);

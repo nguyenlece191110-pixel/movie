@@ -18,6 +18,12 @@ import {
   recordWatchProgress,
   removeWatchHistoryItem,
 } from './utils/watchHistory';
+import {
+  addSearchHistory,
+  clearSearchHistory,
+  loadSearchHistory,
+  removeSearchHistoryItem,
+} from './utils/searchHistory';
 
 const TheaterPlayer = lazy(() => import('./components/TheaterPlayer'));
 
@@ -73,6 +79,7 @@ export default function App() {
   }, []);
   const [remoteEpisodesMap, setRemoteEpisodesMap] = useState({});
   const [watchHistory, setWatchHistory] = useState([]);
+  const [searchHistory, setSearchHistory] = useState([]);
 
   const historyScopeKey = useMemo(() => {
     const emailPart = (userAccount?.email || userAccount?.name || 'default').toLowerCase();
@@ -83,10 +90,24 @@ export default function App() {
   useEffect(() => {
     if (!userAccount) {
       setWatchHistory([]);
+      setSearchHistory([]);
       return;
     }
     setWatchHistory(getWatchHistory(historyScopeKey, MOVIES_CATALOG));
+    setSearchHistory(loadSearchHistory(historyScopeKey));
   }, [userAccount, historyScopeKey]);
+
+  const handleSaveSearchHistory = (term) => {
+    setSearchHistory(addSearchHistory(term, historyScopeKey));
+  };
+
+  const handleRemoveSearchHistory = (term) => {
+    setSearchHistory(removeSearchHistoryItem(term, historyScopeKey));
+  };
+
+  const handleClearSearchHistory = () => {
+    setSearchHistory(clearSearchHistory(historyScopeKey));
+  };
 
   const selectedMovie = useMemo(() => {
     const base = MOVIES_CATALOG.find((m) => m.id === selectedMovieId) || MOVIES_CATALOG[0];
@@ -461,6 +482,10 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
         searchResults={searchResults}
+        searchHistory={searchHistory}
+        onSaveSearchHistory={handleSaveSearchHistory}
+        onRemoveSearchHistory={handleRemoveSearchHistory}
+        onClearSearchHistory={handleClearSearchHistory}
         onSelectSearchItem={(item) => {
           if (item.isCatalogMovie && item.movieRef) {
             handleSelectMovie(item.movieRef);
@@ -542,7 +567,12 @@ export default function App() {
         query={searchQuery}
         onQueryChange={setSearchQuery}
         results={searchResults}
+        searchHistory={searchHistory}
+        onSaveSearchHistory={handleSaveSearchHistory}
+        onRemoveSearchHistory={handleRemoveSearchHistory}
+        onClearSearchHistory={handleClearSearchHistory}
         onSelectItem={(item) => {
+          handleSaveSearchHistory(searchQuery.trim() || item.title);
           if (item.isCatalogMovie && item.movieRef) {
             handleSelectMovie(item.movieRef);
           }

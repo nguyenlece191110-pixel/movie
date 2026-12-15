@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.4.zip",
-    "bundleSizeBytes":  1243420,
+    "bundleFile":  "lumiflix-web-v1.0.5.zip",
+    "bundleSizeBytes":  1244386,
     "changelog":  [
-                      "Them Lam Giau Voi Ma 1 \u0026 2 (FHD), sua nguon phat va phan loai Tho Oi!! (2026)"
+                      "Luu lich su tim kiem theo tai khoan/ho so, ho tro tim lai va xoa nhanh"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T04:46:21.6232249Z",
-    "sha256":  "b84571178c815392f0f74b5ed1a9c3940fb8a26cc6e820216f06697a939df52d",
-    "version":  "1.0.4"
+    "releasedAt":  "2026-12-15T04:51:06.7680176Z",
+    "sha256":  "91ffdb95318eff3fc699e4d6238d7e57396caec1112a0942cfab102a1dad8550",
+    "version":  "1.0.5"
 }

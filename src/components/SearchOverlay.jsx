@@ -1,7 +1,18 @@
 import React, { useEffect, useRef } from 'react';
 import MovieAvatar from './MovieAvatar';
 
-export default function SearchOverlay({ isOpen, query, onQueryChange, results, onSelectItem, onClose }) {
+export default function SearchOverlay({
+  isOpen,
+  query,
+  onQueryChange,
+  results,
+  searchHistory = [],
+  onSaveSearchHistory,
+  onRemoveSearchHistory,
+  onClearSearchHistory,
+  onSelectItem,
+  onClose,
+}) {
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -55,6 +66,11 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
               type="text"
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && query.trim()) {
+                  onSaveSearchHistory?.(query.trim());
+                }
+              }}
               placeholder="Tên phim, diễn viên, thể loại"
               aria-label="Tìm kiếm phim, diễn viên hoặc thể loại"
               className="flex-1 min-w-0 bg-transparent border-0 text-[16px] text-white caret-white placeholder:text-white/45 focus:outline-none"
@@ -88,6 +104,54 @@ export default function SearchOverlay({ isOpen, query, onQueryChange, results, o
             </svg>
           </button>
         </div>
+
+        {/* Recent search chips when input is empty */}
+        {!hasQuery && searchHistory.length > 0 && (
+          <div className="mt-[18px]">
+            <div className="flex items-center justify-between mb-[10px]">
+              <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-white/50">
+                Tìm kiếm gần đây
+              </span>
+              <button
+                type="button"
+                onClick={() => onClearSearchHistory?.()}
+                className="bg-transparent border-0 p-0 text-[12px] text-white/50 hover:text-white cursor-pointer"
+              >
+                Xóa tất cả
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-[8px]">
+              {searchHistory.map((term) => (
+                <span
+                  key={term}
+                  className="inline-flex items-center gap-[4px] rounded-full bg-white/10 border border-white/15 pl-[12px] pr-[6px] py-[5px] text-[13px] text-white/90"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onQueryChange(term);
+                      onSaveSearchHistory?.(term);
+                      inputRef.current?.focus();
+                    }}
+                    className="bg-transparent border-0 p-0 text-white/90 hover:text-white cursor-pointer"
+                  >
+                    {term}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveSearchHistory?.(term)}
+                    aria-label={`Xóa "${term}"`}
+                    className="bg-transparent border-0 p-[2px] text-white/45 hover:text-white cursor-pointer flex"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Result heading */}
         <div className="flex items-center justify-between mt-[22px]">
