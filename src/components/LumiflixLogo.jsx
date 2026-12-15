@@ -26,11 +26,11 @@ const SIZES = {
  * - Crimson glass prism badge with cinema play-L emblem & diagonal light sheen
  * - Metallic white + crimson gradient wordmark with subtle shimmer sweep
  */
-export default function LumiflixLogo({ size = 'md', className = '' }) {
+export default function LumiflixLogo({ size = 'md', iconOnly = false, className = '' }) {
   const s = SIZES[size] || SIZES.md;
 
   return (
-    <span className={`lumiflix-logo group inline-flex items-center ${s.gap} select-none ${className}`}>
+    <span className={`lumiflix-logo group inline-flex items-center ${iconOnly ? '' : s.gap} select-none ${className}`}>
       {/* Animated Prism Badge */}
       <span
         className={`lumiflix-badge relative inline-flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 ease-cinema group-hover:scale-105 ${s.box}`}
@@ -72,12 +72,14 @@ export default function LumiflixLogo({ size = 'md', className = '' }) {
       </span>
 
       {/* Animated Wordmark */}
-      <span
-        className={`inline-flex items-baseline font-black tracking-[0.11em] uppercase leading-none ${s.text}`}
-      >
-        <span className="lumiflix-word-lumi">LUMI</span>
-        <span className="lumiflix-word-flix">FLIX</span>
-      </span>
+      {!iconOnly && (
+        <span
+          className={`inline-flex items-baseline font-black tracking-[0.11em] uppercase leading-none ${s.text}`}
+        >
+          <span className="lumiflix-word-lumi">LUMI</span>
+          <span className="lumiflix-word-flix">FLIX</span>
+        </span>
+      )}
     </span>
   );
 }

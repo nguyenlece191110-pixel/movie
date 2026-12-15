@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ArtworkPoster from './ArtworkPoster';
+import LumiflixLogo from './LumiflixLogo';
 import { useHlsPreview } from '../utils/useHlsPreview';
 
 const HERO_PREVIEW_DELAY_MS = 350;
@@ -95,12 +96,12 @@ export default function HeroSection({
           }}
         />
 
-        {/* Top-left subtle brand monogram inside rounded card */}
+        {/* Top-left LUMIFLIX logo badge inside rounded hero card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[20px] left-[24px] z-[3] text-[26px] font-black leading-none text-[#e50914] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] select-none"
+          className="pointer-events-none absolute top-[20px] left-[24px] z-[3] drop-shadow-[0_4px_14px_rgba(0,0,0,0.7)]"
         >
-          L
+          <LumiflixLogo size="md" iconOnly />
         </div>
 
         {/* Top-right mute/unmute circular button (matches 2026 Netflix hero card) */}
