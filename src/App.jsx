@@ -9,6 +9,7 @@ import LandingGate from './components/LandingGate';
 import AuthPage from './components/AuthPage';
 import ProfileGate from './components/ProfileGate';
 import AccountSettingsModal from './components/AccountSettingsModal';
+import NetflixFooter from './components/NetflixFooter';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 import { getInitialFromName, getPlanSpec, recordBandwidthUsage } from './utils/authStorage';
@@ -488,6 +489,8 @@ export default function App() {
           onQuickPlayMovie={handleQuickPlayMovie}
         />
       </main>
+
+      <NetflixFooter className="border-t border-white/8" />
 
       {activePlayerItem && (
         <Suspense

@@ -1,7 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import LumiflixLogo from './LumiflixLogo';
 import PosterMarqueeBackdrop from './PosterMarqueeBackdrop';
-import InfoModal, { FAQSection } from './InfoModal';
+import { FAQSection } from './InfoModal';
+import NetflixFooter from './NetflixFooter';
 import { MOVIES_CATALOG } from '../data/catalog';
 import { validateEmail } from '../utils/authStorage';
 
@@ -9,7 +10,6 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [selectedTrending, setSelectedTrending] = useState(null);
-  const [infoModalType, setInfoModalType] = useState(null);
   const railRef = useRef(null);
 
   const trendingMovies = useMemo(() => {
@@ -239,44 +239,7 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
         </form>
       </section>
 
-      {/* Subtle Landing Footer */}
-      <footer className="w-full border-t border-white/10 px-[24px] min-[621px]:px-[56px] py-[28px] text-[12.5px] text-white/50">
-        <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-[12px]">
-          <span>LUMIFLIX · Phim bộ, phim lẻ & anime chất lượng cao</span>
-          <div className="flex flex-wrap items-center gap-[20px]">
-            <button
-              type="button"
-              onClick={() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
-            >
-              Câu hỏi thường gặp
-            </button>
-            <button
-              type="button"
-              onClick={() => setInfoModalType('help')}
-              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
-            >
-              Trung tâm trợ giúp
-            </button>
-            <button
-              type="button"
-              onClick={() => setInfoModalType('terms')}
-              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
-            >
-              Điều khoản sử dụng
-            </button>
-            <button
-              type="button"
-              onClick={() => setInfoModalType('privacy')}
-              className="bg-transparent border-0 p-0 text-[12.5px] text-white/55 hover:text-white hover:underline cursor-pointer"
-            >
-              Quyền riêng tư
-            </button>
-          </div>
-        </div>
-      </footer>
-
-      <InfoModal type={infoModalType} onClose={() => setInfoModalType(null)} />
+      <NetflixFooter className="bg-black border-t border-white/10" />
 
       {/* Netflix-style Trending Movie Preview Modal */}
       {selectedTrending && (
