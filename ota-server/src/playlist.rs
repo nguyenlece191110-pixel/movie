@@ -76,9 +76,9 @@ pub fn render_m3u_from_json(raw_json: &str) -> Result<String, String> {
                 let Some(url) = ep.stream_url.filter(|u| !u.is_empty()) else {
                     continue;
                 };
-                let ep_name = ep.title.unwrap_or_else(|| "Tập".to_string()).replace(',', " ");
+                let ep_name = ep.title.unwrap_or_else(|| "Tập".to_string()).replace(',', " ").replace(" - ", " · ");
                 out.push_str(&format!(
-                    "#EXTINF:-1 tvg-logo=\"{}\" group-title=\"{}\",{} - {}\n{}\n",
+                    "#EXTINF:-1 tvg-logo=\"{}\" group-title=\"{}\",{} · {}\n{}\n",
                     logo, group, base_title, ep_name, url
                 ));
             }
@@ -154,12 +154,21 @@ mod tests {
             "seriesName": "Mưa Đỏ",
             "posterUrl": "https://img.example/1.jpg",
             "streamUrl": "https://stream.example/1.m3u8"
+          },
+          {
+            "category": "series",
+            "genreLabel": "Hoạt hình",
+            "seriesName": "Conan",
+            "posterUrl": "https://img.example/2.jpg",
+            "episodes": [
+              { "title": "Tập 15", "streamUrl": "https://stream.example/ep15.m3u8" }
+            ]
           }
         ]"#;
         let m3u = render_m3u_from_json(sample).expect("render m3u");
         assert!(m3u.starts_with("#EXTM3U\n"));
         assert!(m3u.contains("group-title=\"Phim Việt Nam\""));
         assert!(m3u.contains("tvg-logo=\"https://img.example/1.jpg\""));
-        assert!(m3u.contains("https://stream.example/1.m3u8"));
+        assert!(m3u.contains(",Conan · Tập 15\n"));
     }
 }
