@@ -1,61 +1,162 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import HoverPreviewCard from './HoverPreviewCard';
 import { GENRE_FILTERS } from '../data/catalog';
+import { useHlsPreview } from '../utils/useHlsPreview';
 
 const PAGE_SIZE = 24;
 
-function GenreCarouselRow({
-  title,
-  items,
-  selectedMovieId,
+function LandscapePreviewCard({
+  movie,
+  isCurrent,
+  isTopTen = false,
   onSelectMovie,
   onQuickPlayMovie,
-  onSeeAll,
 }) {
-  const railRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [previewActive, setPreviewActive] = useState(false);
+  const hoverTimerRef = useRef(null);
+  const videoRef = useRef(null);
 
+  const displayTitle = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
+  const thumbUrl = movie.backdropUrl || movie.posterUrl || '';
+  const streamUrl = movie.streamUrl || movie.episodes?.[0]?.streamUrl || '';
+
+  useEffect(() => {
+    if (!isHovered) {
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = null;
+      }
+      setPreviewActive(false);
+      return;
+    }
+    if (!streamUrl) return;
+    hoverTimerRef.current = setTimeout(() => setPreviewActive(true), 280);
+    return () => {
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+        hoverTimerRef.current = null;
+      }
+    };
+  }, [isHovered, streamUrl]);
+
+  const { isPlaying, failed } = useHlsPreview({
+    videoRef,
+    streamUrl,
+    active: previewActive,
+    isMuted: true,
+    seekOffsetSeconds: 28,
+    preferLowQuality: true,
+    maxDurationSeconds: 20,
+  });
+
+  return (
+    <article
+      className="group relative shrink-0 w-[238px] sm:w-[272px] lg:w-[296px] snap-start transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-30"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <button
+        type="button"
+        onClick={() => onSelectMovie(movie)}
+        className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
+      >
+        <div
+          className={`relative aspect-[16/9] rounded-[8px] overflow-hidden bg-[#18181b] border transition-colors shadow-[0_10px_28px_-12px_rgba(0,0,0,0.85)] ${
+            isCurrent
+              ? 'border-white/80 ring-1 ring-white/50'
+              : 'border-white/8 group-hover:border-white/30'
+          }`}
+        >
+          {thumbUrl && (
+            <img
+              src={thumbUrl}
+              alt={displayTitle}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-[50%_26%]"
+            />
+          )}
+
+          {previewActive && !failed && (
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              aria-hidden="true"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                isPlaying ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+
+          {/* Bottom title gradient scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/88 via-black/32 to-transparent"
+          />
+
+          {/* Iconic tiny red TOP 10 corner badge (matches screenshot) */}
+          {isTopTen && (
+            <span className="absolute top-[0px] left-[8px] z-[2] px-[5px] py-[4px] rounded-b-[3px] bg-[#e50914] text-white text-[8.5px] font-black leading-[1.05] text-center tracking-[0.02em] shadow">
+              TOP
+              <br />
+              10
+            </span>
+          )}
+
+          {/* Overlaid crisp movie title */}
+          <h3
+            title={displayTitle}
+            className="absolute left-[12px] right-[44px] bottom-[10px] z-[2] text-[15px] sm:text-[16px] font-extrabold tracking-[-0.015em] leading-[1.15] text-white m-0 line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+          >
+            {displayTitle}
+          </h3>
+
+          {/* Compact hover quick-play button */}
+          <span
+            role="button"
+            tabIndex={-1}
+            aria-label={`Phát ngay ${displayTitle}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onQuickPlayMovie(movie);
+            }}
+            className="absolute right-[10px] bottom-[10px] z-[3] w-[30px] h-[30px] rounded-full bg-white text-[#111] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 shadow-lg hover:bg-[#e50914] hover:text-white"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.6 19 12 7 19.4z" />
+            </svg>
+          </span>
+        </div>
+      </button>
+    </article>
+  );
+}
+
+function TopTenRow({ items, onSelectMovie }) {
+  const railRef = useRef(null);
   if (!items || items.length === 0) return null;
 
   const scroll = (dir) => {
-    if (!railRef.current) return;
-    railRef.current.scrollBy({
+    railRef.current?.scrollBy({
       left: dir * Math.max(360, railRef.current.clientWidth * 0.78),
       behavior: 'smooth',
     });
   };
 
   return (
-    <div className="space-y-[14px]">
-      <div className="flex items-baseline justify-between gap-[12px]">
-        <div className="flex items-baseline gap-[10px] min-w-0">
-          <h3 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.012em] text-white m-0 truncate">
-            {title}
-          </h3>
-          <span className="text-[12.5px] text-white/40 tabular-nums shrink-0">
-            {items.length}
-          </span>
-        </div>
+    <div className="space-y-[10px]">
+      <h3 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.012em] text-white m-0">
+        Top 10 Phim thịnh hành hôm nay
+      </h3>
 
-        {onSeeAll && (
-          <button
-            type="button"
-            onClick={onSeeAll}
-            className="bg-transparent border-0 p-0 text-[12.5px] font-semibold text-white/60 hover:text-white cursor-pointer inline-flex items-center gap-[3px] shrink-0 transition-colors"
-          >
-            <span>Xem tất cả</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-        )}
-      </div>
-
-      <div className="relative group/row">
+      <div className="relative group/top">
         <button
           type="button"
           onClick={() => scroll(-1)}
-          aria-label={`Cuộn ${title} sang trái`}
-          className="hidden sm:flex absolute left-[-16px] top-[38%] -translate-y-1/2 z-40 w-[34px] h-[96px] rounded-[6px] border-0 bg-black/75 hover:bg-black/92 text-white/85 hover:text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
+          aria-label="Cuộn Top 10 sang trái"
+          className="hidden sm:flex absolute left-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[116px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/top:opacity-100 transition-opacity shadow-xl"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
@@ -64,20 +165,134 @@ function GenreCarouselRow({
 
         <div
           ref={railRef}
-          className="scrollbar-dark flex gap-[16px] overflow-x-auto pt-[8px] pb-[14px] snap-x snap-mandatory"
+          className="scrollbar-dark flex items-end gap-[26px] sm:gap-[36px] overflow-x-auto pl-[30px] sm:pl-[44px] pr-[16px] pt-[10px] pb-[14px] snap-x snap-mandatory"
+        >
+          {items.map((movie, idx) => {
+            const rank = idx + 1;
+            const title = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
+            const showNewTag = Number(movie.year) >= 2025;
+
+            return (
+              <button
+                key={movie.id}
+                type="button"
+                onClick={() => onSelectMovie(movie)}
+                aria-label={`Hạng ${rank}: ${title}`}
+                className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-end transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-20"
+              >
+                {/* Huge tall hollow Netflix numeral placed cleanly to the left behind the poster */}
+                <span
+                  aria-hidden="true"
+                  className={`select-none pointer-events-none font-black leading-[0.8] text-[#0b0b0e] mr-[-20px] sm:mr-[-26px] z-0 ${
+                    rank === 10
+                      ? 'text-[108px] sm:text-[138px] tracking-[-0.1em]'
+                      : 'text-[128px] sm:text-[162px] tracking-[-0.04em]'
+                  }`}
+                  style={{
+                    WebkitTextStroke: '3px rgba(130, 130, 136, 0.72)',
+                    fontFamily: 'Impact, "Arial Black", system-ui, sans-serif',
+                  }}
+                >
+                  {rank}
+                </span>
+
+                <div className="relative z-10 w-[124px] sm:w-[144px] aspect-[2/3] rounded-[6px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
+                  <img
+                    src={movie.posterUrl}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  {showNewTag && (
+                    <span className="absolute bottom-[6px] left-1/2 -translate-x-1/2 whitespace-nowrap px-[7px] py-[2px] rounded-[2px] bg-[#e50914] text-white text-[9.5px] font-bold tracking-[0.02em] shadow">
+                      Mới thêm
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scroll(1)}
+          aria-label="Cuộn Top 10 sang phải"
+          className="hidden sm:flex absolute right-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[116px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/top:opacity-100 transition-opacity shadow-xl"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function LandscapeCarouselRow({
+  title,
+  items,
+  selectedMovieId,
+  topTenIds,
+  onSelectMovie,
+  onQuickPlayMovie,
+  onSeeAll,
+}) {
+  const railRef = useRef(null);
+  if (!items || items.length === 0) return null;
+
+  const scroll = (dir) => {
+    railRef.current?.scrollBy({
+      left: dir * Math.max(360, railRef.current.clientWidth * 0.78),
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <div className="space-y-[12px]">
+      <div className="flex items-baseline justify-between gap-[12px]">
+        <button
+          type="button"
+          onClick={onSeeAll}
+          className="group/title bg-transparent border-0 p-0 text-left inline-flex items-baseline gap-[8px] cursor-pointer"
+        >
+          <h3 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.012em] text-white m-0">
+            {title}
+          </h3>
+          {onSeeAll && (
+            <span className="text-[12.5px] font-semibold text-white/0 group-hover/title:text-white/75 transition-colors inline-flex items-center gap-[2px]">
+              Khám phá thêm ›
+            </span>
+          )}
+        </button>
+      </div>
+
+      <div className="relative group/row">
+        <button
+          type="button"
+          onClick={() => scroll(-1)}
+          aria-label={`Cuộn ${title} sang trái`}
+          className="hidden sm:flex absolute left-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[88px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          ref={railRef}
+          className="scrollbar-dark flex gap-[10px] sm:gap-[12px] overflow-x-auto pt-[6px] pb-[10px] snap-x snap-mandatory"
         >
           {items.map((movie) => (
-            <div
+            <LandscapePreviewCard
               key={movie.id}
-              className="shrink-0 w-[166px] sm:w-[190px] lg:w-[206px] snap-start"
-            >
-              <HoverPreviewCard
-                movie={movie}
-                isCurrent={movie.id === selectedMovieId}
-                onSelectMovie={onSelectMovie}
-                onQuickPlayMovie={onQuickPlayMovie}
-              />
-            </div>
+              movie={movie}
+              isCurrent={movie.id === selectedMovieId}
+              isTopTen={topTenIds.has(movie.id)}
+              onSelectMovie={onSelectMovie}
+              onQuickPlayMovie={onQuickPlayMovie}
+            />
           ))}
         </div>
 
@@ -85,7 +300,7 @@ function GenreCarouselRow({
           type="button"
           onClick={() => scroll(1)}
           aria-label={`Cuộn ${title} sang phải`}
-          className="hidden sm:flex absolute right-[-16px] top-[38%] -translate-y-1/2 z-40 w-[34px] h-[96px] rounded-[6px] border-0 bg-black/75 hover:bg-black/92 text-white/85 hover:text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
+          className="hidden sm:flex absolute right-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[88px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
@@ -110,19 +325,23 @@ export default function MovieCatalogGrid({
     setVisibleCount(PAGE_SIZE);
   }, [activeFilter, movies.length]);
 
+  const topTenItems = useMemo(() => {
+    return [...movies]
+      .filter((m) => m.posterUrl)
+      .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
+      .slice(0, 10);
+  }, [movies]);
+
+  const topTenIds = useMemo(() => new Set(topTenItems.map((m) => m.id)), [topTenItems]);
+
   const genreRows = useMemo(() => {
     if (activeFilter !== 'all') return [];
 
-    const byRating = [...movies].sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
     const series = movies.filter((m) => m.category === 'series');
     const films = movies.filter((m) => m.category === 'films');
-    const action = movies.filter(
-      (m) => m.genre === 'action' || /hành động/i.test(m.genreLabel || '')
-    );
+    const action = movies.filter((m) => m.genre === 'action');
     const thriller = movies.filter((m) => m.genre === 'thriller');
-    const sciFi = movies.filter(
-      (m) => m.genre === 'sci-fi' || /viễn tưởng/i.test(m.genreLabel || '')
-    );
+    const sciFi = movies.filter((m) => m.genre === 'sci-fi');
     const vietnam = movies.filter((m) => m.country === 'vietnam');
     const tokusatsu = movies.filter((m) => m.subgenre === 'tokusatsu');
     const animation = movies.filter((m) => m.genre === 'animation');
@@ -132,19 +351,18 @@ export default function MovieCatalogGrid({
     const drama = movies.filter((m) => m.genre === 'drama');
 
     return [
-      { id: 'trending', title: 'Thịnh hành nhất', items: byRating.slice(0, 14) },
-      { id: 'vietnam', title: 'Phim Việt Nam mới nhất', items: vietnam.slice(0, 18), filterId: 'vietnam' },
-      { id: 'action', title: 'Hành động', items: action.slice(0, 18), filterId: 'action' },
-      { id: 'thriller', title: 'Tâm lý · Trinh thám', items: thriller.slice(0, 18), filterId: 'thriller' },
-      { id: 'horror', title: 'Kinh dị', items: horror.slice(0, 18), filterId: 'horror' },
-      { id: 'comedy', title: 'Hài hước', items: comedy.slice(0, 18), filterId: 'comedy' },
-      { id: 'romance', title: 'Tình cảm', items: romance.slice(0, 18), filterId: 'romance' },
-      { id: 'sci-fi', title: 'Viễn tưởng', items: sciFi.slice(0, 18), filterId: 'sci-fi' },
-      { id: 'animation', title: 'Hoạt hình · Anime', items: animation.slice(0, 18), filterId: 'animation' },
-      { id: 'tokusatsu', title: 'Siêu nhân · Tokusatsu', items: tokusatsu.slice(0, 18), filterId: 'tokusatsu' },
-      { id: 'series', title: 'Phim bộ nổi bật', items: series.slice(0, 18), filterId: 'series' },
-      { id: 'films', title: 'Phim lẻ đáng xem', items: films.slice(0, 18), filterId: 'films' },
-      { id: 'drama', title: 'Chính kịch', items: drama.slice(0, 18), filterId: 'drama' },
+      { id: 'series', title: 'Phim bộ Châu Á & Quốc tế', items: series.slice(0, 16), filterId: 'series' },
+      { id: 'vietnam', title: 'Phim Việt Nam mới nhất', items: vietnam.slice(0, 16), filterId: 'vietnam' },
+      { id: 'films', title: 'Mới trên LUMIFLIX', items: films.slice(0, 16), filterId: 'films' },
+      { id: 'action', title: 'Hành động kịch tính', items: action.slice(0, 16), filterId: 'action' },
+      { id: 'romance', title: 'Tình cảm lãng mạn', items: romance.slice(0, 16), filterId: 'romance' },
+      { id: 'thriller', title: 'Tâm lý · Trinh thám', items: thriller.slice(0, 16), filterId: 'thriller' },
+      { id: 'horror', title: 'Kinh dị rùng rợn', items: horror.slice(0, 16), filterId: 'horror' },
+      { id: 'comedy', title: 'Hài hước giải trí', items: comedy.slice(0, 16), filterId: 'comedy' },
+      { id: 'sci-fi', title: 'Viễn tưởng & Kỳ ảo', items: sciFi.slice(0, 16), filterId: 'sci-fi' },
+      { id: 'animation', title: 'Hoạt hình · Anime', items: animation.slice(0, 16), filterId: 'animation' },
+      { id: 'tokusatsu', title: 'Siêu nhân · Tokusatsu', items: tokusatsu.slice(0, 16), filterId: 'tokusatsu' },
+      { id: 'drama', title: 'Chính kịch đặc sắc', items: drama.slice(0, 16), filterId: 'drama' },
     ].filter((row) => row.items.length > 0);
   }, [movies, activeFilter]);
 
@@ -155,20 +373,17 @@ export default function MovieCatalogGrid({
     <section
       id="movie-catalog"
       aria-label="Thư viện phim và series"
-      className="relative z-[2] w-full px-[20px] pt-[8px] pb-[84px] min-[621px]:px-[56px] min-[621px]:pb-[96px]"
+      className="relative z-[2] w-full bg-[#0b0b0e] px-[14px] min-[621px]:px-[40px] pt-[8px] pb-[84px] min-[621px]:pb-[96px]"
     >
-      {/* Header + Netflix category/genre filter pills */}
+      {/* Compact Netflix filter chips (shown cleanly above rows/grid) */}
       <div className="flex flex-wrap items-center justify-between gap-[14px] mb-[26px]">
-        <div>
-          <h2 className="text-[20px] font-bold tracking-[-0.012em] m-0 text-[var(--text)]">
-            {activeFilter === 'all' ? 'Khám phá theo thể loại' : `Thư viện phim (${movies.length})`}
+        {activeFilter !== 'all' ? (
+          <h2 className="text-[20px] font-bold tracking-[-0.012em] m-0 text-white">
+            Thư viện phim ({movies.length})
           </h2>
-          <p className="text-[12.5px] text-[var(--text-3)] m-0 mt-[3px]">
-            {activeFilter === 'all'
-              ? 'Cuộn ngang từng hàng thể loại hoặc chọn bộ lọc để xem toàn bộ'
-              : 'Chọn phim để xem chi tiết trên Hero hoặc bấm nút phát để xem ngay'}
-          </p>
-        </div>
+        ) : (
+          <div />
+        )}
 
         <div
           role="tablist"
@@ -184,10 +399,10 @@ export default function MovieCatalogGrid({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onFilterChange(filter.id)}
-                className={`px-[15px] py-[6px] rounded-full border text-[13px] cursor-pointer transition-colors duration-150 ${
+                className={`px-[14px] py-[6px] rounded-full border text-[12.5px] cursor-pointer transition-colors duration-150 ${
                   isSelected
                     ? 'bg-white border-white text-[#141414] font-semibold'
-                    : 'bg-transparent border-white/25 text-white/75 font-medium hover:border-white/70 hover:text-white'
+                    : 'bg-transparent border-white/22 text-white/75 font-medium hover:border-white/70 hover:text-white'
                 }`}
               >
                 {filter.label}
@@ -197,15 +412,18 @@ export default function MovieCatalogGrid({
         </div>
       </div>
 
-      {/* Netflix-style Genre Rows on Home ("all") view */}
+      {/* 2026 Netflix Home View: Top 10 big outlined numbers + 16:9 landscape rows */}
       {activeFilter === 'all' ? (
-        <div className="space-y-[36px]">
+        <div className="space-y-[34px]">
+          <TopTenRow items={topTenItems} onSelectMovie={onSelectMovie} />
+
           {genreRows.map((row) => (
-            <GenreCarouselRow
+            <LandscapeCarouselRow
               key={row.id}
               title={row.title}
               items={row.items}
               selectedMovieId={selectedMovieId}
+              topTenIds={topTenIds}
               onSelectMovie={onSelectMovie}
               onQuickPlayMovie={onQuickPlayMovie}
               onSeeAll={row.filterId ? () => onFilterChange(row.filterId) : undefined}
@@ -213,8 +431,8 @@ export default function MovieCatalogGrid({
           ))}
         </div>
       ) : movies.length === 0 ? (
-        <div className="rounded-[5px] border border-[var(--hairline)] bg-[var(--surface)] px-[24px] py-[40px] text-center">
-          <p className="text-[14.5px] font-semibold text-[var(--text)] m-0 mb-[6px]">
+        <div className="rounded-[6px] border border-white/10 bg-[#141414] px-[24px] py-[40px] text-center">
+          <p className="text-[14.5px] font-semibold text-white m-0 mb-[6px]">
             Không có phim nào trong danh mục này
           </p>
           <button
