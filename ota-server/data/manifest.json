@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.18.zip",
-    "bundleSizeBytes":  1160396,
+    "bundleFile":  "lumiflix-web-v1.0.19.zip",
+    "bundleSizeBytes":  1160389,
     "changelog":  [
-                      "Them nut Bo qua gioi thieu (Skip Intro) giong Netflix trong trinh phat phim"
+                      "Sua loi man hinh den khi mo phim (khai bao isIframe truoc showSkipIntro)"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:41:39.5052797Z",
-    "sha256":  "35034b26c68c02aa4eb2a312506d956f7aaaaa3ab8023d7d7d19afa9a6d717f9",
-    "version":  "1.0.18"
+    "releasedAt":  "2026-12-15T05:45:02.3956726Z",
+    "sha256":  "8fc3302e480d9bfcb23e9861469a3ab9da027c883fe4a1f3a8af19f8755aa601",
+    "version":  "1.0.19"
 }

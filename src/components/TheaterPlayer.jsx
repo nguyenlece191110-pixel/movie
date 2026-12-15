@@ -74,6 +74,15 @@ export default function TheaterPlayer({
   const [introSkipped, setIntroSkipped] = useState(false);
 
   const trailerCap = item?.maxDurationSeconds || (item?.isTrailer ? 30 : 0);
+
+  // Seek bar hover preview state
+  const [hoverTime, setHoverTime] = useState(null);
+  const [hoverPct, setHoverPct] = useState(0);
+
+  const parsed = item ? parseStreamUrl(item.streamUrl || '') : null;
+  const isIframe =
+    parsed?.kind === 'youtube' || parsed?.kind === 'vimeo' || parsed?.kind === 'embed';
+
   const introStartSeconds = Number(item?.introStartSeconds) || 3;
   const introEndSeconds = Number(item?.introEndSeconds) || 85;
   const showSkipIntro =
@@ -102,14 +111,6 @@ export default function TheaterPlayer({
       video.play().catch(() => {});
     }
   };
-
-  // Seek bar hover preview state
-  const [hoverTime, setHoverTime] = useState(null);
-  const [hoverPct, setHoverPct] = useState(0);
-
-  const parsed = item ? parseStreamUrl(item.streamUrl || '') : null;
-  const isIframe =
-    parsed?.kind === 'youtube' || parsed?.kind === 'vimeo' || parsed?.kind === 'embed';
 
   const currentIndex = useMemo(
     () => playlist.findIndex((p) => p.id === item?.id),
