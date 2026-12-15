@@ -62,7 +62,7 @@ export default function App() {
   const [selectedMovieId, setSelectedMovieId] = useState(MOVIES_CATALOG[0].id);
   const [activeNav, setActiveNav] = useState('all');
   const [catalogFilter, setCatalogFilter] = useState('all');
-  const [watchlistIds, setWatchlistIds] = useState(() => readStorage(STORAGE_WATCHLIST_KEY, []));
+  const [watchlistIds, setWatchlistIds] = useState([]);
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -91,10 +91,19 @@ export default function App() {
     if (!userAccount) {
       setWatchHistory([]);
       setSearchHistory([]);
+      setWatchlistIds([]);
       return;
     }
     setWatchHistory(getWatchHistory(historyScopeKey, MOVIES_CATALOG));
     setSearchHistory(loadSearchHistory(historyScopeKey));
+    const scopedKey = `${STORAGE_WATCHLIST_KEY}::${historyScopeKey}`;
+    const scopedList = readStorage(scopedKey, null);
+    if (Array.isArray(scopedList)) {
+      setWatchlistIds(scopedList);
+    } else {
+      const legacy = readStorage(STORAGE_WATCHLIST_KEY, []);
+      setWatchlistIds(Array.isArray(legacy) ? legacy : []);
+    }
   }, [userAccount, historyScopeKey]);
 
   const handleSaveSearchHistory = (term) => {
@@ -194,8 +203,14 @@ export default function App() {
   const handleSignOut = () => {
     setUserAccount(null);
     setActiveProfile(null);
-    setAuthView('landing');
+    setActivePlayerItem(null);
+    setActivePlaylist([]);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+    setIsAccountOpen(false);
     setIsDrawerOpen(false);
+    setWatchlistIds([]);
+    setAuthView('landing');
     try {
       window.localStorage.removeItem(STORAGE_USER_KEY);
     } catch {
@@ -204,12 +219,14 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (!userAccount) return;
     try {
-      window.localStorage.setItem(STORAGE_WATCHLIST_KEY, JSON.stringify(watchlistIds));
+      const scopedKey = `${STORAGE_WATCHLIST_KEY}::${historyScopeKey}`;
+      window.localStorage.setItem(scopedKey, JSON.stringify(watchlistIds));
     } catch {
       // Ignore storage quota errors
     }
-  }, [watchlistIds]);
+  }, [watchlistIds, userAccount, historyScopeKey]);
 
   const inWatchlist = watchlistIds.includes(selectedMovie.id);
 
@@ -293,6 +310,16 @@ export default function App() {
   };
 
   const checkAndTrackStreamBandwidth = () => {
+    const rawExpiry = userAccount?.planExpiresAt || userAccount?.expiresAt;
+    if (rawExpiry) {
+      const expiryMs = new Date(rawExpiry).getTime();
+      if (!Number.isNaN(expiryMs) && expiryMs <= Date.now()) {
+        const planName = userAccount?.plan || 'Free';
+        showToast(`Gói ${planName} đã hết hạn. Vui lòng gia hạn để tiếp tục xem!`);
+        setIsAccountOpen(true);
+        return false;
+      }
+    }
     const res = recordBandwidthUsage({ email: userAccount?.email, addGb: 0.35 });
     if (!res.allowed) {
       showToast(res.error);

@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.6.zip",
-    "bundleSizeBytes":  1244855,
+    "bundleFile":  "lumiflix-web-v1.0.7.zip",
+    "bundleSizeBytes":  1245001,
     "changelog":  [
-                      "Thong bao dong phim moi cap nhat, canh bao het han goi \u0026 dung luong kem cham do tu dong"
+                      "Tach Watchlist theo tai khoan/ho so, chan phat khi goi het han, don sach state khi dang xuat"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T04:54:12.6773525Z",
-    "sha256":  "8aafae9284e381128029a0e20c8747522084216e7139bf114cdf38450d4f1084",
-    "version":  "1.0.6"
+    "releasedAt":  "2026-12-15T04:57:43.6582243Z",
+    "sha256":  "758c864f065e348f79fd3468518c8c0c501b33db139556536774445fc958ffd3",
+    "version":  "1.0.7"
 }
