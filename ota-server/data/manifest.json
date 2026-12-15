@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.26.zip",
-  "bundleSizeBytes": 1153858,
-  "changelog": [
-    "Them hieu ung den nhay xanh-do 2 ben man hinh"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T06:32:04.299947600+00:00",
-  "sha256": "731a08fef500549845f0ae71cf90f7e75a8273dbb34dfef45c628558d11ba8f8",
-  "version": "1.0.26"
+    "bundleFile":  "lumiflix-web-v1.0.27.zip",
+    "bundleSizeBytes":  1172779,
+    "changelog":  [
+                      "Them 19 phim chong khung bo, dac nhiem \u0026 tinh bao quoc te moi (tong 38 phim)"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T06:36:06.3833827Z",
+    "sha256":  "cc242b65526181ed7b83681fa6aeab76ab17eeac653af65fd7c7c86357db04af",
+    "version":  "1.0.27"
 }
