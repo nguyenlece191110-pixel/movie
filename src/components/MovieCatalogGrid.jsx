@@ -499,6 +499,7 @@ export default function MovieCatalogGrid({
     const sciFi = movies.filter((m) => m.genre === 'sci-fi');
     const vietnam = movies.filter((m) => m.country === 'vietnam');
     const tokusatsu = movies.filter((m) => m.subgenre === 'tokusatsu');
+    const counterTerror = movies.filter((m) => m.subgenre === 'counter-terror');
     const animation = movies.filter((m) => m.genre === 'animation');
     const horror = movies.filter((m) => m.genre === 'horror');
     const comedy = movies.filter((m) => m.genre === 'comedy');
@@ -510,6 +511,7 @@ export default function MovieCatalogGrid({
       { id: 'vietnam', title: 'Phim Việt Nam mới nhất', items: vietnam.slice(0, 16), filterId: 'vietnam' },
       { id: 'films', title: 'Mới trên LUMIFLIX', items: films.slice(0, 16), filterId: 'films' },
       { id: 'action', title: 'Hành động kịch tính', items: action.slice(0, 16), filterId: 'action' },
+      { id: 'counter-terror', title: 'Chống khủng bố & Tội phạm', items: counterTerror.slice(0, 19), filterId: 'counter-terror' },
       { id: 'romance', title: 'Tình cảm lãng mạn', items: romance.slice(0, 16), filterId: 'romance' },
       { id: 'thriller', title: 'Tâm lý · Trinh thám', items: thriller.slice(0, 16), filterId: 'thriller' },
       { id: 'horror', title: 'Kinh dị rùng rợn', items: horror.slice(0, 16), filterId: 'horror' },

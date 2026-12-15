@@ -96422,5 +96422,1316 @@
         "posterUrl": "https://phimimg.com/upload/vod/20260608-1/18a3504e25c00c2ff21d6c60a976226f.jpg"
       }
     ]
+  },
+  {
+    "id": "kf-c8d14b90d9a2",
+    "category": "series",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Đặc Nhiệm: Sư Tử Cái",
+    "episodeTitle": "Tập 01",
+    "tagline": "2023 · Chống khủng bố",
+    "rating": "8.0",
+    "year": "2023",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2023",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Joe - mũi nhọn tấn công số một của CIA luôn cố gắng cân bằng cuộc sống cá nhân lẫn nghề nghiệp nguy hiểm của mình. Với chương trìnhSư Tử Cái, cô sẽ sát cánh cùng Cruz - một lính hải quân khét tiếng trong công cuộc tiêu diệt những kẻ môi giới quyền lực và chủ nghĩa khủng bố.",
+    "cast": [
+      "Zoe Saldaña",
+      "Laysla De Oliveira",
+      "Dave Annable",
+      "Jill Wagner",
+      "LaMonica Garrett",
+      "James Jordan"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240304-1/30f6e96cfdfb077b4d10bfdfcd569909.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2F5ypNp0Gl%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "4ccbee699344824b99e1e30b3247364638e6b64a",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2F5ypNp0Gl%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "30be713be8e9bae5c0360adb336e45ecdf353bcf",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2FR4lGoY3D%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "a802e24e77ac9912783b790836077a7adefb5bdd",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2FtHdoI2Hw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "1b181d1aced3d2ec73e51863f09c6e0a67717e51",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2FnRy5i8DG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "5cb5840490d34cf80f92b6a91b760a3d93535536",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2FXTg2ra6F%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "3e16487a11e71a6686433213c8889d311637ae2f",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2Fhg9tnsYC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "2a72a5b12a9c03f7e103d90dfb698a3b4161f7a7",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2FUqJseNDD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      },
+      {
+        "id": "c662507d7554a8c7a6106533b48960aea278df39",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240307%2Fq5e76A0C%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240304-1/d15999860e9863eb5fb35bf1adc5ab7f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-2553b7941be7",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Siêu Điệp Viên Jack Ryan: Bóng Ma Chiến Tranh",
+    "episodeTitle": "Full",
+    "tagline": "2026 · Chống khủng bố",
+    "rating": "7.0",
+    "year": "2026",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khi một nhiệm vụ bí mật quốc tế làm sáng tỏ một âm mưu chết người, Ryan buộc phải quay trở lại thế giới gián điệp để đối đầu với một đơn vị hoạt động đen tối lừa đảo.",
+    "cast": [
+      "John Krasinski",
+      "Wendell Pierce",
+      "Sienna Miller",
+      "Michael Kelly",
+      "Max Beesley",
+      "Betty Gabriel"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260525-1/c9b68cc1d68472963dd4107588ab57fc.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260525-1/8f43ef5729316d392524905469639866.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260525%2FmIV3ZqJ2%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "39107740159c746fa83b47c63ffa7e47d67f5dfe",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260525%2FmIV3ZqJ2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260525-1/c9b68cc1d68472963dd4107588ab57fc.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-344c9cebe6a8",
+    "category": "series",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Phát Súng Cuối Cùng (Phần 4)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chống tội phạm",
+    "rating": "8.1",
+    "year": "2026",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Jack Reacher 2022: Phát Súng Cuối Cùng, kể về câu chuyện của Jack Reacher, một cựu cảnh sát hình sự, bị vướng vào một âm mưu vu oan to lớn, được thực hiện bởi một nhóm cảnh sát, doanh nhân lẫn chính trị gia biến chất. Reacher và vợ sẽ phải làm gì để thoát khỏi âm mưu này, nhất là sau cái chết của người anh mình?",
+    "cast": [
+      "Alan Ritchson",
+      "Agnez Mo",
+      "Sydelle Noel",
+      "Anggun",
+      "Christopher Rodriguez Marquette",
+      "Kevin Corrigan"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260816%2FRlmEhL43%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "78c01e2d27c90afcaa38353c5ef324bb848ef47d",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260816%2FRlmEhL43%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "62975c546a419b9de724144377588b3b996ee248",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260820%2FQ9dkcmc0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "cf1436366bb313fe458738571f4b4b10be006d04",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260824%2FaGkqJCpc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "55abf4e3e8d687ba2dcb4ef0299e8a8bd7176f64",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260824%2FdFplNmtD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "15c5d90662627c2f18e8c857d70280ce576f1739",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260827%2F0DxuQ7es%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "ecea4c3add447e18187eae7d0fc89a0ec60d6b84",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260904%2F9il2PhJj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "bb52743b5f99ee5d1f49424145d9e9a15191b468",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260917%2FeeWW1pD1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      },
+      {
+        "id": "fe129c7af2ea8b63c40dd01e4ee6a8591730ac28",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260917%2FcXHkYkVD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260817/phat-sung-cuoi-cung-phan-4-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-ef3d95b35e14",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Đặc Vụ Đêm (Phần 3)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chống khủng bố",
+    "rating": "7.7",
+    "year": "2026",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bắt tay sau cuộc điện thoại lúc nửa đêm, một đặc vụ FBI và một chuyên gia an ninh mạng phải triệt phá mạng lưới âm mưu chính trị đang ngày một lớn mạnh.",
+    "cast": [
+      "Gabriel Basso"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260221-1/6e75dc7e58b8f0aa33ac39fde359306e.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FU0BFDqAy%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b89b3498fd2335904fc1ac0a3fa3b049af5daec1",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FU0BFDqAy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "984e60e46152ac2898d1e508b8a1a304cb690204",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2Fyvd9aVsz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "3377853cb18b5c4a504f1494c8c9c36fa5e25055",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FYiD8IFGo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "249f0db508f18032295d4e6e31b450317b769a96",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FXyGxne4f%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "73b710202f335508a57d5a50e8e6035fe6902eda",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2F3E7q3ctp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "e43998922281691dd7060d7bf9585d9a6558a586",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FcsuJXeI4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "214464bd3387c3f0510d248a3db2c3337af23f29",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FywXiLsOg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "11b09f23511ec0b20d0b7e84b42db066f7d9fd92",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2Fk8c2MQqq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "0df87a033f165dfb2d38c18ce6b2ae6d70dd4614",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FhTq8E3Gc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      },
+      {
+        "id": "4b4edd13e0ade3d4c2737e5a98527a900c4eb92d",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2FhRgHMXQT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260221-1/e52dd42eb1e6af82c008159e09e4447e.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-e04b6c2a8509",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "The Gray Man: Đặc Vụ Vô Hình",
+    "episodeTitle": "Full",
+    "tagline": "2022 · Tình báo · Hành động",
+    "rating": "8.0",
+    "year": "2022",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2022",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Biết được bí mật đáng ngại của cơ quan mình, một đặc vụ CIA mờ ám bị một đặc vụ bất hảo điên loạn săn lùng trên toàn cầu. Hắn cũng treo thưởng cho ai lấy mạng anh.",
+    "cast": [
+      "Ryan Gosling",
+      "Chris Evans",
+      "Ana de Armas",
+      "Jessica Henwick",
+      "Regé-Jean Page",
+      "Wagner Moura"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240102-1/2dbd89423539792085c93310111b43ee.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240102-1/b5de2f26b9491ea2f3015422f4b5a98d.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240118%2F1JOFiH2T%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "cff2820b6f2e6238647d61f3c1b6bbf5507b40f1",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240118%2F1JOFiH2T%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240102-1/2dbd89423539792085c93310111b43ee.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-a822790a49fe",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Sát Thủ John Wick: Phần 4",
+    "episodeTitle": "Full",
+    "tagline": "2023 · Chống tội phạm",
+    "rating": "8.0",
+    "year": "2023",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2023",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Sát Thủ John Wick: Chương 4 là câu chuyện của John Wick (Keanu Reeves) đã khám phá ra con đường để đánh bại High Table. Nhưng trước khi có thể kiếm được tự do, Wick phải đối đầu với kẻ thù mới với những liên minh hùng mạnh trên toàn cầu và những lực lượng biến những người bạn cũ thành kẻ thù.",
+    "cast": [
+      "Keanu Reeves",
+      "Donnie Yen",
+      "Bill Skarsgård",
+      "Ian McShane",
+      "Laurence Fishburne",
+      "Lance Reddick"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20230922-1/ee89142558805b924282cf86bc015dc9.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20230922-1/b6beb41b9fdf9449c4313e6ff28975e8.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20230922%2FwMlJEdYF%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "4f049ad62563b98bfa9f5ac5349c9ff033d539e9",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20230922%2FwMlJEdYF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20230922-1/ee89142558805b924282cf86bc015dc9.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-23ace1e2876a",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Thiện Ác Đối Đầu 3",
+    "episodeTitle": "Full",
+    "tagline": "2023 · Chống tội phạm",
+    "rating": "7.3",
+    "year": "2023",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2023",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Robert McCall chuyển đến sinh sống tại miền Nam nước Ý nhưng phát hiện ra bạn bè của mình bị một tổ chức mafia ở địa phương kiểm soát. Khi tính mạng của họ bị đe dọa, ông buộc phải quay trở lại con đường sát thủ để bảo vệ bạn bè.",
+    "cast": [
+      "Denzel Washington",
+      "Dakota Fanning",
+      "Eugenio Mastrandrea",
+      "David Denman",
+      "Gaia Scodellaro",
+      "Remo Girone"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250915-1/1946569511145e75ad85fc78772c7a39.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250915-1/ed402f9bd5afac8335e5d32c06517227.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250915%2FSxmRwbGc%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "7b714103c7a8e4fce776af2a090ff25b97e8aa35",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250915%2FSxmRwbGc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250915-1/1946569511145e75ad85fc78772c7a39.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-9671faeda07c",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Người Dơi",
+    "episodeTitle": "Full",
+    "tagline": "2022 · Chống tội phạm",
+    "rating": "8.0",
+    "year": "2022",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2022",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Tay giết người hàng loạt – The Ridder (Paul Dano) sẽ là kẻ thù nguy hiểm hàng đầu của Batman ở phần phim sắp tới. Tên xấu xa này bị cảnh sát James Gordon và đồng đội bắt giữ đã lâu. Thế nhưng, hóa ra việc nhốt gã sau song sắt chỉ khiến The Ridder phiền phức hơn với Đấng. Penguin (Colin Farrell) thể hiện là kẻ thủ ác thích trực tiếp tạo ra hỗn loạn, muốn đối đầu Batman hơn là chỉ đạo gián tiếp theo cách The Ridder thực hiện.",
+    "cast": [
+      "Robert Pattinson",
+      "Zoë Kravitz",
+      "Paul Dano",
+      "Jeffrey Wright",
+      "John Turturro",
+      "Peter Sarsgaard"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231018-1/6ca3f656e2cb638938dacd7ba3a3865d.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231018-1/e58014050ad6ce7fbed8c3932b615073.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20231019%2FCjXwU6fp%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "739967c52d2622337bbb96033512190c80e6fd74",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20231019%2FCjXwU6fp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231018-1/6ca3f656e2cb638938dacd7ba3a3865d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-617c9294e699",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Vây Hãm 4: Kẻ Trừng Phạt",
+    "episodeTitle": "Full",
+    "tagline": "2024 · Chống tội phạm",
+    "rating": "7.2",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "&quot;Monster Cop&quot; Ma Seok-do điều tra một doanh nghiệp cờ bạc trực tuyến bất hợp pháp do cựu STS Baek và CEO thiên tài CNTT Chang đứng đầu. Ma đề xuất một liên minh bất ngờ với Jang và bắt đầu truy lùng tội phạm.",
+    "cast": [
+      "Don Lee",
+      "Kim Moo-yul",
+      "Park Ji-hwan",
+      "Lee Dong-hwi",
+      "Lee Ju-bin",
+      "Lee Beom-soo"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20251122-1/608ded01d7c45913868dff8b3856ac2e.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20251122-1/5c76720077b48b3841913794f0b94464.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251122%2Fu2ajSa0D%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "96fc7b3d43e98336eba2d407ec06c7d81f550bbf",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251122%2Fu2ajSa0D%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251122-1/608ded01d7c45913868dff8b3856ac2e.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-565da26e80bc",
+    "category": "series",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Đội Đặc Nhiệm SWAT (Phần 8)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2024 · Đặc nhiệm · Chống khủng bố",
+    "rating": "8.0",
+    "year": "2024",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Phim theo chân Daniel &quot;Hondo&quot; Harrelson, một trung sĩ đặc nhiệm kỳ cựu và các thành viên đội SWAT, trong hành trình bảo vệ sự bình yên của đường phố Los Angeles. Sau khi đội trưởng cũ của đội SWAT bị sa thải vì vô tình bắn một thiếu niên trong lúc đấu súng, Hondo được giao nhiệm vụ dẫn dắt đơn vị tinh nhuệ này. Trong vai trò mới, Hondo buộc phải nỗ lực hết mình để duy trì sự phối hợp ăn ý giữa các thành viên trong đội và đồng thời tìm cách lấy lại lòng tin của người dân vào lực lượng hành pháp.",
+    "cast": [
+      "Shemar Moore",
+      "Jay Harrington",
+      "David Lim",
+      "Patrick St. Esprit",
+      "Anna Enger Ritch",
+      "Niko Pepaj"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20251221-1/371114fb5721dc7be6f766c011e90879.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FRAXkB6Lf%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "527aeb8fec2ed1da4d5044869011e9ce8ad5cee0",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FRAXkB6Lf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "3c539e858a838730a7fc4f00b37e163004d37288",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FjUIYgPQ4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "b954c083dc533b50af3fa224545bdcbcc0c88649",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FSJpUfnYS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "ffc05bb2db7123bd0a67ac46b6b6c7cbc71a2f18",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FQPDUigUX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "c4e90105f8709fa980d35152b4d49f7dbc96814a",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FS5avbbAW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "edc737a7ecda834e4b86e748e044f03d90e93e1d",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2Fx8nrqYiQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "61123935b14da578ac9619928f088a6c069f6722",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2FiE5Hs6Xk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      },
+      {
+        "id": "dc4340aa1d14e0a4b12e2512850e63ea01c7f1e3",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251220%2Fytbu5gUx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251221-1/47b65d1c38d57abe82948b9eb30d37f1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-7cfc574209ac",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Tehran (Phần 3)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chống khủng bố",
+    "rating": "7.6",
+    "year": "2026",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Tamar, điệp viên hacker của Mossad, thâm nhập vào Tehran bằng danh tính giả để giúp phá huỷ lò phản ứng hạt nhân của Iran. Nhưng khi nhiệm vụ của cô thất bại, Tamar phải lên kế hoạch một chiến dịch làm tất cả những người cô yêu quý lâm nguy.",
+    "cast": [
+      "Niv Sultan",
+      "Shaun Toub",
+      "Shervin Alenabi",
+      "Hugh Laurie"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260111-1/7e2b010a8793e69aa2e2f81073804a6a.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260109%2FS0hcDSLC%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a8c9b2239d18ed3261be15bc5f81f829dfa37d6e",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260109%2FS0hcDSLC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "127f17aae697fa1aa1c2bdcc168268f217b42c4e",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260122%2FnjUh9rYH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "4f1630efd917c5e54d6e3121504a6b9e44e26f69",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260207%2F4UtAIQP6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "179c202e7a1a32923c6334f305566048a61c5e00",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260207%2FMghRH369%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "5d52fccdc4066d7411b03c4856f3e10d15776551",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260207%2FhmMnSbXC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "b5317f47485aa995687e5128d93d1b6c9942a540",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260214%2FMdk7sJVr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "610eb0bbc363fc9fb2a868d3641f65e2c157a503",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260221%2F7utDD6jy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      },
+      {
+        "id": "71ac04027d0bc67ebb5a2a7b5686b17a244eaf85",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260301%2F4b2rekj3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260111-1/18fecea8fc9e4eebb1b0151a1171c9fe.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-f9552e7cddeb",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Zero Day",
+    "episodeTitle": "Tập 01",
+    "tagline": "2025 · Chống khủng bố",
+    "rating": "7.0",
+    "year": "2025",
+    "badge": "Hoàn Tất (6/6)",
+    "meta": [
+      "Hoàn Tất (6/6)",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một cựu Tổng thống Hoa Kỳ được triệu tập trở lại sau nghỉ hưu để tìm ra nguồn gốc của một cuộc tấn công mạng chết chóc. Rồi mạng lưới dối trá và âm mưu dần hé mở.",
+    "cast": [
+      "Robert De Niro",
+      "Angela Bassett",
+      "Jesse Plemons",
+      "Lizzy Caplan",
+      "Connie Britton",
+      "Joan Allen"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250222-1/676dd7fe036918e415014551c45866ea.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FdfQKoebS%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b3877621c1a7190b274dea731bbab8cc8d69344f",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FdfQKoebS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      },
+      {
+        "id": "459783f7f5e83d669c61d6686a6f966f4a03f042",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2Fa4NtdpIG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      },
+      {
+        "id": "8e07db5d8c42b11168147e7586136c10656e12a4",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FD1Nc1gmX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      },
+      {
+        "id": "8585f13c4a55a1601a4584b59515a3a293f1e02f",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FPRm1GjNS%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      },
+      {
+        "id": "2631ee9b87a53c535a2c01f424bb265100c9e4b5",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FS8vpAeyD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      },
+      {
+        "id": "ab42ca066133b1e897d11c86bd4a14a2cf225d4f",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250222%2FSGC3uDkA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250222-1/1c2eb49f3d7e2c6b2f5960bb7f7560a7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-309076ac324d",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Ngày Của Chó Rừng (Phần 1)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2024 · Tình báo · Chống khủng bố",
+    "rating": "8.2",
+    "year": "2024",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bộ phim kể về một sát thủ chuyên nghiệp có biệt danh là Jackal (Chó Rừng). Anh được thuê để thực hiện một nhiệm vụ ám sát quan trọng với mức giá cao. Trong khi đó, Bianca Pullman, một đặc vụ của MI6, được giao nhiệm vụ ngăn chặn Jackal. Cuộc rượt đuổi căng thẳng và đầy kịch tính giữa Jackal và Pullman diễn ra khắp châu Âu, khiến hai người phải đối đầu trực tiếp trong một trò chơi sinh tử.",
+    "cast": [
+      "Eddie Redmayne",
+      "Lashana Lynch",
+      "Úrsula Corberó",
+      "Chukwudi Iwuji",
+      "Khalid Abdalla",
+      "Lia Williams"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20241226-1/5a38c9f8cad4d83e2bea3e3106709f6b.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FAGlaQJuO%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6b2669f6fb8900ade7bf6df7006ddf0800509ce1",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FAGlaQJuO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "0596b3d9f63f088b05c3d2862e371db31d5cecab",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FvmBn1kKL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "a18da14589cbaa152a1bbb73d3d6f9d071cd8796",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FwHVZ3seL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "747a44e34110d5e5fbf63b1999768e5be3682f27",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FhhXWvud5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "eb4d5b1f3b7f37dfa225bb5975b07af0fc752070",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FrU6E8mo8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "841396599e6c1d5d9bf07fea04daf7b70357930e",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2Fffn8AJI1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "0d7873eabddde8036b70d50849eed20fdeb07889",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FEyQIT1Ft%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "f86f673b79d7e8b480085e4776f2dd7bb3e7d4c5",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2FngTzHWKT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "a16a132ae4273483bd8b4c9593ad9f73871aede2",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2F93bR9WPg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      },
+      {
+        "id": "a70a2bd5023009334039dccee7a69aaaec249fd6",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241226%2Ffj4bMGzc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241226-1/b94966cea0280609a68f4ff449e8c942.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-6b824c2b1bf4",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "subgenre": "counter-terror",
+    "seriesName": "Giao Lộ Sullivan (Phần 4)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chống tội phạm",
+    "rating": "8.1",
+    "year": "2026",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau khi cuộc sống cá nhân lẫn sự nghiệp của bác sĩ phẫu thuật thần kinh Maggie Sullivan rơi vào khủng hoảng, cô quyết định trở về quê nhà Sullivan's Crossing. Tại đây, Maggie buộc phải đối mặt với thực tại phức tạp của mình, đồng thời đối diện với quá khứ đau thương mà cô đã cố tình trốn tránh suốt nhiều năm qua.",
+    "cast": [
+      "Morgan Kohan",
+      "Chad Michael Murray",
+      "Tom Jackson",
+      "Andrea Menard",
+      "Amalia Williamson",
+      "Lindura"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2Fcx8uTfRO%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "102c410fa4595f39bf840d7ce65d2a583bf87724",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2Fcx8uTfRO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "9f05e132718d336177953befecc0bcf12eacbe84",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2Fr61fQO1q%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "2f6a7c196144d6ad4cc4ef11c2cca5e364c6afa8",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FVu1DMcUD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "0344d7c002dda25865a60ef7d639b75293004f8e",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FqiYxsc7X%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "f10dabcb56f5c761f8f21dd42527c735ffe5944c",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FtVdN1eYE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "fcda1108e5d65f2cb44e6c6f995e3534f48d1d79",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2Fjscv8TgQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "6608870dca1bfa7c7591713a035e391e48246993",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FN7gX5ERy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "e7b8df960094ce9654a7b09eda5407a698932838",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2F2NEVWqZp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "b82cf0dbc2805c9e2a1fe2127c972d83299b634d",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2FI9dEgli0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      },
+      {
+        "id": "e495164d55c89e1daf3af73da6c3ce75ddebdccf",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260715%2F7QtCIzb3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20260715/giao-lo-sullivan-phan-4-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-35461c7b1ade",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Trận Chiến Tàn Khốc",
+    "episodeTitle": "Full",
+    "tagline": "2024 · Đặc nhiệm · Chống khủng bố",
+    "rating": "8.0",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khi một nhiệm vụ đặc biệt của Lực lượng Delta gặp trục trặc nghiêm trọng, phi công lái máy bay không người lái Reaper của Lực lượng Không quân có 48 giờ để khắc phục những gì đã biến thành một chiến dịch giải cứu hoang dã. Không có vũ khí và không có phương tiện liên lạc nào ngoài chiếc máy bay không người lái phía trên, nhiệm vụ trên mặt đất",
+    "cast": [
+      "Liam Hemsworth",
+      "Russell Crowe",
+      "Luke Hemsworth",
+      "Ricky Whittle",
+      "Milo Ventimiglia",
+      "Chika Ikogwe"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240221-1/54dd3e0f841357547de18d0821c08bea.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240221-1/f29f0a93811b570b7abf68b9694cd551.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240221%2FGBFVOuz0%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "602a2137da7c9efe6303b2f096a7ce6d0d2bce14",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240221%2FGBFVOuz0%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240221-1/54dd3e0f841357547de18d0821c08bea.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-cdfeeae42c0f",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Mật Vụ Ong",
+    "episodeTitle": "Full",
+    "tagline": "2024 · Chống tội phạm",
+    "rating": "7.3",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Jason Statham vào vai Adam Clay, một người nuôi ong cần mẫn và đơn độc. Anh có mối quan hệ tốt với bà chủ nhà, thậm chí coi bà như người thân duy nhất của mình. Thế nhưng, một sự kiện xảy ra khiến bà qua đời, và “người nuôi ong” Adam Clay quyết định bắt đầu kế hoạch trả thù tàn bạo của mình. Trong khi Clay vạch trần bí mật đằng sau đường dây lừa đảo cỡ lớn và bắt những kẻ có tội phải trả giá, thân phận thật của anh cũng dần được hé lộ.",
+    "cast": [
+      "Jason Statham",
+      "Emmy Raver-Lampman",
+      "Bobby Naderi",
+      "Josh Hutcherson",
+      "Jeremy Irons",
+      "David Witts"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250604-1/b8bd87be9d6fbbafa77ce4e17e43f958.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250604-1/95191b6457d6487877fc41566a9cfe32.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250604%2FbmXplTYq%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "763ad8f0b16fd849278f7730bc86044def51c73a",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250604%2FbmXplTYq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250604-1/b8bd87be9d6fbbafa77ce4e17e43f958.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-c5b7fd108fba",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Sự Thật Ngầm",
+    "episodeTitle": "Full",
+    "tagline": "2024 · Chống tội phạm",
+    "rating": "8.0",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một cựu thủy quân lục chiến đối mặt với nạn tham nhũng ở một thị trấn nhỏ khi cơ quan hành pháp địa phương tịch thu một cách bất công số tiền mà anh cần để bảo lãnh em họ mình.",
+    "cast": [
+      "Aaron Pierre",
+      "Don Johnson",
+      "AnnaSophia Robb",
+      "Emory Cohen",
+      "David Denman",
+      "Oscar Gale"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240912-1/43638816b5103cdf43687077223ed687.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240912-1/4124463c3f853d3ea814915c32253cbd.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240912%2Fs3ADibk3%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "19c5db899716ff4450e5f4e4d6fa69a07ae2dcc0",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240912%2Fs3ADibk3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240912-1/43638816b5103cdf43687077223ed687.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-d85bc0a6fab3",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "Phi Vụ Toàn Sao",
+    "episodeTitle": "Full",
+    "tagline": "2023 · Tình báo · Chống khủng bố",
+    "rating": "8.0",
+    "year": "2023",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2023",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Nội dung phim xoay quanh đặc vụ M16 Orson Fortune (do Jason Statham thủ vai) và nhóm đặc nhiệm cool ngầu cùng thực hiện nhiệm vụ ngăn chặn âm mưu trao đổi &quot;món hàng&quot; khiến nhiều người &quot;đăng xuất hàng loạt&quot;. Sinh mạng của nhiều quốc gia đều phụ thuộc vào phi vụ này.",
+    "cast": [
+      "Jason Statham",
+      "Aubrey Plaza",
+      "Josh Hartnett",
+      "Hugh Grant",
+      "Cary Elwes",
+      "Bugzy Malone"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20230918-1/605ab7364fecdefc46ec76de91bbab3b.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20230918-1/eba6dda2fb663d8e8314d61e8a94024b.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240808%2FRVDcn8ws%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "8429b9783926af512c7681a29d4184ba8e7ffe55",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240808%2FRVDcn8ws%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20230918-1/605ab7364fecdefc46ec76de91bbab3b.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-5f7f0159243f",
+    "category": "series",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "subgenre": "counter-terror",
+    "seriesName": "IC 814: Không tặc Kandahar",
+    "episodeTitle": "Tập 01",
+    "tagline": "2024 · Chống khủng bố",
+    "rating": "6.3",
+    "year": "2024",
+    "badge": "Hoàn Tất (6/6)",
+    "meta": [
+      "Hoàn Tất (6/6)",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khi chuyến bay IC 814 bị cướp trên đường đến Delhi, hàng trăm sinh mạng bị đe dọa khi đất nước này đối mặt với cuộc khủng hoảng hàng không kéo dài nhất và đáng báo động nhất.",
+    "cast": [
+      "Vijay Varma",
+      "Naseeruddin Shah",
+      "Pankaj Kapur",
+      "Arvind Swamy",
+      "Dia Mirza",
+      "Patralekhaa"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240922-1/14faebfa746bd39a899fc4f387c9bdce.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FgBjmYlgy%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9eb4b6b5c3866c74a58c4f763059d53e33ee7c10",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FgBjmYlgy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      },
+      {
+        "id": "74a0315c88acf7df0fef37eb157937907f4ce9c2",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FNN8LoYAW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      },
+      {
+        "id": "5f0e1370d0f0094b775e10df9d6a8f8769341008",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FTe4xhbAs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      },
+      {
+        "id": "7af32cf0e9fec0616d6828668b91031cff311351",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FyRidR6ye%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      },
+      {
+        "id": "927d27dedea15345eb59ce3798e33ccc95616cd9",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2F0wEDpHUa%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      },
+      {
+        "id": "5e5bd90f9d554dc6e159f38f56c17fd335f438cc",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20240922%2FHHLYMCwt%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240922-1/7c0b002caa88b367028f3ce425833d90.jpg"
+      }
+    ]
   }
 ]

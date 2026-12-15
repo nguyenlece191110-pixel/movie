@@ -19,6 +19,7 @@ export const GENRE_FILTERS = [
   { id: 'films', label: 'Phim lẻ' },
   { id: 'vietnam', label: 'Phim Việt Nam' },
   { id: 'action', label: 'Hành động' },
+  { id: 'counter-terror', label: 'Chống khủng bố' },
   { id: 'thriller', label: 'Tâm lý · Trinh thám' },
   { id: 'horror', label: 'Kinh dị' },
   { id: 'comedy', label: 'Hài hước' },

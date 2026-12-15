@@ -255,6 +255,9 @@ export default function App() {
     if (catalogFilter === 'tokusatsu') {
       return MOVIES_CATALOG.filter((m) => m.subgenre === 'tokusatsu');
     }
+    if (catalogFilter === 'counter-terror') {
+      return MOVIES_CATALOG.filter((m) => m.subgenre === 'counter-terror');
+    }
     return MOVIES_CATALOG.filter((m) => m.genre === catalogFilter);
   }, [catalogFilter]);
 
