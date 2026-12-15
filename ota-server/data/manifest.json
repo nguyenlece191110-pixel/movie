@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.20.zip",
-    "bundleSizeBytes":  1160907,
+    "bundleFile":  "lumiflix-web-v1.0.21.zip",
+    "bundleSizeBytes":  1161463,
     "changelog":  [
-                      "Them nut Che banner QC (mo mep duoi/tren/ca hai) luu tuy chon trong trinh phat phim"
+                      "Tu dong nhan dien banner QC bang canvas, tang chieu cao che kin 18.5% ca 2 dong chu"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:53:29.9408967Z",
-    "sha256":  "5d0fd924543d29937391a880a50e34a883a22a5627a21ab3e628867e588c7971",
-    "version":  "1.0.20"
+    "releasedAt":  "2026-12-15T05:59:34.5172674Z",
+    "sha256":  "f43b9e06df3f712b2e51ea55f5b5e357e8a9a854716886526e3407ff4a288452",
+    "version":  "1.0.21"
 }

@@ -6,13 +6,63 @@ import { clampSeekTime, formatTime } from '../utils/playerTime';
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 const PROGRESS_KEY = 'kinolink.playbackProgress.v1';
 const MASK_BANNER_KEY = 'lumiflix.maskBannerMode.v1';
-const MASK_MODES = ['off', 'bottom', 'top', 'both'];
+const MASK_MODES = ['auto', 'top', 'bottom', 'both', 'off'];
 const MASK_LABELS = {
-  off: 'Che banner QC (Tắt)',
-  bottom: 'Che banner QC: Dưới',
-  top: 'Che banner QC: Trên',
-  both: 'Che banner QC: Trên & Dưới',
+  auto: 'Che banner QC: Tự động',
+  top: 'Che banner QC: Luôn che trên',
+  bottom: 'Che banner QC: Luôn che dưới',
+  both: 'Che banner QC: Cả trên & dưới',
+  off: 'Che banner QC: Tắt',
 };
+
+function detectTopBannerText(video, canvas) {
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  if (!vw || !vh || video.readyState < 2) return false;
+  const cw = 180;
+  const ch = 36;
+  if (canvas.width !== cw) canvas.width = cw;
+  if (canvas.height !== ch) canvas.height = ch;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return false;
+
+  // Sample only top 18% band where sponsor text appears
+  ctx.drawImage(video, 0, 0, vw, Math.round(vh * 0.18), 0, 0, cw, ch);
+  const { data } = ctx.getImageData(0, 0, cw, ch);
+
+  const xStart = Math.floor(cw * 0.06);
+  const xEnd = Math.floor(cw * 0.94);
+  let textLikeRows = 0;
+  let strongRowFound = false;
+
+  for (let y = 3; y < ch - 2; y += 2) {
+    let transitions = 0;
+    let brightPixels = 0;
+    let darkPixels = 0;
+    let prevLum = 0;
+    for (let x = xStart; x < xEnd; x++) {
+      const idx = (y * cw + x) * 4;
+      const r = data[idx];
+      const g = data[idx + 1];
+      const b = data[idx + 2];
+      const lum = r * 0.299 + g * 0.587 + b * 0.114;
+      if (lum > 185) brightPixels++;
+      else if (lum < 75) darkPixels++;
+      if (x > xStart && Math.abs(lum - prevLum) >= 58) {
+        transitions++;
+      }
+      prevLum = lum;
+    }
+    const span = xEnd - xStart;
+    const hasContrastMix = brightPixels >= 6 && darkPixels >= span * 0.15;
+    if (hasContrastMix && transitions >= 14) {
+      textLikeRows++;
+      if (transitions >= 22) strongRowFound = true;
+    }
+  }
+
+  return strongRowFound || textLikeRows >= 3;
+}
 
 function readProgress(url) {
   try {
@@ -83,11 +133,12 @@ export default function TheaterPlayer({
   const [maskMode, setMaskMode] = useState(() => {
     try {
       const saved = window.localStorage.getItem(MASK_BANNER_KEY);
-      return MASK_MODES.includes(saved) ? saved : 'off';
+      return MASK_MODES.includes(saved) ? saved : 'auto';
     } catch {
-      return 'off';
+      return 'auto';
     }
   });
+  const [autoBannerActive, setAutoBannerActive] = useState(false);
 
   const cycleMaskMode = () => {
     setMaskMode((curr) => {
@@ -126,6 +177,43 @@ export default function TheaterPlayer({
   useEffect(() => {
     setIntroSkipped(false);
   }, [item?.id, item?.streamUrl]);
+
+  const effectiveTopMask = maskMode === 'top' || maskMode === 'both' || (maskMode === 'auto' && autoBannerActive);
+  const effectiveBottomMask = maskMode === 'bottom' || maskMode === 'both';
+
+  // Auto-detect burned-in sponsor banner text in top 18% of video frame
+  useEffect(() => {
+    if (maskMode !== 'auto' || isIframe || status !== 'ready') {
+      setAutoBannerActive(false);
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    let hits = 0;
+    let misses = 0;
+    let tainted = false;
+
+    const timer = window.setInterval(() => {
+      const video = videoRef.current;
+      if (!video || video.paused || tainted) return;
+      try {
+        const detected = detectTopBannerText(video, canvas);
+        if (detected) {
+          hits++;
+          misses = 0;
+          if (hits >= 2) setAutoBannerActive(true);
+        } else {
+          misses++;
+          hits = 0;
+          if (misses >= 3) setAutoBannerActive(false);
+        }
+      } catch {
+        // Canvas tainted by non-CORS source; stop polling cleanly
+        tainted = true;
+      }
+    }, 450);
+
+    return () => window.clearInterval(timer);
+  }, [maskMode, isIframe, status, item?.id, item?.streamUrl]);
 
   const handleSkipIntro = (e) => {
     e?.stopPropagation?.();
@@ -586,6 +674,7 @@ export default function TheaterPlayer({
           <>
             <video
               ref={videoRef}
+              crossOrigin="anonymous"
               playsInline
               onClick={togglePlay}
               onDoubleClick={(e) => {
@@ -715,17 +804,25 @@ export default function TheaterPlayer({
       </div>
 
       {/* Netflix-style Bottom Controls HUD (for HTML5 / HLS video) */}
-      {/* Optional frosted banner-mask overlay to obscure burned-in sponsor text */}
-      {!isIframe && (maskMode === 'top' || maskMode === 'both') && (
+      {/* Full-coverage frosted banner-mask overlay (auto or manual) */}
+      {!isIframe && effectiveTopMask && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[11%] z-[8] bg-gradient-to-b from-black/92 via-black/78 to-transparent backdrop-blur-[10px]"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
+          }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-200"
         />
       )}
-      {!isIframe && (maskMode === 'bottom' || maskMode === 'both') && (
+      {!isIframe && effectiveBottomMask && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[11.5%] z-[8] bg-gradient-to-t from-black/92 via-black/78 to-transparent backdrop-blur-[10px]"
+          style={{
+            background:
+              'linear-gradient(0deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.94) 76%, rgba(0,0,0,0.72) 90%, rgba(0,0,0,0) 100%)',
+          }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[18.5%] z-[8] backdrop-blur-[18px] transition-opacity duration-200"
         />
       )}
 
@@ -991,7 +1088,15 @@ export default function TheaterPlayer({
                 </svg>
                 {maskMode !== 'off' && (
                   <span className="hidden md:inline text-[11px] font-semibold whitespace-nowrap">
-                    {maskMode === 'bottom' ? 'Dưới' : maskMode === 'top' ? 'Trên' : 'T+D'}
+                    {maskMode === 'auto'
+                      ? autoBannerActive
+                        ? 'Tự động (Bật)'
+                        : 'Tự động'
+                      : maskMode === 'bottom'
+                        ? 'Dưới'
+                        : maskMode === 'top'
+                          ? 'Trên'
+                          : 'T+D'}
                   </span>
                 )}
               </button>
