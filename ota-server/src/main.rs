@@ -297,7 +297,7 @@ async fn main() {
         .unwrap_or_else(|_| "lumiflix-dev-admin".to_string());
 
     let initial_manifest = load_manifest(&data_dir);
-    let auth = AuthState::load(&data_dir);
+    let auth = AuthState::load_with_cloud(&data_dir).await;
     let state = AppState {
         data_dir,
         bundles_dir,

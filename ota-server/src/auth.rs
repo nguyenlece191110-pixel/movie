@@ -70,9 +70,36 @@ pub struct AuthStoreData {
 }
 
 #[derive(Clone)]
+pub struct SupabaseConfig {
+    pub url: String,
+    pub service_key: String,
+    pub client: reqwest::Client,
+}
+
+impl SupabaseConfig {
+    pub fn from_env() -> Option<Self> {
+        let url = std::env::var("SUPABASE_URL").ok()?.trim().trim_end_matches('/').to_string();
+        let service_key = std::env::var("SUPABASE_SERVICE_ROLE_KEY")
+            .or_else(|_| std::env::var("SUPABASE_SERVICE_KEY"))
+            .ok()?
+            .trim()
+            .to_string();
+        if url.is_empty() || service_key.is_empty() {
+            return None;
+        }
+        let client = reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(10))
+            .build()
+            .ok()?;
+        Some(Self { url, service_key, client })
+    }
+}
+
+#[derive(Clone)]
 pub struct AuthState {
     pub db_path: PathBuf,
     pub data: Arc<RwLock<AuthStoreData>>,
+    pub supabase: Option<SupabaseConfig>,
 }
 
 impl AuthState {
@@ -85,7 +112,36 @@ impl AuthState {
         Self {
             db_path,
             data: Arc::new(RwLock::new(data)),
+            supabase: None,
         }
+    }
+
+    pub async fn load_with_cloud(data_dir: &Path) -> Self {
+        let mut state = Self::load(data_dir);
+        let Some(sb) = SupabaseConfig::from_env() else {
+            return state;
+        };
+
+        let endpoint = format!("{}/rest/v1/lumiflix_store?id=eq.main&select=data", sb.url);
+        if let Ok(resp) = sb
+            .client
+            .get(&endpoint)
+            .header("apikey", &sb.service_key)
+            .header("Authorization", format!("Bearer {}", sb.service_key))
+            .send()
+            .await
+        {
+            if let Ok(rows) = resp.json::<Vec<serde_json::Value>>().await {
+                if let Some(first_data) = rows.first().and_then(|r| r.get("data")) {
+                    if let Ok(parsed) = serde_json::from_value::<AuthStoreData>(first_data.clone()) {
+                        println!("Loaded {} accounts & {} orders from Supabase.", parsed.accounts.len(), parsed.billing_orders.len());
+                        *state.data.write().await = parsed;
+                    }
+                }
+            }
+        }
+        state.supabase = Some(sb);
+        state
     }
 
     pub fn persist(&self, store: &AuthStoreData) -> Result<(), String> {
@@ -93,6 +149,28 @@ impl AuthState {
         let json = serde_json::to_string_pretty(store).map_err(|e| e.to_string())?;
         fs::write(&tmp_path, json).map_err(|e| e.to_string())?;
         fs::rename(&tmp_path, &self.db_path).map_err(|e| e.to_string())?;
+
+        if let Some(sb) = self.supabase.clone() {
+            if let Ok(val) = serde_json::to_value(store) {
+                tokio::spawn(async move {
+                    let body = serde_json::json!({
+                        "id": "main",
+                        "data": val,
+                        "updated_at": chrono::Utc::now().to_rfc3339(),
+                    });
+                    let _ = sb
+                        .client
+                        .post(format!("{}/rest/v1/lumiflix_store", sb.url))
+                        .header("apikey", &sb.service_key)
+                        .header("Authorization", format!("Bearer {}", sb.service_key))
+                        .header("Prefer", "resolution=merge-duplicates")
+                        .json(&body)
+                        .send()
+                        .await;
+                });
+            }
+        }
+
         Ok(())
     }
 }
