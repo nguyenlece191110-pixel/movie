@@ -165,12 +165,15 @@ function TopTenRow({ items, onSelectMovie }) {
 
         <div
           ref={railRef}
-          className="scrollbar-dark flex items-end gap-[24px] sm:gap-[32px] overflow-x-auto pl-[20px] sm:pl-[28px] pr-[16px] pt-[10px] pb-[14px] snap-x snap-mandatory"
+          className="scrollbar-dark flex items-center gap-[18px] sm:gap-[26px] overflow-x-auto pl-[34px] sm:pl-[30px] pr-[20px] pt-[10px] pb-[14px] snap-x snap-mandatory"
         >
           {items.map((movie, idx) => {
             const rank = idx + 1;
             const title = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
             const showNewTag = Number(movie.year) >= 2025;
+            const isDouble = rank >= 10;
+            const svgViewBox = isDouble ? '0 0 185 200' : rank === 1 ? '0 0 92 200' : '0 0 128 200';
+            const svgWidthClass = isDouble ? 'w-[168px] sm:w-[196px]' : rank === 1 ? 'w-[84px] sm:w-[98px]' : 'w-[118px] sm:w-[136px]';
 
             return (
               <button
@@ -178,25 +181,33 @@ function TopTenRow({ items, onSelectMovie }) {
                 type="button"
                 onClick={() => onSelectMovie(movie)}
                 aria-label={`Hạng ${rank}: ${title}`}
-                className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-end transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-20"
+                className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-stretch transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-20"
               >
-                {/* Huge tall hollow Netflix numeral placed cleanly to the left behind the poster */}
-                <span
+                {/* Tall outlined Netflix numeral locked to exact poster height (top-to-bottom flush) */}
+                <svg
                   aria-hidden="true"
-                  className={`select-none pointer-events-none font-black leading-[0.8] text-[#0b0b0e] mr-[-20px] sm:mr-[-26px] z-0 ${
-                    rank === 10
-                      ? 'text-[108px] sm:text-[138px] tracking-[-0.1em]'
-                      : 'text-[128px] sm:text-[162px] tracking-[-0.04em]'
-                  }`}
-                  style={{
-                    WebkitTextStroke: '3px rgba(130, 130, 136, 0.72)',
-                    fontFamily: 'Impact, "Arial Black", system-ui, sans-serif',
-                  }}
+                  viewBox={svgViewBox}
+                  preserveAspectRatio="xMaxYMid meet"
+                  className={`select-none pointer-events-none h-[186px] sm:h-[216px] ${svgWidthClass} shrink-0 mr-[-18px] sm:mr-[-22px] z-0 overflow-visible`}
                 >
-                  {rank}
-                </span>
+                  <text
+                    x={isDouble ? '181' : rank === 1 ? '88' : '124'}
+                    y="195"
+                    textAnchor="end"
+                    fill="#0b0b0e"
+                    stroke="rgba(145, 145, 152, 0.78)"
+                    strokeWidth="5"
+                    strokeLinejoin="round"
+                    fontFamily='"Arial Black", "Helvetica Neue", Arial, sans-serif'
+                    fontWeight="900"
+                    fontSize={isDouble ? '252' : '266'}
+                    letterSpacing={isDouble ? '-18' : '-6'}
+                  >
+                    {rank}
+                  </text>
+                </svg>
 
-                <div className="relative z-10 w-[124px] sm:w-[144px] aspect-[2/3] rounded-[10px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
+                <div className="relative z-10 w-[124px] sm:w-[144px] h-[186px] sm:h-[216px] rounded-[10px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
                   <img
                     src={movie.posterUrl}
                     alt={title}
