@@ -62,7 +62,7 @@ function LandscapePreviewCard({
         className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
       >
         <div
-          className={`relative aspect-[16/9] rounded-[8px] overflow-hidden bg-[#18181b] border transition-colors shadow-[0_10px_28px_-12px_rgba(0,0,0,0.85)] ${
+          className={`relative aspect-[16/9] rounded-[10px] overflow-hidden bg-[#18181b] border transition-colors shadow-[0_10px_28px_-12px_rgba(0,0,0,0.85)] ${
             isCurrent
               ? 'border-white/80 ring-1 ring-white/50'
               : 'border-white/8 group-hover:border-white/30'
@@ -165,7 +165,7 @@ function TopTenRow({ items, onSelectMovie }) {
 
         <div
           ref={railRef}
-          className="scrollbar-dark flex items-end gap-[26px] sm:gap-[36px] overflow-x-auto pl-[30px] sm:pl-[44px] pr-[16px] pt-[10px] pb-[14px] snap-x snap-mandatory"
+          className="scrollbar-dark flex items-end gap-[24px] sm:gap-[32px] overflow-x-auto pl-[20px] sm:pl-[28px] pr-[16px] pt-[10px] pb-[14px] snap-x snap-mandatory"
         >
           {items.map((movie, idx) => {
             const rank = idx + 1;
@@ -196,7 +196,7 @@ function TopTenRow({ items, onSelectMovie }) {
                   {rank}
                 </span>
 
-                <div className="relative z-10 w-[124px] sm:w-[144px] aspect-[2/3] rounded-[6px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
+                <div className="relative z-10 w-[124px] sm:w-[144px] aspect-[2/3] rounded-[10px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
                   <img
                     src={movie.posterUrl}
                     alt={title}

@@ -65,7 +65,7 @@ export default function HoverPreviewCard({
         className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
       >
         <div
-          className={`relative aspect-[2/3] rounded-[6px] overflow-hidden bg-[#141414] border transition-all duration-300 ease-cinema shadow-[0_10px_28px_-12px_rgba(0,0,0,0.8)] group-hover:shadow-[0_24px_50px_-14px_rgba(0,0,0,0.92)] ${
+          className={`relative aspect-[2/3] rounded-[10px] overflow-hidden bg-[#141414] border transition-all duration-300 ease-cinema shadow-[0_10px_28px_-12px_rgba(0,0,0,0.8)] group-hover:shadow-[0_24px_50px_-14px_rgba(0,0,0,0.92)] ${
             isCurrent
               ? 'border-[#e50914]/90 ring-1 ring-[#e50914]/70'
               : 'border-white/8 group-hover:border-white/25'

@@ -21,16 +21,16 @@ export default function MediaRail({
     <section
       id="media-rail"
       aria-label="Tiếp tục xem"
-      className="relative z-[2] w-full px-[20px] pt-[10px] pb-[32px] min-[621px]:px-[56px] min-[621px]:pt-[14px] min-[621px]:pb-[42px]"
+      className="relative z-[2] w-full bg-[#0b0b0e] px-[14px] min-[621px]:px-[40px] pt-[12px] pb-[28px]"
     >
-      <div className="flex items-baseline justify-between gap-[16px] mb-[14px]">
+      <div className="flex items-baseline justify-between gap-[16px] mb-[12px]">
         <h2 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.012em] m-0 text-white">
           Tiếp tục xem
         </h2>
       </div>
 
       {historyItems.length === 0 ? (
-        <div className="rounded-[4px] border border-white/10 bg-[#141414]/80 px-[20px] py-[22px] text-[13.5px] text-white/55">
+        <div className="rounded-[10px] border border-white/10 bg-[#141414]/80 px-[20px] py-[22px] text-[13.5px] text-white/55">
           Chưa có phim đã xem. Bấm phát một bộ phim để tự động lưu vị trí xem dở tại đây.
         </div>
       ) : (
@@ -63,7 +63,7 @@ export default function MediaRail({
               return (
                 <article
                   key={key}
-                  className="group relative shrink-0 w-[232px] sm:w-[264px] lg:w-[286px] snap-start"
+                  className="group relative shrink-0 w-[238px] sm:w-[272px] lg:w-[296px] snap-start"
                 >
                   <button
                     type="button"
@@ -71,7 +71,7 @@ export default function MediaRail({
                     className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
                   >
                     {/* Pure 16:9 Netflix thumbnail */}
-                    <div className="relative aspect-[16/9] rounded-[4px] overflow-hidden bg-[#18181b] transition-transform duration-200 ease-cinema group-hover:scale-[1.03] group-hover:shadow-[0_14px_30px_rgba(0,0,0,0.85)]">
+                    <div className="relative aspect-[16/9] rounded-[10px] overflow-hidden bg-[#18181b] border border-white/8 group-hover:border-white/28 transition-all duration-200 ease-cinema group-hover:scale-[1.03] group-hover:shadow-[0_14px_30px_rgba(0,0,0,0.85)]">
                       <MovieAvatar
                         title={entry.seriesName}
                         posterUrl={entry.backdropUrl || entry.posterUrl}

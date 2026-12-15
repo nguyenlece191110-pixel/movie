@@ -15,7 +15,7 @@ export default function TopBar({
   const displayInitial = userProfile?.initial || BRAND.profileInitial;
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-30 bg-[#0b0b0e]/95 backdrop-blur-md flex items-center gap-[16px] min-[621px]:gap-[28px] px-[20px] py-[12px] min-[621px]:px-[44px] min-[621px]:py-[14px]">
+    <header className="sticky top-0 left-0 right-0 z-30 bg-[#0b0b0e]/95 backdrop-blur-md flex items-center gap-[16px] min-[621px]:gap-[28px] px-[14px] py-[12px] min-[621px]:px-[40px] min-[621px]:py-[14px]">
       {/* Mobile burger button */}
       <button
         type="button"
