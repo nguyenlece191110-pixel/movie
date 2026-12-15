@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import HoverPreviewCard from './HoverPreviewCard';
+import NetflixHoverModal from './NetflixHoverModal';
 import { GENRE_FILTERS } from '../data/catalog';
-import { useHlsPreview } from '../utils/useHlsPreview';
 
 const PAGE_SIZE = 24;
 
@@ -9,52 +9,80 @@ function LandscapePreviewCard({
   movie,
   isCurrent,
   isTopTen = false,
+  isInWatchlist = false,
   onSelectMovie,
   onQuickPlayMovie,
+  onToggleWatchlistMovie,
 }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [previewActive, setPreviewActive] = useState(false);
-  const hoverTimerRef = useRef(null);
-  const videoRef = useRef(null);
+  const cardRef = useRef(null);
+  const openTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const [hoverRect, setHoverRect] = useState(null);
 
   const displayTitle = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
   const thumbUrl = movie.backdropUrl || movie.posterUrl || '';
-  const streamUrl = movie.streamUrl || movie.episodes?.[0]?.streamUrl || '';
+
+  const clearTimers = () => {
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearTimers, []);
 
   useEffect(() => {
-    if (!isHovered) {
-      if (hoverTimerRef.current) {
-        clearTimeout(hoverTimerRef.current);
-        hoverTimerRef.current = null;
-      }
-      setPreviewActive(false);
-      return;
-    }
-    if (!streamUrl) return;
-    hoverTimerRef.current = setTimeout(() => setPreviewActive(true), 280);
+    if (!hoverRect) return;
+    const handleDismiss = () => setHoverRect(null);
+    window.addEventListener('scroll', handleDismiss, true);
+    window.addEventListener('resize', handleDismiss);
     return () => {
-      if (hoverTimerRef.current) {
-        clearTimeout(hoverTimerRef.current);
-        hoverTimerRef.current = null;
-      }
+      window.removeEventListener('scroll', handleDismiss, true);
+      window.removeEventListener('resize', handleDismiss);
     };
-  }, [isHovered, streamUrl]);
+  }, [hoverRect]);
 
-  const { isPlaying, failed } = useHlsPreview({
-    videoRef,
-    streamUrl,
-    active: previewActive,
-    isMuted: true,
-    seekOffsetSeconds: 28,
-    preferLowQuality: true,
-    maxDurationSeconds: 20,
-  });
+  const handleMouseEnter = () => {
+    if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) return;
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (hoverRect) return;
+    openTimerRef.current = setTimeout(() => {
+      if (cardRef.current) {
+        setHoverRect(cardRef.current.getBoundingClientRect());
+      }
+    }, 300);
+  };
+
+  const handleMouseLeave = () => {
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    closeTimerRef.current = setTimeout(() => {
+      setHoverRect(null);
+    }, 120);
+  };
+
+  const handleKeepOpen = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
 
   return (
     <article
-      className="group relative shrink-0 w-[238px] sm:w-[272px] lg:w-[296px] snap-start transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-30"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      ref={cardRef}
+      className="group relative shrink-0 w-[238px] sm:w-[272px] lg:w-[296px] snap-start"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       <button
         type="button"
@@ -62,7 +90,7 @@ function LandscapePreviewCard({
         className="w-full text-left bg-transparent border-0 p-0 cursor-pointer block"
       >
         <div
-          className={`relative aspect-[16/9] rounded-[10px] overflow-hidden bg-[#18181b] border transition-colors shadow-[0_10px_28px_-12px_rgba(0,0,0,0.85)] ${
+          className={`relative aspect-[16/9] rounded-[8px] overflow-hidden bg-[#18181b] border transition-colors shadow-[0_10px_28px_-12px_rgba(0,0,0,0.85)] ${
             isCurrent
               ? 'border-white/80 ring-1 ring-white/50'
               : 'border-white/8 group-hover:border-white/30'
@@ -78,27 +106,15 @@ function LandscapePreviewCard({
             />
           )}
 
-          {previewActive && !failed && (
-            <video
-              ref={videoRef}
-              muted
-              playsInline
-              aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                isPlaying ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          )}
-
           {/* Bottom title gradient scrim */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/88 via-black/32 to-transparent"
           />
 
-          {/* Iconic tiny red TOP 10 corner badge (matches screenshot) */}
+          {/* Tiny red TOP 10 corner badge */}
           {isTopTen && (
-            <span className="absolute top-[0px] left-[8px] z-[2] px-[5px] py-[4px] rounded-b-[3px] bg-[#e50914] text-white text-[8.5px] font-black leading-[1.05] text-center tracking-[0.02em] shadow">
+            <span className="absolute top-0 left-[8px] z-[2] px-[5px] py-[4px] rounded-b-[3px] bg-[#e50914] text-white text-[8.5px] font-black leading-[1.05] text-center tracking-[0.02em] shadow">
               TOP
               <br />
               10
@@ -108,28 +124,32 @@ function LandscapePreviewCard({
           {/* Overlaid crisp movie title */}
           <h3
             title={displayTitle}
-            className="absolute left-[12px] right-[44px] bottom-[10px] z-[2] text-[15px] sm:text-[16px] font-extrabold tracking-[-0.015em] leading-[1.15] text-white m-0 line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+            className="absolute left-[12px] right-[12px] bottom-[10px] z-[2] text-[15px] sm:text-[16px] font-extrabold tracking-[-0.015em] leading-[1.15] text-white m-0 line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
           >
             {displayTitle}
           </h3>
-
-          {/* Compact hover quick-play button */}
-          <span
-            role="button"
-            tabIndex={-1}
-            aria-label={`Phát ngay ${displayTitle}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onQuickPlayMovie(movie);
-            }}
-            className="absolute right-[10px] bottom-[10px] z-[3] w-[30px] h-[30px] rounded-full bg-white text-[#111] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 shadow-lg hover:bg-[#e50914] hover:text-white"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.6 19 12 7 19.4z" />
-            </svg>
-          </span>
         </div>
       </button>
+
+      {hoverRect && (
+        <NetflixHoverModal
+          movie={movie}
+          anchorRect={hoverRect}
+          isInWatchlist={isInWatchlist}
+          isTopTen={isTopTen}
+          onKeepOpen={handleKeepOpen}
+          onClose={handleMouseLeave}
+          onPlay={(m) => {
+            setHoverRect(null);
+            onQuickPlayMovie(m);
+          }}
+          onToggleWatchlist={(m) => onToggleWatchlistMovie?.(m)}
+          onMoreInfo={(m) => {
+            setHoverRect(null);
+            onSelectMovie(m);
+          }}
+        />
+      )}
     </article>
   );
 }
@@ -247,8 +267,10 @@ function LandscapeCarouselRow({
   items,
   selectedMovieId,
   topTenIds,
+  watchlistSet,
   onSelectMovie,
   onQuickPlayMovie,
+  onToggleWatchlistMovie,
   onSeeAll,
 }) {
   const railRef = useRef(null);
@@ -302,8 +324,10 @@ function LandscapeCarouselRow({
               movie={movie}
               isCurrent={movie.id === selectedMovieId}
               isTopTen={topTenIds.has(movie.id)}
+              isInWatchlist={watchlistSet?.has(movie.id)}
               onSelectMovie={onSelectMovie}
               onQuickPlayMovie={onQuickPlayMovie}
+              onToggleWatchlistMovie={onToggleWatchlistMovie}
             />
           ))}
         </div>
@@ -327,8 +351,10 @@ function SpotlightCollectionRow({
   items,
   selectedMovieId,
   topTenIds,
+  watchlistSet,
   onSelectMovie,
   onQuickPlayMovie,
+  onToggleWatchlistMovie,
   onExploreAll,
 }) {
   const railRef = useRef(null);
@@ -410,8 +436,10 @@ function SpotlightCollectionRow({
                 movie={movie}
                 isCurrent={movie.id === selectedMovieId}
                 isTopTen={topTenIds.has(movie.id)}
+                isInWatchlist={watchlistSet?.has(movie.id)}
                 onSelectMovie={onSelectMovie}
                 onQuickPlayMovie={onQuickPlayMovie}
+                onToggleWatchlistMovie={onToggleWatchlistMovie}
               />
             ))}
           </div>
@@ -436,12 +464,15 @@ export default function MovieCatalogGrid({
   movies,
   selectedMovieId,
   activeFilter,
+  watchlistIds = [],
   onFilterChange,
   onSelectMovie,
   onQuickPlayMovie,
+  onToggleWatchlistMovie,
   continueWatchingSlot = null,
 }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const watchlistSet = useMemo(() => new Set(watchlistIds), [watchlistIds]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -551,8 +582,10 @@ export default function MovieCatalogGrid({
               items={row.items}
               selectedMovieId={selectedMovieId}
               topTenIds={topTenIds}
+              watchlistSet={watchlistSet}
               onSelectMovie={onSelectMovie}
               onQuickPlayMovie={onQuickPlayMovie}
+              onToggleWatchlistMovie={onToggleWatchlistMovie}
               onSeeAll={row.filterId ? () => onFilterChange(row.filterId) : undefined}
             />
           ))}
@@ -590,8 +623,10 @@ export default function MovieCatalogGrid({
             items={spotlightItems}
             selectedMovieId={selectedMovieId}
             topTenIds={topTenIds}
+            watchlistSet={watchlistSet}
             onSelectMovie={onSelectMovie}
             onQuickPlayMovie={onQuickPlayMovie}
+            onToggleWatchlistMovie={onToggleWatchlistMovie}
             onExploreAll={() => onFilterChange('series')}
           />
 
@@ -602,8 +637,10 @@ export default function MovieCatalogGrid({
               items={row.items}
               selectedMovieId={selectedMovieId}
               topTenIds={topTenIds}
+              watchlistSet={watchlistSet}
               onSelectMovie={onSelectMovie}
               onQuickPlayMovie={onQuickPlayMovie}
+              onToggleWatchlistMovie={onToggleWatchlistMovie}
               onSeeAll={row.filterId ? () => onFilterChange(row.filterId) : undefined}
             />
           ))}

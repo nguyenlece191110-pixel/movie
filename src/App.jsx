@@ -473,6 +473,16 @@ export default function App() {
           movies={filteredMovies}
           selectedMovieId={selectedMovie.id}
           activeFilter={catalogFilter}
+          watchlistIds={watchlistIds}
+          onToggleWatchlistMovie={(movie) => {
+            if (!movie?.id) return;
+            const title = movie.seriesName || movie.episodeTitle;
+            setWatchlistIds((prev) => {
+              const exists = prev.includes(movie.id);
+              showToast(exists ? `Đã xóa "${title}" khỏi danh sách` : `Đã thêm "${title}" vào danh sách`);
+              return exists ? prev.filter((id) => id !== movie.id) : [...prev, movie.id];
+            });
+          }}
           continueWatchingSlot={
             <MediaRail
               embedded
