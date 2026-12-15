@@ -79,14 +79,43 @@ export default function TopBar({
         </ul>
       </nav>
 
-      {/* Right actions: Search, Notifications, Profile */}
-      <div className="ml-auto flex items-center gap-[14px] min-[621px]:gap-[18px]">
+      {/* Right actions: Search pill, Notifications, Profile */}
+      <div className="ml-auto flex items-center gap-[12px] min-[621px]:gap-[16px]">
+        {/* Desktop Netflix 2026 rounded pill search bar */}
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          aria-label="Tìm kiếm phim, diễn viên, thể loại"
+          title="Tìm kiếm"
+          className="hidden sm:flex items-center gap-[10px] w-[196px] lg:w-[250px] h-[36px] px-[14px] rounded-full bg-[#1b1b1e]/95 border border-white/35 hover:border-white/65 text-left cursor-pointer transition-colors"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="text-white/95 shrink-0"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M16.4 16.4 21 21" />
+          </svg>
+          <span className="text-[13px] text-white/45 truncate">
+            Tên phim, diễn viên, thể loại
+          </span>
+        </button>
+
+        {/* Mobile search icon */}
         <button
           type="button"
           onClick={onOpenSearch}
           aria-label="Search"
           title="Tìm kiếm"
-          className="bg-transparent border-0 text-white/90 hover:text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
+          className="sm:hidden bg-transparent border-0 text-white/90 hover:text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
         >
           <svg
             width="21"
