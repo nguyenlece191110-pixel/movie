@@ -79531,360 +79531,6 @@
     ]
   },
   {
-    "id": "kf-3ed98d8dcdbc",
-    "category": "series",
-    "genre": "thriller",
-    "genreLabel": "Tâm lý · Trinh thám",
-    "country": "vietnam",
-    "seriesName": "Sinh Tử",
-    "episodeTitle": "Tập 01",
-    "tagline": "2019 · Tâm lý · Trinh thám · Việt Nam",
-    "rating": "8.0",
-    "year": "2019",
-    "badge": "Tập 08",
-    "meta": [
-      "Tập 08",
-      "16+",
-      "2019",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Sinh tử khắc họa cuộc chiến chống tham nhũng của Bí thư Tỉnh ủy Văn Thành Nhân (Trọng Trinh) cùng những người cộng sự của ông, trong đó nổi bật lên vai trò của Viện Kiểm sát Nhân dân tỉnh. Thông qua đó, nêu lên khát khao làm trong sạch bộ máy địa phương, tính thượng tôn pháp luật và sự ấm áp của tình người.",
-    "cast": [
-      "Hoàng Dũng",
-      "Trọng Trinh",
-      "Đinh Thuý Hà",
-      "Việt Anh",
-      "Mạnh Trường",
-      "Chí Nhân"
-    ],
-    "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp",
-    "backdropUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-thumb.webp",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FcK9Sjeqp%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "643b063283d473273cc0adc6c417f5290ca43ede",
-        "title": "Tập 01",
-        "kind": "Tập 01",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FcK9Sjeqp%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "bd1dd5e1c455caea750ab62cab23f5959cbf204b",
-        "title": "Tập 02",
-        "kind": "Tập 02",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FNYEr1fMl%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "a25f1d6f7ba0bf5ec1d9d7f6b352f603ec215abc",
-        "title": "Tập 03",
-        "kind": "Tập 03",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FHjDR0CKy%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "8660fe4b603957180c1a00e34919bfccad936608",
-        "title": "Tập 04",
-        "kind": "Tập 04",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FvkehmY9m%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "2d43c937b7970f39f223d86bb4344d430f9efb0d",
-        "title": "Tập 05",
-        "kind": "Tập 05",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Ff0G9eDoQ%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "c683bc38a19b980ecbf3c6c53ce174a7b57d9adb",
-        "title": "Tập 06",
-        "kind": "Tập 06",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fbu1pfiEK%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "f8e2c0dd9422d29582b0fffa1683305742138489",
-        "title": "Tập 07",
-        "kind": "Tập 07",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FDankEoD8%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "1864d5fb3ca6b6dfb389bc55e406c13888b73257",
-        "title": "Tập 08",
-        "kind": "Tập 08",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261212%2FXebO26Yg%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "d9314da4d48ae218a326cea92056e3f5020d8d81",
-        "title": "Tập 09",
-        "kind": "Tập 09",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FJzr0sJ2n%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "6a3adc1639500516f4260689113047303a35b324",
-        "title": "Tập 10",
-        "kind": "Tập 10",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FLdrXgOow%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "270f205606e919c0311bbd1b2cf17fb76048432c",
-        "title": "Tập 11",
-        "kind": "Tập 11",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FgBzNZKLg%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "f7a34d9d9cf884b865d137a612b4653a5f7294bc",
-        "title": "Tập 12",
-        "kind": "Tập 12",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F81ZdLNb4%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "05b960e54037d3c999f614696ee70ab36cd27e70",
-        "title": "Tập 13",
-        "kind": "Tập 13",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FhfPwXh2y%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "99022c12e875c569677eb7dd3c503164e9c18248",
-        "title": "Tập 14",
-        "kind": "Tập 14",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FCGKjW8Eg%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "f2d95d205ee9ead474e0cabcecc159768312868a",
-        "title": "Tập 15",
-        "kind": "Tập 15",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fci9Kp5Ss%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "0826e48947788e65123e5b871012fb6d6f46c543",
-        "title": "Tập 16",
-        "kind": "Tập 16",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FEDZtDbSu%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "68fdd3d397a926328b02e57238e3c028234553ca",
-        "title": "Tập 17",
-        "kind": "Tập 17",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FFqTTDDsD%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "6de9f97791d83d8a4c89660bc02e618f09f86b97",
-        "title": "Tập 18",
-        "kind": "Tập 18",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fy8L3fv7t%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "08f54bfb6466a455d6e199f47f9cff3c2520b380",
-        "title": "Tập 19",
-        "kind": "Tập 19",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Foq71NyYk%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "0a799dfdb988d649b48492996cd895d4f6a0adf1",
-        "title": "Tập 20",
-        "kind": "Tập 20",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FbVdhcw6z%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "c82785d1ebb5043c018a6a1819f3de9ed919cfb0",
-        "title": "Tập 21",
-        "kind": "Tập 21",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F06pv6fnw%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "86f013ea21a7331b0396333c61a9b1b9ff19335c",
-        "title": "Tập 22",
-        "kind": "Tập 22",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F98UQVix6%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "e4c8b3ab7aa25acb484aa31e4dea9e5bf0d2aed1",
-        "title": "Tập 23",
-        "kind": "Tập 23",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FVEGxGmgF%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "43096c90c624d7f490418e271ad61ebbdb992cef",
-        "title": "Tập 24",
-        "kind": "Tập 24",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FCtQh0dT9%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "dcb114794e1e1289cc8127f0fa8efa7572c97986",
-        "title": "Tập 25",
-        "kind": "Tập 25",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FHeghvIiO%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "47ab5a790fde4d556bd58545e83817c01829df90",
-        "title": "Tập 26",
-        "kind": "Tập 26",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FnMxfePL5%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "f3fc39bc071e39192c54431d246787538cf1dac4",
-        "title": "Tập 27",
-        "kind": "Tập 27",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2F61gqzoXC%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "c5132b0976f3927abe229913a1fca9ea17ae30f4",
-        "title": "Tập 28",
-        "kind": "Tập 28",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FnMWnsP4t%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "ecae403f38c27c7fa0f68b752258f8c9406f6e4c",
-        "title": "Tập 29",
-        "kind": "Tập 29",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FhArjlvHD%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "39d3e29115fc6a74d21fb7d6ffc215794b6588b7",
-        "title": "Tập 30",
-        "kind": "Tập 30",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FNf869CIR%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "bca5f89525979b55e98792fde1fd85ef0b6f9edc",
-        "title": "Tập 31",
-        "kind": "Tập 31",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fqz958qIi%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "cc9d66bbde8969a494002c98e05ddff3abd117a9",
-        "title": "Tập 32",
-        "kind": "Tập 32",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FKCyxnt7Z%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "cb847aa3c422caff45ac88f78ff04b03061f0f3a",
-        "title": "Tập 33",
-        "kind": "Tập 33",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FVd9VxCKk%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "76ce6b4b185d8e44e7fe6bf28d186d8e10d82703",
-        "title": "Tập 34",
-        "kind": "Tập 34",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FLzCGvWmH%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "27f041b3ee1a414303648ad464223bff685a805a",
-        "title": "Tập 35",
-        "kind": "Tập 35",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FfRNC0tbq%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "618974c564a7a3e240310d38b933b79ee120a282",
-        "title": "Tập 36",
-        "kind": "Tập 36",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fesrjdvun%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "30618691764d23bafae422db42104d358b90a031",
-        "title": "Tập 37",
-        "kind": "Tập 37",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FlBZr7GZU%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "09e00d060a0ce6e43496219629825a87d795f3b0",
-        "title": "Tập 38",
-        "kind": "Tập 38",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2Fg4AitjA1%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "75a622d7515cd3aba13c806045e22aa799b5285a",
-        "title": "Tập 39",
-        "kind": "Tập 39",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FF17hBsLT%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      },
-      {
-        "id": "7f8c5e532b9cf3198d711aafd5a282ec0963ebe5",
-        "title": "Tập 40",
-        "kind": "Tập 40",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20260922%2FMTou9xGr%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260923/sinh-tu-poster.webp"
-      }
-    ]
-  },
-  {
     "id": "kf-b4930b86e303",
     "category": "films",
     "genre": "drama",
@@ -108619,47 +108265,6 @@
     ]
   },
   {
-    "id": "kf-816f0be8ecdb",
-    "category": "films",
-    "genre": "thriller",
-    "genreLabel": "Tâm lý · Trinh thám",
-    "country": "vietnam",
-    "seriesName": "Bạch Hồ Điệp",
-    "episodeTitle": "Full",
-    "tagline": "2024 · Tâm lý · Trinh thám · Việt Nam",
-    "rating": "8.0",
-    "year": "2024",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2024",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Mang dòng máu lai Việt - Hàn, May trở về Việt Nam sau khi nghe tin mẹ qua đời - người mẹ xa lạ với cô. Cuộc hội ngộ \"âm dương\" này khiến cô dần hiểu cuộc chia ly của bố mẹ còn rất nhiều góc khuất.",
-    "cast": [
-      "Judy Song",
-      "Minh Trang",
-      "Như Quỳnh",
-      "Phương Hạnh Nguyễn",
-      "Nân"
-    ],
-    "posterUrl": "https://phimimg.com/uploads/movies/20260801/bach-ho-diep-poster.webp",
-    "backdropUrl": "https://phimimg.com/uploads/movies/20260801/bach-ho-diep-poster.webp",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260801%2F8HFSnViL%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "b26bf1ef215cffe72341c8ce1ba27562f653c2a7",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260801%2F8HFSnViL%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/uploads/movies/20260801/bach-ho-diep-poster.webp"
-      }
-    ]
-  },
-  {
     "id": "kf-0fe2b9a82c54",
     "category": "films",
     "genre": "thriller",
@@ -109757,46 +109362,6 @@
     ]
   },
   {
-    "id": "kf-2a2e21d43435",
-    "category": "films",
-    "genre": "horror",
-    "genreLabel": "Kinh dị",
-    "country": "vietnam",
-    "seriesName": "KFC",
-    "episodeTitle": "Full",
-    "tagline": "2016 · Kinh dị · Việt Nam",
-    "rating": "4.1",
-    "year": "2016",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2016",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Nhân vật trung tâm là một cậu bé béo phì sống cùng cha. Người cha bên ngoài có vẻ bình thường nhưng thực chất là một kẻ biến thái, sát hại và ăn thịt người. Ông ta còn cho con trai ăn thịt người, góp phần khiến cậu bé ngày càng béo phì.",
-    "cast": [
-      "Ta Quang Chien",
-      "Tram Primrose",
-      "Hoang Ba Son",
-      "Tony Nguyen"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260620-1/bd8bc4633119f054280b074f60920864.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260620-1/18a0024df17b92fa9775398c2fe3017b.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260620%2FiwS0aSIU%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "74ec14ca08754c6d2d222bb64be81b2d6fe708a2",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260620%2FiwS0aSIU%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260620-1/bd8bc4633119f054280b074f60920864.jpg"
-      }
-    ]
-  },
-  {
     "id": "kf-27e4f0e8ff00",
     "category": "films",
     "genre": "comedy",
@@ -110055,373 +109620,6 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260612%2FbTWqzZoy%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/upload/vod/20260420-1/43c782a7900f84dd2c9ce0c821d8e983.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-0adbf59848c9",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Giấc Mơ Mỹ",
-    "episodeTitle": "Full",
-    "tagline": "2017 · Chính kịch · Việt Nam",
-    "rating": "8.0",
-    "year": "2017",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2017",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "“Giấc mơ Mỹ” (The American Dream) là bộ phim điện ảnh Việt Nam đầu tiên khai thác về đề tài y khoa với bối cảnh chính được quay tại bệnh viện Vinmec vừa mới được xây dựng ở thành phố Hồ Chí Minh và các bối cảnh khác ở các địa danh nổi tiếng ở tại 15 thành phố lớn ở California cũng như một số cảnh đẹp tại Việt Nam. Nhà sản xuất đã không ngại đầu tư du thuyền 5 sao, máy bay trực thăng cũng như một đoàn xe moto phân khối lớn để thực hiện những cảnh quay sang trọng và hoàng tráng cho phim. Bộ phim quy tụ dàn diễn viên trẻ, tài năng cùng với những diễn viên gạo cội, dày dạn kinh nghiệm của điện ảnh trong và ngoài nước như: Mai Thu Huyền, Bình Minh, Kyo York, Đinh Y Nhung, Ramani Raja, Trương Thế Vinh, Mai Thu Trang, á khôi thể thao Băng Châu…",
-    "cast": [
-      "Mai Thu Huyền",
-      "Bình Minh",
-      "Đinh Y Nhung",
-      "Kyo York"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260605-1/d13374a3d0dd2e7b58c0d88382cdb109.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260605-1/93080dce44af9513173c32643dc65a7e.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2F79WUUvMd%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "f7e9dd6911f498a1e7dfc492ed37c5a674161bf9",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2F79WUUvMd%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260605-1/d13374a3d0dd2e7b58c0d88382cdb109.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-3dc4ce89aa16",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Lạc Giới",
-    "episodeTitle": "Full",
-    "tagline": "2014 · Chính kịch · Việt Nam",
-    "rating": "3.6",
-    "year": "2014",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2014",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "“Lạc giới” là một câu chuyện tình yêu hiện đại, lãng mạn, nhưng trĩu nặng tâm tư của những người trong cuộc, khiến người xem động lòng trắc ẩn. Thông qua câu chuyện éo le, đầy kịch tính về số phận của những người được coi là “lạc giới” trong đời sống xã hội, bộ phim nêu lên thông điệp: “Trong hành trình đi tìm hạnh phúc và hoàn thiện bản thân, con người cần được sống đúng với bản ngã của mình, miễn điều đó không làm tổn hại đến người khác và cả cộng đồng. Trong cuộc sống chúng ta hãy nên tôn trọng sự khác biệt”.",
-    "cast": [
-      "Trung Dũng",
-      "Mai Thu Huyền",
-      "Bình An",
-      "Vũ Tuấn Việt",
-      "Thành Lộc",
-      "Mai Hồ"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260605-1/731643d5c7304d6ef47c634bcf4c0654.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260605-1/98cf15e95bb6f5a20134fa1f7b6ee534.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FhzhZu1wq%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "9497a3a8577bcb361e04847c595ae041999222ed",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FhzhZu1wq%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260605-1/731643d5c7304d6ef47c634bcf4c0654.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-c67aec306a15",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Ở Đây Có Nắng",
-    "episodeTitle": "Full",
-    "tagline": "2018 · Chính kịch · Việt Nam",
-    "rating": "8.0",
-    "year": "2018",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2018",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Ở Đây Có Nắng xoay quanh nhân vật Tùng Nhân – một MC, đạo diễn chương trình truyền hình nổi tiếng đang sống yên vui với người yêu. Bỗng một ngày Tùng Nhân bàng hoàng phát hiện mình có đứa con trai “trên trời rơi xuống” - kết quả mối tình nhiều năm trước với người yêu cũ. Thừa nhận đứa trẻ đồng nghĩa với việc sẽ vướng vào tai tiếng, sự nghiệp có thể tiêu tan, nhưng nhìn thấy con sống bơ vơ, nhớ lại thân cảnh mồ côi của chính mình, Tùng Nhân quyết định nuôi con. Tình phụ tử vừa ấm áp thì éo le bất ngờ xảy đến.",
-    "cast": [
-      "Quý Bình",
-      "Gia Bảo",
-      "Quỳnh Chi",
-      "Trương Thanh Long"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260605-1/ef681897e5927f43c62e0b947c83740a.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260605-1/6189ae40a1c93d8e08bdd6ef633a5a58.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FEDWk47g8%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "fea040475b801a6b24033f64b8ad193cb3423350",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FEDWk47g8%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260605-1/ef681897e5927f43c62e0b947c83740a.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-ee4f52aefe15",
-    "category": "films",
-    "genre": "romance",
-    "genreLabel": "Tình cảm",
-    "country": "vietnam",
-    "seriesName": "Nhân Duyên: Người Yêu Tiên Kiếp",
-    "episodeTitle": "Full",
-    "tagline": "2019 · Tình cảm · Việt Nam",
-    "rating": "8.0",
-    "year": "2019",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2019",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Nhân Duyên: Người tình kiếp trước xoay quanh mối tình kéo dài nhiều kiếp giữa chàng trai si tình Trần Nhật và Quỳnh Mai, một cô gái xinh đẹp, dịu dàng. Chỉ vì không muốn quên đi mối tình dang dở với Mai từ kiếp trước, Trần Nhật đã quyết tâm chống lại luật luân hồi, tình nguyện ở bên Mai như một cái bóng vô hình bảo vệ cô khỏi những sóng gió cuộc đời. Rốt cuộc, mối tình kiếp trước này có vượt qua được mọi trở ngại để đến được với nhau không?",
-    "cast": [
-      "Lâm Vỹ Dạ",
-      "Midu",
-      "Le Huynh My Duyen",
-      "Puka",
-      "Thang Binh Trinh"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260605-1/030b88b4d23600324216c5f5b068a164.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260605-1/6c942d4f8d68a42d9c50ee275f352144.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FL7nKr90E%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "ffed32f243f3a1f23e66fe3338830a338fbe86b3",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260605%2FL7nKr90E%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260605-1/030b88b4d23600324216c5f5b068a164.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-bc32fb943200",
-    "category": "films",
-    "genre": "action",
-    "genreLabel": "Hành động",
-    "country": "vietnam",
-    "seriesName": "Lục Vân Tiên Tuyệt Đỉnh Kungfu",
-    "episodeTitle": "Full",
-    "tagline": "2017 · Hành động · Việt Nam",
-    "rating": "6.0",
-    "year": "2017",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2017",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Nguyên vào vai anh hùng lịch sử Lục Vân Tiên, người được dịch chuyển một cách kỳ diệu (và không thể giải thích được) đến Việt Nam trong tương lai. Anh kết bạn với một kẻ lừa đảo Tèo (Hữu Tiến), kẻ cố gắng lợi dụng Lục cho mục đích tiền bạc của riêng mình. Chẳng mấy chốc, cả hai bị cuốn vào một nhóm buôn người sau khi Lục cứu Nga (Kim Tuyền) khỏi chúng, và sân khấu được dựng lên cho sự điên rồ tột độ.",
-    "cast": [
-      "Andy Long Nguyen",
-      "Diep Lam Anh",
-      "Lorenz Hideyoshi Ruwwe",
-      "Felix Fukuyoshi Ruwwe",
-      "Huu Tien",
-      "Quang Thắng"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260604-1/ea8c25f991360fd18257222140122313.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260604-1/a0489f24a8defa3a862714e1472bc958.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FWzHnukfM%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "0fb0928ae100f4c26f4167eb6175288593b4bf5c",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FWzHnukfM%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260604-1/ea8c25f991360fd18257222140122313.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-10b51584ab7f",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Biệt động Sài Gòn: Điểm Hẹn",
-    "episodeTitle": "Full",
-    "tagline": "1986 · Chính kịch · Việt Nam",
-    "rating": "8.0",
-    "year": "1986",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "1986",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Tư lệnh trưởng Biệt động Sài Gòn Tư Chung (hiện hoạt động công khai với tư cách là đứa cháu cưng của ông chủ hãng sơn Đông Á giàu có) lên kế hoạch với các đồng đội để bí mật tiếp đón một cán bộ Việt Cộng sắp tới Sài Gòn.",
-    "cast": [
-      "Quang Thái",
-      "Hà Xuyên",
-      "Thương Tín",
-      "Thúy An",
-      "Thanh Loan",
-      "Bùi Cường"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260604-1/d1ac753755c7fb0a7f8458d69cf03464.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260604-1/2314bb34bddc4027a8b8240fe4554a50.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FNDFcoz7k%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "0cc69fa4d20944b5d6d9167fb1b96459dd8ecf5c",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FNDFcoz7k%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260604-1/d1ac753755c7fb0a7f8458d69cf03464.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-033c5eaf1846",
-    "category": "films",
-    "genre": "comedy",
-    "genreLabel": "Hài hước",
-    "country": "vietnam",
-    "seriesName": "Bao Giờ Hết Ế",
-    "episodeTitle": "Full",
-    "tagline": "2018 · Hài hước · Việt Nam",
-    "rating": "8.0",
-    "year": "2018",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2018",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Phim xoay quanh nữ doanh nhân thành đạt Thiên Kim. Ở tuổi 30, cô chẳng thể tìm nổi một tấm chồng bởi lời nguyền “sát phu” của gia tộc. Không những thế, cô còn bị tay người yêu Johnny lừa dối và trộm hết sạch tài sản sau một đêm mặn nồng.",
-    "cast": [
-      "Anh Tú",
-      "Thúy Vân",
-      "Đàm Phương Linh",
-      "Đình Quân"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260604-1/9f0d3f26961fb7c82211c22c007cd326.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260604-1/781c0eab30c7c214a85762e632fd58f6.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FmZ4erHaY%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "e491f313c67377b6b3f420e533c971d6bbb39bb8",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FmZ4erHaY%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260604-1/9f0d3f26961fb7c82211c22c007cd326.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-b5f3175b25b1",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Bến Không Chồng",
-    "episodeTitle": "Full",
-    "tagline": "2001 · Chính kịch · Việt Nam",
-    "rating": "8.0",
-    "year": "2001",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2001",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Bến không chồng là bộ phim tình cảm Việt Nam được chuyển thể từ tiểu thuyết cùng tên của nhà văn Dương Hướng. Bộ phim là câu chuyện về làng Đông – một làng quê được đặc tả với những nét văn hóa điển hình Bắc Bộ.",
-    "cast": [
-      "Nhu Quynh",
-      "Minh Châu"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260604-1/5d295c8f1a7720144277f98178151d1e.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260604-1/68a719d6b68611def3358d96c8318a56.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FBLCLO2n0%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "36f385b5bdac87af75712bcdb35162c1e5fa072f",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FBLCLO2n0%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260604-1/5d295c8f1a7720144277f98178151d1e.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-3c45117d0e29",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Vua Bãi Rác",
-    "episodeTitle": "Full",
-    "tagline": "2002 · Chính kịch · Việt Nam",
-    "rating": "9.0",
-    "year": "2002",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2002",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Vua Bãi Rác kể về những số phận dưới đáy xã hội, từ các ngả khác nhau quần tụ về bãi rác, hình thành một cộng đồng với đủ niềm vui, nỗi buồn lẫn đau khổ.",
-    "cast": [
-      "Võ Hoài Nam",
-      "Nguyễn Bích Ngọc",
-      "Công Lý",
-      "Doãn Hoàng Kiên",
-      "Lệ Hằng",
-      "Trần Hạnh"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260604-1/5e8e1003ff434564d40fe6d2d29b8e2e.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260604-1/283e66e2f4759fef82f368694d135ba2.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FZ97ptYm0%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "15e674a892d98e12efec8bc62dea1be6ca9958d4",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260603%2FZ97ptYm0%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260604-1/5e8e1003ff434564d40fe6d2d29b8e2e.jpg"
       }
     ]
   },
@@ -110978,88 +110176,6 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260526%2Fy6RDCfWI%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/upload/vod/20260411-1/1e05fe777dd325484caeac8f4d4d972e.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-0312577f99dd",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Vợ Chồng A Phủ",
-    "episodeTitle": "Full",
-    "tagline": "1961 · Chính kịch · Việt Nam",
-    "rating": "8.5",
-    "year": "1961",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "1961",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Phim kể về Mỵ, một cô gái dân tộc H&#39;Mông bị A Sử – con trai của thống lý Pá Tra – bắt về làm vợ vì bố cô nợ gia đình họ. Tại nhà Thống lý, Mỵ bị đối như một nô lệ, phải làm việc nặng, bị đánh đập. A Phủ là một thanh niên H&#39;Mông tròn bản, vì căm ghét sự độc ác của nhà Thống lý nên anh đã đánh A Sử rồi bị bắt. A Phủ bị trói vào góc nhà và được Mỵ chăm nom, khi chứng kiến A Phủ bị đánh đập, Mỵ đã quyết định cởi trói và họ cùng nhau bỏ trốn khỏi nhà Thống lý. Hai người sau đó tham gia cách mạng, đánh đuổi quân đội Pháp ở địa phương và trừng phạt gia đình Thống lý.",
-    "cast": [
-      "Trần Phương",
-      "Hoà Tâm",
-      "Trinh Tuyet",
-      "Hoa Van",
-      "Kim Lân",
-      "Thinh Trinh"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260518-1/803390f54ba5cc013f984d94343ce6e0.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260518-1/14f548dc22adf2729f192d5856aa6662.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260518%2Fgv0BMR71%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "1204da47f906e219683393ee90f65a53351dcb5e",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260518%2Fgv0BMR71%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260518-1/803390f54ba5cc013f984d94343ce6e0.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-473dca6452e2",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Cánh Đồng Bất Tận",
-    "episodeTitle": "Full",
-    "tagline": "2010 · Chính kịch · Việt Nam",
-    "rating": "6.3",
-    "year": "2010",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2010",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Lấy bối cảnh ở đồng bằng sông Cửu Long của Việt Nam, bộ phim kể về câu chuyện của ông Võ và những người con của ông. Vô cùng tức giận vì sự không chung thủy của vợ, anh đã đốt nhà và tất cả những kỷ niệm của anh trong quá khứ.",
-    "cast": [
-      "Dustin Nguyễn",
-      "Do Thi Hai Yen",
-      "Tăng Thanh Hà",
-      "Ninh Dương Lan Ngọc"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20260513-1/a676c06b9d30cacc6788f6cba8e1f71e.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20260513-1/5a65a8263244e77888355d58d3ad4ee7.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260512%2FpX9z0bAE%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "ab1e93f6ff15a5e43aa0761fa45acc4c115aade9",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260512%2FpX9z0bAE%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20260513-1/a676c06b9d30cacc6788f6cba8e1f71e.jpg"
       }
     ]
   },
@@ -112684,203 +111800,6 @@
     ]
   },
   {
-    "id": "kf-1c131587dadc",
-    "category": "films",
-    "genre": "action",
-    "genreLabel": "Hành động",
-    "country": "vietnam",
-    "seriesName": "Đừng Đốt",
-    "episodeTitle": "Full",
-    "tagline": "2009 · Hành động · Việt Nam",
-    "rating": "8.0",
-    "year": "2009",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2009",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Đừng Đốt là bộ phim chuyển thể từ quyển nhật ký của nữ liệt sĩ - bác sĩ Đặng Thùy Trâm, ghi lại những năm tháng chiến đấu gian khổ của cô trong kháng chiến chống Mỹ. Tên phim bắt nguồn từ câu nói xúc động của thông dịch viên Nguyễn Trung Hiếu, khi ông ngăn lính Mỹ đốt cuốn nhật ký giữa trận càn ở Đức Phổ. Thùy Trâm hiện lên là người bác sĩ trẻ yêu đời, luôn hết lòng với thương, bệnh binh. Những cảnh cô chăm sóc, vỗ về bệnh nhân và nỗi đau, sự bất lực khi chứng kiến họ ra đi thể hiện sự tận tụy sâu sắc, mang thông điệp về tình yêu và sự kiên cường của một nữ bác sĩ trong chiến tranh.",
-    "cast": [
-      "Minh Hương",
-      "Tina Dương",
-      "Patrick T. McGowan"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20250423-1/f2ccb5c541f27910150227cf3d44535c.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20250423-1/a1ac7531c310ee6a33be4da901242bac.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250423%2FJkpggPqq%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "4e48d4d6db49c80833b66bcbc8b03f22b5399747",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250423%2FJkpggPqq%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20250423-1/f2ccb5c541f27910150227cf3d44535c.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-3b3cd18bef5e",
-    "category": "films",
-    "genre": "thriller",
-    "genreLabel": "Tâm lý · Trinh thám",
-    "country": "vietnam",
-    "seriesName": "Chị Tư Hậu",
-    "episodeTitle": "Full",
-    "tagline": "1963 · Tâm lý · Trinh thám · Việt Nam",
-    "rating": "8.0",
-    "year": "1963",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "1963",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Chị Tư Hậu là một bản hùng ca xúc động về người phụ nữ miền Nam bất khuất trong kháng chiến chống Pháp. Sau những trận càn tàn khốc, chị phải chịu đựng từng nỗi đau đớn, mất mát khi bị giặc cưỡng hiếp, chồng hy sinh, con gái bị bắt. Nhưng giữa tận cùng khổ đau, tiếng khóc của đứa con thơ đã níu giữ chị lại với cuộc sống và thôi thúc ý chí đứng dậy. Gạt nước mắt, chị âm thầm làm giao liên, nuôi giấu cán bộ, bền bỉ đấu tranh và trở thành người chiến sĩ cách mạng kiên cường. Hình ảnh chị Tư Hậu đã trở thành biểu tượng hào hùng của người phụ nữ Việt Nam trong lửa đạn chiến tranh.",
-    "cast": [
-      "Trà Giang",
-      "Trần Phương"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20250423-1/500b4d083fe421f6c8ee4d556d5e9676.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20250423-1/550373b22675d2b30c6254b6d4c85a07.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250423%2FOxOHgfP7%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "e078a5b85c3986c186828a62614b0c4460509b3b",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250423%2FOxOHgfP7%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20250423-1/500b4d083fe421f6c8ee4d556d5e9676.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-cd1ccfe41f02",
-    "category": "films",
-    "genre": "action",
-    "genreLabel": "Hành động",
-    "country": "vietnam",
-    "seriesName": "Người Đàn Bà Mộng Du",
-    "episodeTitle": "Full",
-    "tagline": "2003 · Hành động · Việt Nam",
-    "rating": "5.5",
-    "year": "2003",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2003",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Bộ phim đan xen giữa quá khứ và hiện tại. Trong chiến tranh, Quỳ là một nữ quân y trên chiến trường Trường Sơn, cô yêu Hòa -một đội trưởng- nhưng Hòa lại hy sinh trong chiến trận. Hòa bình lập lại, Quỳ có cuộc tình mới với Phiên -bạn của Hòa- dù được yêu thương hết mực nhưng Quỳ không thể quên được quá khứ cũng như không thể hòa mình vào cuộc sống mới.",
-    "cast": [
-      "Hồng Ánh",
-      "Võ Hoài Nam",
-      "Lê Vũ Long"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20250403-1/0901573a2cc4f5b99760f267aba722a3.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20250403-1/a4943589746bbf183bd53933de0baf4e.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250402%2FLHEW2i0W%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "815d18e9fd55b4fa3f1fbdd98bd171f5afc132c5",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250402%2FLHEW2i0W%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20250403-1/0901573a2cc4f5b99760f267aba722a3.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-ca40949de911",
-    "category": "films",
-    "genre": "drama",
-    "genreLabel": "Chính kịch",
-    "country": "vietnam",
-    "seriesName": "Ai xuôi vạn lý",
-    "episodeTitle": "Full",
-    "tagline": "1996 · Chính kịch · Việt Nam",
-    "rating": "7.0",
-    "year": "1996",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "1996",
-      "HD",
-      "5.1"
-    ],
-    "synopsis": "Ai xuôi vạn lý là bộ phim về đề tài thời hậu chiến của đạo diễn Lê Hoàng, phim được thực hiện năm 1996 do Hãng phim Giải Phóng sản xuất. Đây là một trong những bộ phim điện ảnh được đánh giá là thành công nhất của Lê Hoàng và là một trong những bộ phim kinh điển của nền điện ảnh Việt Nam trong thời kỳ Đổi mới",
-    "cast": [
-      "Công Ninh",
-      "Mộc Miên",
-      "Lê Mai"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20250401-1/445bfd62084ed76dfa42e97524bb8b09.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20250401-1/9f8963ed14da4e755cbda01f97ca7c3a.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250401%2Fzzmc4Tbr%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "eb8c7c8f53cb0080959e78adc708c42145d729b1",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250401%2Fzzmc4Tbr%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20250401-1/445bfd62084ed76dfa42e97524bb8b09.jpg"
-      }
-    ]
-  },
-  {
-    "id": "kf-d07c64d029ea",
-    "category": "films",
-    "genre": "comedy",
-    "genreLabel": "Hài hước",
-    "country": "vietnam",
-    "seriesName": "Làm Giàu Với Ma",
-    "episodeTitle": "Full",
-    "tagline": "2024 · Hài hước · Việt Nam",
-    "rating": "6.5",
-    "year": "2024",
-    "badge": "Full",
-    "meta": [
-      "Full",
-      "16+",
-      "2024",
-      "FHD",
-      "5.1"
-    ],
-    "synopsis": "Trong Làm Giàu Với Ma, Tuấn Trần vào vai Lanh - một thanh niên lêu lổng, ngỗ ngược, dính vào cờ bạc nợ nần. Trên quãng đường chạy trốn khỏi đám giang hồ chủ nợ hung hăng, anh vô tình &quot;đụng&quot; phải ma nữ Na (Diệp Bảo Ngọc) và bị cô nàng nhờ vả giúp mình tìm gặp đứa con mà cô đã phải lìa xa từ lúc chào đời. Đổi lại, cô sẽ dùng quyền năng tâm linh để giúp anh &quot;làm giàu&quot;.",
-    "cast": [
-      "Tuấn Trần",
-      "Diệp Bảo Ngọc",
-      "Hoài Linh",
-      "Lê Giang",
-      "La Thành",
-      "Quang Minh"
-    ],
-    "posterUrl": "https://phimimg.com/upload/vod/20250323-1/1b5a22c27996cde1f32b19c449853063.jpg",
-    "backdropUrl": "https://phimimg.com/upload/vod/20250323-1/5c8b4a2c724d8cbee887c0b90767633d.jpg",
-    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250814%2F7EdgqAni%2Findex.m3u8",
-    "episodes": [
-      {
-        "id": "9c8730d08d979c178300b6c722639d5a4d179acc",
-        "title": "Full",
-        "kind": "Full",
-        "duration": "M3U8",
-        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250814%2F7EdgqAni%2Findex.m3u8",
-        "posterUrl": "https://phimimg.com/upload/vod/20250323-1/1b5a22c27996cde1f32b19c449853063.jpg"
-      }
-    ]
-  },
-  {
     "id": "kf-7a9cf8108722",
     "category": "films",
     "genre": "comedy",
@@ -112919,6 +111838,1233 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260101%2F4Hxke0cC%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/upload/vod/20260101-1/86f6ed61a2f142f36ec35040a3377b7f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-f0d5ba253e10",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Bộ Tứ Báo Thủ",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "5.8",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Bộ tứ báo thủ bao gồm Chét-Xi-Cà, Dì Bốn, Cậu Mười Một, Con Kiều chính thức xuất hiện cùng với phi vụ báo thế kỉ. Nghe nói kế hoạch tiếp theo là ở Đà Lạt, liệu bốn báo thủ sẽ quậy Tết tung nóc cỡ nào?",
+    "cast": [
+      "Quốc Anh",
+      "Trần Tiểu Vy",
+      "Kỳ Duyên",
+      "Trấn Thành",
+      "Uyen An",
+      "Lê Dương Bảo Lâm"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250901-1/4094cc857ac6a13df6eef22ad8b1ae1d.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250901-1/40e4f404d92151d8d44fc878fd20cf64.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250901%2F2RZvePPZ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "c98a713e423a85dda2a239d202c36da998b004b7",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250901%2F2RZvePPZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250901-1/4094cc857ac6a13df6eef22ad8b1ae1d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-dcf036e619a9",
+    "category": "films",
+    "genre": "horror",
+    "genreLabel": "Kinh dị",
+    "country": "vietnam",
+    "seriesName": "Đèn Âm Hồn",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Kinh dị · Việt Nam",
+    "rating": "8.2",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lấy cảm hứng từ Chuyện Người Con Gái Nam Xương, Thương nuôi con thầm lặng chờ chồng đi lính trở về nhưng chẳng ngờ chiếc đèn con cô nhặt được lại là khởi đầu cơn ác mộng của chính cô và cả dân làng.",
+    "cast": [
+      "Chiều Xuân",
+      "Hạo Khang",
+      "Quang Tèo",
+      "Hoàng Kim Ngọc",
+      "Diễm Trang",
+      "Phú Thịnh"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250811-1/8ca2d150e780388fe74689641e4e12b2.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250811-1/4fa0782db6f3b1e89c270e38d90b9b00.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250811%2FmiyJKDrj%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "0a5733339dd201c42aeabc06156bf94708edbbe8",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250811%2FmiyJKDrj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250811-1/8ca2d150e780388fe74689641e4e12b2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-2520c16e87c6",
+    "category": "films",
+    "genre": "horror",
+    "genreLabel": "Kinh dị",
+    "country": "vietnam",
+    "seriesName": "Nhà Gia Tiên",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Kinh dị · Việt Nam",
+    "rating": "7.6",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Nhà Gia Tiên xoay quanh câu chuyện đa góc nhìn về các thế hệ khác nhau trong một gia đình, có hai nhân vật chính là Gia Minh (Huỳnh Lập) và Mỹ Tiên (Phương Mỹ Chi). Trở về căn nhà gia tiên để quay các video “triệu view” trên mạng xã hội, Mỹ Tiên - một nhà sáng tạo nội dung thuộc thế hệ Z vốn không tin vào chuyện tâm linh, hoàn toàn mất kết nối với gia đình, bất ngờ nhìn thấy Gia Minh - người anh trai đã mất từ lâu. Để hồn ma của Gia Minh có thể siêu thoát và không tiếp tục làm phiền mình, Mỹ Tiên bắt tay cùng Gia Minh lên kế hoạch giữ lấy căn nhà gia tiên đang bị họ hàng tranh chấp, đòi ông nội chia tài sản. Đứng trước hàng loạt bí mật động trời trong căn nhà gia tiên, liệu Mỹ Tiên có vượt qua được tất cả để hoàn thành di nguyện của Gia Minh?",
+    "cast": [
+      "Huỳnh Lập",
+      "Phương Mỹ Chi",
+      "Ngô Phạm Hạnh Thúy",
+      "Puka",
+      "Huỳnh Đông",
+      "Kiều Linh"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250710-1/5af1cd558e89eb88b67d72181906edac.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250710-1/3024e503f4c8cecdb0578c20c77e4cdf.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250710%2F0Du10Bcc%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "fe3264f71667dfda8108111ac58f59c782dd7fab",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250710%2F0Du10Bcc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250710-1/5af1cd558e89eb88b67d72181906edac.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-a633ab7cf2d1",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "country": "vietnam",
+    "seriesName": "Yêu Nhầm Bạn Thân",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Tâm lý · Trinh thám · Việt Nam",
+    "rating": "8.2",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "“Yêu Nhầm Bạn Thân” nói về tình cảm giữa hai người bạn thân khác giới là An (Kaity Nguyễn) và Toàn (Trần Ngọc Vàng) đã luôn bỏ lỡ những cơ hội để ở bên nhau. Bối cảnh phim trải dài khắp Việt Nam từ Bắc vào Nam với những thắng cảnh và địa danh nổi tiếng.",
+    "cast": [
+      "Kaity Nguyễn",
+      "Trần Ngọc Vàng",
+      "Thanh Sơn",
+      "Phương Nam",
+      "Quốc Khánh",
+      "Sơn Huy"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250523-1/9e90d5e45abb30f79b340985a2b16f14.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250523-1/4064be55ed57ee223fe4e40fb4f38bd2.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250523%2FvYMKayNo%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f30eba9cc2da8a17be09c0d03c76b79d7efc2859",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20250523%2FvYMKayNo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250523-1/9e90d5e45abb30f79b340985a2b16f14.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-36439b6fdf2c",
+    "category": "films",
+    "genre": "horror",
+    "genreLabel": "Kinh dị",
+    "country": "vietnam",
+    "seriesName": "Thám Tử Kiên: Kỳ Án Không Đầu",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Kinh dị · Việt Nam",
+    "rating": "7.8",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một chuỗi án mạng kinh hoàng tại một ngôi làng hẻo lánh – nơi liên tiếp xảy ra tám vụ giết người với cùng một đặc điểm rợn người: tất cả nạn nhân đều không còn đầu. Thám Tử Kiên phải đối mặt với vụ án khủng khiếp gây hoang mang tột độ cho dân làng. Ai sẽ là nạn nhân tiếp theo trong chuỗi án mạng rùng rợn? Kiên có tìm ra mấu chốt để lần theo dấu vết hung thủ?",
+    "cast": [
+      "Quốc Huy",
+      "Ngọc Diệp",
+      "Minh Anh",
+      "Quốc Anh",
+      "Tín Nguyễn",
+      "Phạm Quỳnh Anh"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20251010-1/d5236005ee6df744aa5417cf5231f167.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20251010-1/3c95bc59bc3c37fc3fb76e27b156d1bf.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251010%2F86AEDncn%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "c9c005895bff7bdbe6744f01cc6da4fe881f9152",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251010%2F86AEDncn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251010-1/d5236005ee6df744aa5417cf5231f167.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-209f39fb5ab2",
+    "category": "films",
+    "genre": "action",
+    "genreLabel": "Hành động",
+    "country": "vietnam",
+    "seriesName": "Tử Chiến Trên Không",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Hành động · Việt Nam",
+    "rating": "6.9",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Tử Chiến Trên Không là phim điện ảnh hành động - kịch tính, được lấy cảm hứng từ vụ cướp máy bay có thật tại Việt Nam sau năm 1975.",
+    "cast": [
+      "Thái Hòa",
+      "Kaity Nguyễn",
+      "Thanh Sơn",
+      "Ma Ran Đô",
+      "Lợi Trần",
+      "Đào Duy Bảo Định"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260131-1/4e3b2c7d88c55d852dfe756e4acc56c1.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260131-1/675f2fb9a0465602ff0599e16649c6ca.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260131%2FCbHjy8Qm%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "d09bf61747079a2ab032428b1603f960796620e7",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260131%2FCbHjy8Qm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260131-1/4e3b2c7d88c55d852dfe756e4acc56c1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-67d1e713a282",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Hãy Gọi Cho Saul (Phần 5)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2020 · Tâm lý · Trinh thám",
+    "rating": "8.7",
+    "year": "2020",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2020",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Đổi tên thành Saul Goodman, Jimmy tìm được một nhóm khách hàng mới. Công việc hiện tại khiến Kim cắn rứt lương tâm. Mối thù giữa Lalo và Gus càng thêm sâu sắc.",
+    "cast": [
+      "Bob Odenkirk",
+      "Jonathan Banks",
+      "Rhea Seehorn",
+      "Michael McKean",
+      "Patrick Fabian",
+      "Giancarlo Esposito"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20241203-1/a3ee908bb9cb799dff692ac9e0f50aab.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2Fs2FnCCje%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "8fbaeae8788c00a46f163cd5d27f125ceeb675aa",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2Fs2FnCCje%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "faa50c54e11abb94207ef952f247140a8b4fa5e8",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2Ff8zrjRlT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "ba8e3d5b7692b91bb764dd12762b46a29a79e844",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FsGxh2oRq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "88dff15a12addf18abe4f101994f7c274bdb03be",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20260225%2Fm2TnrBuu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "1326ac16b4cec46f8664bca36424d8254e91fbc1",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2F9BSkjO33%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "06ef0c48625c4dc74c7f9e05344739bd6b4206e8",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FWZR2HYYA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "7113a64ee402e601cc87e8871d75dfd9c23f7790",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FuMxtYjIt%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "1400d9ccb6a36dd7387234ef9a918f14f29323b4",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FQiW63IrL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "13dad2bf6ccb106c532ec6d0c59996f6d6b31185",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FYKrM9zOI%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      },
+      {
+        "id": "5e6a42764c506adec980bca4510cd8e72fdbce05",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20241204%2FKaax0h7V%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20241203-1/7444dbe5adb97ec3670b6e6fcb9552ec.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-45aef713323d",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Kẻ săn suy nghĩ (Phần 2)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2019 · Tâm lý · Trinh thám",
+    "rating": "8.1",
+    "year": "2019",
+    "badge": "Hoàn Tất (9/9)",
+    "meta": [
+      "Hoàn Tất (9/9)",
+      "16+",
+      "2019",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Cuối những năm 1970, hai đặc vụ FBI phát triển khoa học hình sự bằng cách đào sâu vào tâm lý kẻ phạm tội giết người và tiến đến gần những con quái vật đời thực.",
+    "cast": [
+      "Jonathan Groff",
+      "Holt McCallany",
+      "Anna Torv",
+      "Cotter Smith",
+      "Hannah Gross",
+      "Michael Cerveris"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250116-1/af3a8174c6519d316abf18e974dc3e5c.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FOJcXFIA6%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "dd6a00e3e21f0adb0b44abb968325a2927da0712",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FOJcXFIA6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "fc6b76a96b19f21ef1ebea08cbf78d3e1582b37f",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FPYPQi1DF%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "74c0af05b80bbcabe94b5ed02c7130ad3a83138b",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FjNVrIyZJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "9ac0bdab3287d0622a522e4cdfc5b87d69c8cdf8",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FUtbOF8S4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "5bd6c61b88d50bfef0bb13986cb2a14a8e7313bf",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2Fy6kmfZpo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "1599385310867c036b437012e047d542c9ae9d07",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FgyLW8oek%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "ec72d124d1e7ebc270ef459f6f9e2d3b0801e533",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FXNXWVJvL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "4baef6f94658679e4cbb0d37905fc93155f1bf17",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2FnG9WFfOC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      },
+      {
+        "id": "1f8143e4b277407d8d3d5a62fe2c9253c16bcc2e",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250116%2Fegc7hZc8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250116-1/502e69abdca2605d83488217c0408153.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-57477632793d",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Thám Tử Chân Chính (Phần 4)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2024 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2024",
+    "badge": "Hoàn Tất (6/6)",
+    "meta": [
+      "Hoàn Tất (6/6)",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Là một series mới được đánh giá khá cao của HBO, kể về hai thám tử Rust Cohle và Martin Hart trong cuộc săn lùng tên sát nhân giết người hàng loạt kéo dài 17 năm ở Louisiana.",
+    "cast": [
+      "Jodie Foster",
+      "Kali Reis",
+      "Fiona Shaw",
+      "Finn Bennett",
+      "Isabella Star LaBlanc",
+      "Christopher Eccleston"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240411-1/035d04fc7bbde8201af70f3c5fd1b214.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FicrHMN1k%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "48173b4c2fd586eef073e0d88c0cfdd64704c2c2",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FicrHMN1k%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      },
+      {
+        "id": "7edbd439c686ea7df2b81379d9243c0d0ec99140",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FHa7kaV2r%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      },
+      {
+        "id": "8de403bc7964566e0bf73fa43ef59072b3a3d4db",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2F6REmNSmw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      },
+      {
+        "id": "f34d60079308f168aea93b761e77e51044497ced",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FVkKQU3R9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      },
+      {
+        "id": "4601d9671dc9d1b0eb7a965f3f38df97a157c300",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FER8b6TUw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      },
+      {
+        "id": "bee9020dbe7e0c99a4aa35b4ea7c7e25e50a6b2f",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240412%2FLHfH79AC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240411-1/d01a41902b5885ae1a28a3c6cb8002b4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-4d37c75169f3",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Những Cô Gái Mất Tích: Sát Nhân Hàng Loạt Ở Long Island",
+    "episodeTitle": "Tập 01",
+    "tagline": "2025 · Tâm lý · Trinh thám",
+    "rating": "7.3",
+    "year": "2025",
+    "badge": "Hoàn Tất (3/3)",
+    "meta": [
+      "Hoàn Tất (3/3)",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Loạt phim tội phạm có thật đầy căng thẳng này khám phá cuộc truy lùng một sát nhân hàng loạt ở Long Island qua góc nhìn của các nạn nhân, người thân của họ và cảnh sát.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250404-1/9a26687f4f0f388e66b46927a2700d7d.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250404-1/4ad6ac2d514cc4c405aec59e8dd106cb.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250404%2FQeQFfC51%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6b597c4c521d684953bffb7726101cba949937f0",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250404%2FQeQFfC51%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250404-1/9a26687f4f0f388e66b46927a2700d7d.jpg"
+      },
+      {
+        "id": "28ffaa3da4a1301bda3ce77cd9c616578cd106be",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250404%2FHKUDHaOZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250404-1/9a26687f4f0f388e66b46927a2700d7d.jpg"
+      },
+      {
+        "id": "5f8384416252a4221d6123fc519ca02eab632612",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250404%2FdEAjslpZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250404-1/9a26687f4f0f388e66b46927a2700d7d.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-4259d9dac638",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Đảo Kinh Hoàng",
+    "episodeTitle": "Full",
+    "tagline": "2010 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2010",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2010",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Vào năm 1954, hai cảnh sát tư pháp Teddy Daniels và Chuck Aule được cử đến viện tâm thần Ashecliffe, trên Đảo Kinh Hoàng, cảng Boston, để điều tra vụ mất tích của Rachel Solando, một nữ bệnh nhân từng dìm chết 3 đứa con của mình.",
+    "cast": [
+      "Leonardo DiCaprio",
+      "Mark Ruffalo",
+      "Ben Kingsley",
+      "Max von Sydow",
+      "Michelle Williams",
+      "Emily Mortimer"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250331-1/cd3c3124f03cd88359919f0c461de8ff.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250331-1/844c21fcd8486b0c773390b5ec8565f4.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250331%2FbTXESbG1%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "dbab9a3941c56207d1b05634f3d4a360ac6ebd39",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs5.phim1280.tv%2F20250331%2FbTXESbG1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250331-1/cd3c3124f03cd88359919f0c461de8ff.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-f01ccc7f6bbb",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Golden Kamuy: Cuộc Săn Lùng Tù Nhân Ở Hokkaido",
+    "episodeTitle": "Tập 01",
+    "tagline": "2024 · Tâm lý · Trinh thám",
+    "rating": "7.8",
+    "year": "2024",
+    "badge": "Hoàn Tất (9/9)",
+    "meta": [
+      "Hoàn Tất (9/9)",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sau khi thu thập được hai mảnh bản đồ, Sugimoto và Asirpa tiếp tục tìm kiếm 22 tù nhân xăm mình còn lại, những người có cơ thể nắm giữ chìa khóa dẫn đến kho báu ẩn giấu.",
+    "cast": [
+      "Kento Yamazaki",
+      "Anna Yamada",
+      "Gordon Maeda",
+      "Yuma Yamoto",
+      "Asuka Kudo",
+      "Shuntaro Yanagi"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20250207-1/6de58b1e509352ad90778451511e2610.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FPR93Ufyp%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "d57916cd526d08e2d7da439780f421c15d5401ff",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FPR93Ufyp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "952caff30c9396c2c374a31c1ab1c0d7a5d8a5af",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FwVTHDgxv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "2cfbfb79115006e6bf2674243c65aeeeda8a8eed",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FdXkkNuba%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "5aebbc5798ebb20808143fe932c2e341d65419cf",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FetwuRGz7%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "620f7c8eb705c0d568643ae27e4cc6a7d9ab30d1",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FshuvjoTA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "420a9cf30ecaf782717f67ea23c737446e800f66",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2F89ULK5CL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "f8d8bbc5f51b20a909fd7285bbb1405a9943ff7b",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FJLZb3tD9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "80ad653ebceba02784b0aa6ab1161b825665d0d7",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2F8Q5Idpns%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      },
+      {
+        "id": "ce42514ec55eb0ad53dd0a1eee703204e130784f",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs4.phim1280.tv%2F20250207%2FtKmET7Zq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20250207-1/0e9bcbf6b0fe6dba328c0aebb1b8c75f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-d552c15c3a0a",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Zodiac",
+    "episodeTitle": "Full",
+    "tagline": "2007 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2007",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2007",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Từ năm 1968 đến 1983, một họa sĩ truyện tranh của San Francisco trở thành một thám tử nghiệp dư bị ám ảnh bởi việc theo dõi người sát nhân Zodiac, một cá nhân không xác định khủng bố Bắc California với một cuộc giết chóc.",
+    "cast": [
+      "Đang cập nhật"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231230-1/b94b99f65ff2640818c74ffc9be5dfa8.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231230-1/2bf2cf96e90aec4bc089e6a7564d1ab5.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240113%2FUKxstInD%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a617fe815ba9c87e85f91b3841a0378763e24b91",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240113%2FUKxstInD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231230-1/b94b99f65ff2640818c74ffc9be5dfa8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-ace88a0e86c1",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Kẻ Đâm Lén: Đánh Thức Người Chết",
+    "episodeTitle": "Full",
+    "tagline": "2025 · Tâm lý · Trinh thám",
+    "rating": "7.2",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Thám tử Benoit Blanc bắt tay với vị linh mục trẻ nhiệt huyết để điều tra một tội ác hoàn toàn bất khả thi tại nhà thờ ở thị trấn nhỏ có quá khứ đen tối.",
+    "cast": [
+      "Daniel Craig",
+      "Josh O'Connor",
+      "Glenn Close",
+      "Josh Brolin",
+      "Mila Kunis",
+      "Jeremy Renner"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20251213-1/781f0b86629f584c829b4c05ad9d5215.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20251213-1/986b48f0702cb680a45f68d25ddaa03d.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251213%2FDrNqXT07%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b8555ed7b2094c7b0204c5eec74acadc2636d6af",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251213%2FDrNqXT07%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251213-1/781f0b86629f584c829b4c05ad9d5215.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-426b7d01b3b4",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Hồi Ức Kẻ Sát Nhân",
+    "episodeTitle": "Full",
+    "tagline": "2003 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2003",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2003",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Bộ phim mở đầu bằng cảnh một cánh đồng lúa vàng – hình ảnh đặc trưng của thôn quê Hàn Quốc thập niên 80. Nhưng đằng sau cảnh yên bình ấy lại là một câu chuyện giật gân, đáng sợ. Người dân làng bỗng phát hiện ra thi thể bị xâm hại của một phụ nữ tại bờ sông. Khi cuộc điều tra của thám tử địa phương Park Doo Man (Song Kang Ho) vẫn đang đi vào bế tắc và dân làng còn chưa kịp định thần thì xác nạn nhân tiếp theo lại được tìm thấy. Sự việc đã gieo rắc một nỗi ám ảnh kinh hoàng tới những người dân trong toàn Hàn Quốc. Phía Seoul đã cử Seo Tae Yoon, một thám tử điều tra được đào tạo bài bản tới xử lý vụ việc. Tuy nhiên, càng tìm ra được nhiều dấu vết của thủ phạm, các vụ án giết người lại càng xảy ra nhiều hơn với mức độ đáng sợ hơn. Phía cảnh sát rơi vào bế tắc vì kẻ sát nhân luôn đi trước họ một bước...",
+    "cast": [
+      "Song Kang-ho",
+      "Kim Sang-kyung",
+      "Kim Roi-ha",
+      "Song Jae-ho",
+      "Byun Hee-bong",
+      "Go Seo-hee"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231023-1/b11259b01df26fd6d5b4e831437adaea.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231023-1/e3721123be1391ec4d227df4a880ac11.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20231024%2FUlT1o2Jr%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "908fac44ed6eb33c7bffb6431131d2e131b58efc",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20231024%2FUlT1o2Jr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231023-1/b11259b01df26fd6d5b4e831437adaea.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-991726b49a85",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Tín Hiệu Khẩn",
+    "episodeTitle": "Full",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "6.6",
+    "year": "2026",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một nhà khoa học máy tính được một tỷ phú công nghệ mời đến cơ sở riêng trên một hòn đảo ở vùng Caribe để nghiên cứu vật chất ngoài Trái Đất. Khi họ thiết lập được liên lạc với thực thể bên ngoài thế giới của chúng ta, sự hỗn loạn bùng phát và đặt ra câu hỏi: liệu họ đến trong hòa bình?",
+    "cast": [
+      "Isabelle Fuhrman",
+      "Josh Hutcherson",
+      "David Thewlis",
+      "Dennis Quaid",
+      "Vanessa Smythe",
+      "Kiera Allen"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20260608-1/18a3504e25c00c2ff21d6c60a976226f.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20260608-1/f44ce78d6c6ee598ab64918bf1005ec0.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260608%2Fz9BxU5VD%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "19e89666bad69f9fc4bc1d1eddce2e1c5a6d3bac",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fv7.kkphimplayer261206.com%2F20260608%2Fz9BxU5VD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20260608-1/18a3504e25c00c2ff21d6c60a976226f.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-03568df97abe",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Mouse Kẻ Săn Người (Bản Điện Ảnh)",
+    "episodeTitle": "Full",
+    "tagline": "2021 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2021",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2021",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Phim kể về cảnh sát tuần tra đầy chính trực Jung Ba Reum (do Lee Seung Gi thủ vai) và cảnh sát hình sự Go Moo Chi (do Lee Hee Joon thủ vai) mất cha mẹ vì tên cuồng sát, sống để báo thù, sau khi gặp được \\Kẻ săn mồi\\ ác độc nhất thuộc 1% những bệnh nhân mắc bệnh tâm thần, vận mệnh của họ đã hoàn toàn thay đổi.",
+    "cast": [
+      "Lee Seung Gi",
+      "Lee Hee-jun",
+      "Park Juhyun",
+      "Kyong Soo Jin"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240128-1/68aa671a5f4196bc263642afb25836b5.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240128-1/7cb3747edb23e4a32be2c732e35df1dc.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240213%2Fl2KpLmbP%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "5c47f2863272fc70d4dbedea5240c6c8eef6a763",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs2.phim1280.tv%2F20240213%2Fl2KpLmbP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240128-1/68aa671a5f4196bc263642afb25836b5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-04241c9e014a",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Hơn Cả Ác Ma",
+    "episodeTitle": "Tập 01",
+    "tagline": "2021 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2021",
+    "badge": "Hoàn Tất (16/16)",
+    "meta": [
+      "Hoàn Tất (16/16)",
+      "16+",
+      "2021",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Beyond Evil kể về cuộc gặp gỡ của hai thám tử dũng cảm, sẵn sàng mạo hiểm để tìm đáp án cho mọi vụ án. Lee Dong Sik, một thám tử tài năng nhưng lại bị giáng chức để làm tất cả những công việc tẻ nhạt và nhàm chán tại Trạm cảnh sát Manyang. Sau đó Han Joo Won, một thám tử ưu tú khác, với gia thế đáng ngưỡng mộ, lại được chuyển đến trụ sở Manyang và trở thành cấp trên của Dong Sik. Hai người đã gạt bỏ những khác biệt để bắt tay vào phá một vụ án giết người hàng loạt kéo dài từ 20 năm trước.",
+    "cast": [
+      "Shin Ha-Kyun",
+      "Yeo Jin-goo"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231219-1/f65024702f5e3e8c1de46a1a170fc8d6.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FD6bZ1EHd%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "49cbe017ead5aa1230c9330b2911419987e2a3cd",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FD6bZ1EHd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "766cf9ca13b13eeb8386f9d12c9206b4e4a0b288",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FOmVy08yD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "05c3e30c1d9c4b72e96eaedf7ae0db66ba14261b",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FS7e2cnIh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "16c11d4f28dc2822e1f506909067847d4486eb56",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FYNFzBTwk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "e455fa063c67b14a31dc36143b262309f0c39e53",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2F3IBx8nwk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "f23a401d6eee185dc69b273d7bbb3e979240314f",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2Fphkf0rXp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "91f410a9900ece5ec467d44c8b667adf0965b6ac",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FwuVdCBJm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "3ea8a1eeb062481fa9dc0f6961127c52bb3b1ec8",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2Fip2aqKsy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "38cfbad1e4610589e72d1acbc0c8313530e9d2fc",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FrR4n77VT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "f6b5cc62e19bcd0556d062d644ea2fc87624795b",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FGu1WonRN%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "707ebeba03de55c8a43090bb1ce89511050f822d",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FtMJF4QGd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "ce13044c9c76362c955cb1a59e49527659374945",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FxkgVtzXE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "877b5fe8d1b54521fd40971129c06d22f7598e10",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FubX3KOMk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "bf1c6ee96b9d75c0651d624305ed93d66c378b2e",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2FkcLoeic9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "9f666bdb59c0d314cead66fb3ba0edc747107014",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2F820KQRR6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      },
+      {
+        "id": "643985405a51f66cb1c9fdb0bae57864b2730541",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20240110%2F8yctHRXp%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231219-1/9cf444213107cff60363c397c3d5a4ab.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-8800fab2a452",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Điệp Vụ Boston",
+    "episodeTitle": "Full",
+    "tagline": "2006 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2006",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2006",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "The Departed (Điệp Vụ Boston) là bộ phim được dựng lại từ siêu phẩm Vô Gian Đạo (Infernal Affairs) của Hồng Kông. Nội dung phim xoay quanh hai con người có hai lai lịch hoàn toàn khác nhau nhưng lại đi chung một con đường: làm nội gián. Billy Costigan, một cảnh sát chìm được cài vào băng nhóm tội phạm do Frank Costello cầm đầu. Cùng lúc này, nhân viên cảnh sát Colin Sullivan lại là một tay tội phạm được đưa vào nội bộ cảnh sát nhằm cung cấp tin tức cho Frank. Cả hai bước vào cuộc rượt đuổi với nhiệm vụ khai thác thông tin mật của mỗi bên, đồng thời phải che giấu thân phận thật sự của mình...",
+    "cast": [
+      "Jack Nicholson",
+      "Leonardo DiCaprio",
+      "Matt Damon",
+      "Mark Wahlberg",
+      "Vera Farmiga",
+      "Martin Sheen"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231020-1/5a4934506ecac74ce5a9407ff58df0e8.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231020-1/e54e6a8a12632bc0889c03cb4639d735.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20231021%2F59EHTylm%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b833102ce7ccfc45e99a4bd49913b01b1380e3fd",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20231021%2F59EHTylm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231020-1/5a4934506ecac74ce5a9407ff58df0e8.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-2e9e951e1ce9",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Không Chốn Dung Thân",
+    "episodeTitle": "Full",
+    "tagline": "2007 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2007",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2007",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Phim lấy bối cảnh tại thời đại mới, khi ma túy vượt mặt trộm cắp trở thành loại tội phạm nguy hiểm nhất và khi súng được sử dụng tự do tại một thị trấn nhỏ. Câu chuyện bắt đầu khi Llewelyn Moss tình cờ tìm thấy chiếc xe tải chất đầy ma túy và 200 triệu USD tiền mặt. Khi Moss quyết định lấy đi số tiền cũng là lúc anh ấn nút khởi động cho guồng quay tội ác mà thậm chí cả luật pháp – thứ luật pháp còn tồn tại bên trong cơ thể già nua của viên cảnh sát trưởng Bell – cũng không thể ngăn cản. Cũng vì số tiền đó mà Moss trở thành nạn nhân của Chigurh, tên tội phạm máu lạnh vô cùng độc ác, thích quyết định số phận nạn nhân bằng trò chơi tung đồng xu...",
+    "cast": [
+      "Tommy Lee Jones",
+      "Javier Bardem",
+      "Josh Brolin",
+      "Woody Harrelson",
+      "Kelly Macdonald",
+      "Garret Dillahunt"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20231020-1/ed74ee2b1c611c1a06c8f953b1a116b1.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20231020-1/2b4febc79e8782d17a580a50182ca856.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20231022%2FRbfe72zg%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6eadadd633876057e29bb2a435bdcd5d80f5b866",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs1.phim1280.tv%2F20231022%2FRbfe72zg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20231020-1/ed74ee2b1c611c1a06c8f953b1a116b1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-07e4f51453d4",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Kẻ Săn Tin Đen",
+    "episodeTitle": "Full",
+    "tagline": "2014 · Tâm lý · Trinh thám",
+    "rating": "7.7",
+    "year": "2014",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2014",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Louis Bloom, một chàng trai trẻ với nỗ lực đến điên cuồng để đạt được thành công và danh vọng đã quyết định đến với ngành báo chí truyền thông. Bloom trở thành một phóng viên tự do chuyên về vấn đề tội phạm tại thành phố Los Angeles. Tuy nhiên, trên con đường đã chọn. Louis Bloom đã phải đối mặt với những cám dỗ và tội ác khiến anh có nguy cơ đánh mất con người của chính anh.",
+    "cast": [
+      "Jake Gyllenhaal",
+      "Riz Ahmed",
+      "Rene Russo",
+      "Bill Paxton",
+      "Kevin Rahm",
+      "Michael Hyatt"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20251102-1/82948bb7ec4be7090bf0c9e25c339443.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20251102-1/736db804a1713797e26137b9881d2e7f.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251102%2F3i69xIdo%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "97ce7f0a1c6a5377c7b040857b96fa3b6aa28984",
+        "title": "Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs6.kkphimplayer6.com%2F20251102%2F3i69xIdo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20251102-1/82948bb7ec4be7090bf0c9e25c339443.jpg"
       }
     ]
   }
