@@ -156,24 +156,24 @@ function TopTenRow({ items, onSelectMovie }) {
           type="button"
           onClick={() => scroll(-1)}
           aria-label="Cuộn Top 10 sang trái"
-          className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+          className="flex absolute left-[2px] sm:left-[-32px] top-1/2 -translate-y-1/2 z-40 w-[26px] h-[52px] rounded-full border border-white/15 bg-black/75 hover:bg-black/95 hover:border-white/40 backdrop-blur-md text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl opacity-0 group-hover/top:opacity-100 focus:opacity-100"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
 
         <div
           ref={railRef}
-          className="scrollbar-dark flex items-center gap-[18px] sm:gap-[26px] overflow-x-auto pl-[34px] sm:pl-[30px] pr-[20px] pt-[10px] pb-[14px] snap-x snap-mandatory"
+          className="scrollbar-dark flex items-center gap-[10px] sm:gap-[16px] overflow-x-auto pl-0 pr-[16px] pt-[6px] pb-[8px] snap-x snap-mandatory"
         >
           {items.map((movie, idx) => {
             const rank = idx + 1;
             const title = movie.category === 'series' ? movie.seriesName : movie.episodeTitle;
             const showNewTag = Number(movie.year) >= 2025;
             const isDouble = rank >= 10;
-            const svgViewBox = isDouble ? '0 0 185 200' : rank === 1 ? '0 0 92 200' : '0 0 128 200';
-            const svgWidthClass = isDouble ? 'w-[168px] sm:w-[196px]' : rank === 1 ? 'w-[84px] sm:w-[98px]' : 'w-[118px] sm:w-[136px]';
+            const svgViewBox = isDouble ? '0 0 184 200' : rank === 1 ? '0 0 86 200' : '0 0 124 200';
+            const svgWidthClass = isDouble ? 'w-[144px] sm:w-[162px]' : rank === 1 ? 'w-[68px] sm:w-[76px]' : 'w-[98px] sm:w-[110px]';
 
             return (
               <button
@@ -181,33 +181,34 @@ function TopTenRow({ items, onSelectMovie }) {
                 type="button"
                 onClick={() => onSelectMovie(movie)}
                 aria-label={`Hạng ${rank}: ${title}`}
-                className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-stretch transition-transform duration-200 ease-cinema hover:scale-[1.04] hover:z-20"
+                className="group relative shrink-0 snap-start bg-transparent border-0 p-0 cursor-pointer flex items-stretch transition-transform duration-200 ease-cinema hover:scale-[1.03] hover:z-20"
               >
-                {/* Tall outlined Netflix numeral locked to exact poster height (top-to-bottom flush) */}
+                {/* Sleek thin-outlined Netflix numeral locked flush to poster height */}
                 <svg
                   aria-hidden="true"
                   viewBox={svgViewBox}
                   preserveAspectRatio="xMaxYMid meet"
-                  className={`select-none pointer-events-none h-[186px] sm:h-[216px] ${svgWidthClass} shrink-0 mr-[-18px] sm:mr-[-22px] z-0 overflow-visible`}
+                  className={`select-none pointer-events-none h-[172px] sm:h-[192px] ${svgWidthClass} shrink-0 mr-[-18px] sm:mr-[-22px] z-0 overflow-visible`}
                 >
                   <text
-                    x={isDouble ? '181' : rank === 1 ? '88' : '124'}
-                    y="195"
+                    x={isDouble ? '181' : rank === 1 ? '83' : '121'}
+                    y="196"
                     textAnchor="end"
                     fill="#0b0b0e"
-                    stroke="rgba(145, 145, 152, 0.78)"
-                    strokeWidth="5"
+                    stroke="rgba(130, 130, 138, 0.62)"
+                    strokeWidth="2.4"
                     strokeLinejoin="round"
-                    fontFamily='"Arial Black", "Helvetica Neue", Arial, sans-serif'
-                    fontWeight="900"
-                    fontSize={isDouble ? '252' : '266'}
-                    letterSpacing={isDouble ? '-18' : '-6'}
+                    paintOrder="stroke"
+                    fontFamily='"Helvetica Neue", Arial, sans-serif'
+                    fontWeight="700"
+                    fontSize={isDouble ? '254' : '270'}
+                    letterSpacing={isDouble ? '-16' : '-6'}
                   >
                     {rank}
                   </text>
                 </svg>
 
-                <div className="relative z-10 w-[124px] sm:w-[144px] h-[186px] sm:h-[216px] rounded-[10px] overflow-hidden bg-[#18181b] border border-white/12 group-hover:border-white/40 shadow-[0_14px_30px_rgba(0,0,0,0.85)] transition-colors">
+                <div className="relative z-10 w-[115px] sm:w-[128px] h-[172px] sm:h-[192px] rounded-[8px] overflow-hidden bg-[#18181b] border border-white/10 group-hover:border-white/40 shadow-[0_12px_26px_rgba(0,0,0,0.85)] transition-colors">
                   <img
                     src={movie.posterUrl}
                     alt={title}
@@ -216,7 +217,7 @@ function TopTenRow({ items, onSelectMovie }) {
                     className="w-full h-full object-cover"
                   />
                   {showNewTag && (
-                    <span className="absolute bottom-[6px] left-1/2 -translate-x-1/2 whitespace-nowrap px-[7px] py-[2px] rounded-[2px] bg-[#e50914] text-white text-[9.5px] font-bold tracking-[0.02em] shadow">
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap px-[8px] py-[2px] rounded-t-[3px] bg-[#e50914] text-white text-[9.5px] font-bold tracking-[0.01em] shadow">
                       Mới thêm
                     </span>
                   )}
@@ -230,9 +231,9 @@ function TopTenRow({ items, onSelectMovie }) {
           type="button"
           onClick={() => scroll(1)}
           aria-label="Cuộn Top 10 sang phải"
-          className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
+          className="flex absolute right-[2px] sm:right-[-32px] top-1/2 -translate-y-1/2 z-40 w-[26px] h-[52px] rounded-full border border-white/15 bg-black/75 hover:bg-black/95 hover:border-white/40 backdrop-blur-md text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl opacity-0 group-hover/top:opacity-100 focus:opacity-100"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
@@ -502,47 +503,85 @@ export default function MovieCatalogGrid({
       aria-label="Thư viện phim và series"
       className="relative z-[2] w-full bg-[#0b0b0e] px-[14px] min-[621px]:px-[40px] pt-[8px] pb-[84px] min-[621px]:pb-[96px]"
     >
-      {/* Compact Netflix filter chips (shown cleanly above rows/grid) */}
-      <div className="flex flex-wrap items-center justify-between gap-[14px] mb-[26px]">
-        {activeFilter !== 'all' ? (
+      {/* On filtered tabs, show header + filter pills at top. On Home ('all'), flow directly into Top 10 + 16:9 rows like Netflix. */}
+      {activeFilter !== 'all' && (
+        <div className="flex flex-wrap items-center justify-between gap-[14px] mb-[22px]">
           <h2 className="text-[20px] font-bold tracking-[-0.012em] m-0 text-white">
             Thư viện phim ({movies.length})
           </h2>
-        ) : (
-          <div />
-        )}
 
-        <div
-          role="tablist"
-          aria-label="Lọc thể loại phim"
-          className="flex flex-wrap items-center gap-[8px]"
-        >
-          {GENRE_FILTERS.map((filter) => {
-            const isSelected = activeFilter === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => onFilterChange(filter.id)}
-                className={`px-[14px] py-[6px] rounded-full border text-[12.5px] cursor-pointer transition-colors duration-150 ${
-                  isSelected
-                    ? 'bg-white border-white text-[#141414] font-semibold'
-                    : 'bg-transparent border-white/22 text-white/75 font-medium hover:border-white/70 hover:text-white'
-                }`}
-              >
-                {filter.label}
-              </button>
-            );
-          })}
+          <div
+            role="tablist"
+            aria-label="Lọc thể loại phim"
+            className="flex flex-wrap items-center gap-[6px]"
+          >
+            {GENRE_FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => onFilterChange(filter.id)}
+                  className={`px-[13px] py-[5px] rounded-full border text-[12px] cursor-pointer transition-colors duration-150 ${
+                    isSelected
+                      ? 'bg-white border-white text-[#141414] font-semibold'
+                      : 'bg-transparent border-white/20 text-white/75 font-medium hover:border-white/70 hover:text-white'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* 2026 Netflix Home View: Top 10 big outlined numbers + 16:9 landscape rows */}
+      {/* 2026 Netflix Home View: Top 10 thin outlined numbers + immediate 16:9 landscape rows */}
       {activeFilter === 'all' ? (
-        <div className="space-y-[34px]">
+        <div className="space-y-[28px] sm:space-y-[32px]">
           <TopTenRow items={topTenItems} onSelectMovie={onSelectMovie} />
+
+          {genreRows.slice(0, 2).map((row) => (
+            <LandscapeCarouselRow
+              key={row.id}
+              title={row.title}
+              items={row.items}
+              selectedMovieId={selectedMovieId}
+              topTenIds={topTenIds}
+              onSelectMovie={onSelectMovie}
+              onQuickPlayMovie={onQuickPlayMovie}
+              onSeeAll={row.filterId ? () => onFilterChange(row.filterId) : undefined}
+            />
+          ))}
+
+          {/* Compact left-aligned genre filter strip below first fold */}
+          <div
+            role="tablist"
+            aria-label="Lọc thể loại phim"
+            className="scrollbar-dark flex items-center gap-[6px] overflow-x-auto pt-[2px] pb-[2px]"
+          >
+            {GENRE_FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => onFilterChange(filter.id)}
+                  className={`shrink-0 px-[13px] py-[5px] rounded-full border text-[12px] cursor-pointer transition-colors duration-150 ${
+                    isSelected
+                      ? 'bg-white border-white text-[#141414] font-semibold'
+                      : 'bg-transparent border-white/20 text-white/75 font-medium hover:border-white/70 hover:text-white'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
 
           <SpotlightCollectionRow
             items={spotlightItems}
@@ -553,7 +592,7 @@ export default function MovieCatalogGrid({
             onExploreAll={() => onFilterChange('series')}
           />
 
-          {genreRows.map((row) => (
+          {genreRows.slice(2).map((row) => (
             <LandscapeCarouselRow
               key={row.id}
               title={row.title}
