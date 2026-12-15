@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.16.zip",
-    "bundleSizeBytes":  1158539,
-    "changelog":  [
-                      "Cat gon dai anh poster bi tran o mep duoi AuthPage / ProfileGate"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:31:03.4790446Z",
-    "sha256":  "6a3ee1e564349579b99eac9cf012d96d4efaecd0bb66c096cd0d05a511f3d58b",
-    "version":  "1.0.16"
+  "bundleFile": "lumiflix-web-v1.0.17.zip",
+  "bundleSizeBytes": 1150668,
+  "changelog": [
+    "Ho tro iOS PWA (Them vao Man hinh chinh) phuc vu truc tiep tu Rust server"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T05:39:53.976988300+00:00",
+  "sha256": "3c3e1426210d9c97f226151abd9005317a05ef36012a1e1e0aa3a3695420198b",
+  "version": "1.0.17"
 }
