@@ -42,9 +42,70 @@ pub fn compute_playlist_token(email: &str, salt: &str) -> String {
     hex::encode(hasher.finalize())[..20].to_string()
 }
 
+fn fold_vi_char(c: char) -> char {
+    match c {
+        'à' | 'á' | 'ả' | 'ã' | 'ạ' | 'ă' | 'ằ' | 'ắ' | 'ẳ' | 'ẵ' | 'ặ' | 'â' | 'ầ' | 'ấ' | 'ẩ' | 'ẫ' | 'ậ' => 'a',
+        'đ' => 'd',
+        'è' | 'é' | 'ẻ' | 'ẽ' | 'ẹ' | 'ê' | 'ề' | 'ế' | 'ể' | 'ễ' | 'ệ' => 'e',
+        'ì' | 'í' | 'ỉ' | 'ĩ' | 'ị' => 'i',
+        'ò' | 'ó' | 'ỏ' | 'õ' | 'ọ' | 'ô' | 'ồ' | 'ố' | 'ổ' | 'ỗ' | 'ộ' | 'ơ' | 'ờ' | 'ớ' | 'ở' | 'ỡ' | 'ợ' => 'o',
+        'ù' | 'ú' | 'ủ' | 'ũ' | 'ụ' | 'ư' | 'ừ' | 'ứ' | 'ử' | 'ữ' | 'ự' => 'u',
+        'ỳ' | 'ý' | 'ỷ' | 'ỹ' | 'ỵ' => 'y',
+        other => other,
+    }
+}
+
+fn normalize_vi(s: &str) -> String {
+    s.trim()
+        .to_lowercase()
+        .chars()
+        .map(fold_vi_char)
+        .collect()
+}
+
+fn movie_sort_key(title: &str) -> (String, u32, String) {
+    let norm = normalize_vi(title);
+    for marker in ["(phan ", "phan ", "season ", "part "] {
+        if let Some(idx) = norm.rfind(marker) {
+            let after = &norm[idx + marker.len()..];
+            let digits: String = after.chars().take_while(|c| c.is_ascii_digit()).collect();
+            if let Ok(num) = digits.parse::<u32>() {
+                let base = norm[..idx].trim_end_matches(|c: char| matches!(c, ' ' | '-' | ':' | '(')).to_string();
+                return (base, num, norm);
+            }
+        }
+    }
+    // Check trailing number (e.g. "Doraemon 2" or "John Wick 4")
+    let trimmed = norm.trim_end();
+    if let Some(last_space) = trimmed.rfind(' ') {
+        if let Ok(num) = trimmed[last_space + 1..].parse::<u32>() {
+            if num <= 50 {
+                return (trimmed[..last_space].trim().to_string(), num, norm);
+            }
+        }
+    }
+    (norm.clone(), 0, norm)
+}
+
 pub fn render_m3u_from_json(raw_json: &str) -> Result<String, String> {
-    let movies: Vec<CatalogMovie> =
+    let mut movies: Vec<CatalogMovie> =
         serde_json::from_str(raw_json).map_err(|e| format!("Invalid catalog JSON: {}", e))?;
+
+    movies.sort_by(|a, b| {
+        let ta = a
+            .series_name
+            .as_deref()
+            .filter(|s| !s.is_empty())
+            .or(a.episode_title.as_deref())
+            .unwrap_or("");
+        let tb = b
+            .series_name
+            .as_deref()
+            .filter(|s| !s.is_empty())
+            .or(b.episode_title.as_deref())
+            .unwrap_or("");
+        movie_sort_key(ta).cmp(&movie_sort_key(tb))
+    });
 
     let mut out = String::from("#EXTM3U\n");
     for m in movies {
@@ -170,5 +231,23 @@ mod tests {
         assert!(m3u.contains("group-title=\"Phim Việt Nam\""));
         assert!(m3u.contains("tvg-logo=\"https://img.example/1.jpg\""));
         assert!(m3u.contains(",Conan · Tập 15\n"));
+    }
+
+    #[test]
+    fn sorts_alphabetically_with_vietnamese_and_groups_parts_in_order() {
+        let sample = r#"[
+          { "category": "films", "seriesName": "Trò Chơi Con Mực (Phần 2)", "streamUrl": "https://s/2.m3u8" },
+          { "category": "films", "seriesName": "Đất Rừng Phương Nam", "streamUrl": "https://s/d.m3u8" },
+          { "category": "films", "seriesName": "Anh Hùng", "streamUrl": "https://s/a.m3u8" },
+          { "category": "films", "seriesName": "Trò Chơi Con Mực (Phần 10)", "streamUrl": "https://s/10.m3u8" },
+          { "category": "films", "seriesName": "Trò Chơi Con Mực (Phần 1)", "streamUrl": "https://s/1.m3u8" }
+        ]"#;
+        let m3u = render_m3u_from_json(sample).expect("render m3u");
+        let idx_a = m3u.find("Anh Hùng").unwrap();
+        let idx_d = m3u.find("Đất Rừng Phương Nam").unwrap();
+        let idx_1 = m3u.find("Phần 1)").unwrap();
+        let idx_2 = m3u.find("Phần 2)").unwrap();
+        let idx_10 = m3u.find("Phần 10)").unwrap();
+        assert!(idx_a < idx_d && idx_d < idx_1 && idx_1 < idx_2 && idx_2 < idx_10);
     }
 }
