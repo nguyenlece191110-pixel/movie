@@ -156,9 +156,9 @@ function TopTenRow({ items, onSelectMovie }) {
           type="button"
           onClick={() => scroll(-1)}
           aria-label="Cuộn Top 10 sang trái"
-          className="hidden sm:flex absolute left-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[116px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/top:opacity-100 transition-opacity shadow-xl"
+          className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
@@ -219,9 +219,9 @@ function TopTenRow({ items, onSelectMovie }) {
           type="button"
           onClick={() => scroll(1)}
           aria-label="Cuộn Top 10 sang phải"
-          className="hidden sm:flex absolute right-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[116px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/top:opacity-100 transition-opacity shadow-xl"
+          className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
@@ -273,9 +273,9 @@ function LandscapeCarouselRow({
           type="button"
           onClick={() => scroll(-1)}
           aria-label={`Cuộn ${title} sang trái`}
-          className="hidden sm:flex absolute left-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[88px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
+          className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
@@ -300,9 +300,9 @@ function LandscapeCarouselRow({
           type="button"
           onClick={() => scroll(1)}
           aria-label={`Cuộn ${title} sang phải`}
-          className="hidden sm:flex absolute right-[-14px] top-1/2 -translate-y-1/2 z-40 w-[34px] h-[88px] rounded-[6px] border-0 bg-black/75 hover:bg-black/95 text-white items-center justify-center cursor-pointer opacity-0 group-hover/row:opacity-100 transition-opacity shadow-xl"
+          className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-40 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>

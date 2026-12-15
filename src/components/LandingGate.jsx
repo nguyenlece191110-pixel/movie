@@ -137,9 +137,9 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             type="button"
             onClick={() => scrollRail(-1)}
             aria-label="Cuộn sang trái"
-            className="hidden sm:flex absolute left-[-16px] top-1/2 -translate-y-1/2 z-20 w-[30px] h-[112px] rounded-[6px] border-0 bg-[#1a1a1d]/90 hover:bg-[#2a2a2f] text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all opacity-0 group-hover/rail:opacity-100 shadow-xl"
+            className="flex absolute left-[2px] sm:left-[-12px] top-1/2 -translate-y-1/2 z-20 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
@@ -195,9 +195,9 @@ export default function LandingGate({ onOpenLogin, onOpenRegister }) {
             type="button"
             onClick={() => scrollRail(1)}
             aria-label="Cuộn sang phải"
-            className="hidden sm:flex absolute right-[-16px] top-1/2 -translate-y-1/2 z-20 w-[30px] h-[112px] rounded-[6px] border-0 bg-[#1a1a1d]/90 hover:bg-[#2a2a2f] text-white/85 hover:text-white items-center justify-center cursor-pointer transition-all opacity-0 group-hover/rail:opacity-100 shadow-xl"
+            className="flex absolute right-[2px] sm:right-[-12px] top-1/2 -translate-y-1/2 z-20 w-[28px] h-[56px] rounded-full border border-white/18 bg-black/70 hover:bg-black/95 hover:border-white/45 backdrop-blur-md text-white/90 hover:text-white items-center justify-center cursor-pointer transition-all duration-150 hover:scale-105 shadow-xl"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
