@@ -454,6 +454,14 @@ export default function App() {
         onGoHome={handleGoHome}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
+        searchQuery={searchQuery}
+        onSearchQueryChange={setSearchQuery}
+        searchResults={searchResults}
+        onSelectSearchItem={(item) => {
+          if (item.isCatalogMovie && item.movieRef) {
+            handleSelectMovie(item.movieRef);
+          }
+        }}
         userProfile={currentProfile}
       />
 

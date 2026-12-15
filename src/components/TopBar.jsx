@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BRAND, NAV_LINKS } from '../data/catalog';
 import LumiflixLogo from './LumiflixLogo';
 import { ProfileAvatar } from './ProfileGate';
@@ -9,10 +9,42 @@ export default function TopBar({
   onGoHome,
   onOpenDrawer,
   onOpenSearch,
+  searchQuery = '',
+  onSearchQueryChange,
+  searchResults = [],
+  onSelectSearchItem,
   userProfile,
 }) {
   const displayName = userProfile?.name || BRAND.profileName;
   const displayInitial = userProfile?.initial || BRAND.profileInitial;
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const searchWrapRef = useRef(null);
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!searchExpanded) return;
+    const t = setTimeout(() => searchInputRef.current?.focus(), 60);
+    const onPointerDown = (e) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        if (!searchQuery.trim()) setSearchExpanded(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onSearchQueryChange?.('');
+        setSearchExpanded(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [searchExpanded, searchQuery, onSearchQueryChange]);
+
+  const showDropdown = searchExpanded && searchQuery.trim().length > 0;
 
   return (
     <header className="sticky top-0 left-0 right-0 z-30 bg-[#0b0b0e]/95 backdrop-blur-md flex items-center gap-[16px] min-[621px]:gap-[28px] px-[14px] py-[12px] min-[621px]:px-[40px] min-[621px]:py-[14px]">
@@ -79,35 +111,126 @@ export default function TopBar({
         </ul>
       </nav>
 
-      {/* Right actions: Search pill, Notifications, Profile */}
+      {/* Right actions: Expanding search pill, Notifications, Profile */}
       <div className="ml-auto flex items-center gap-[12px] min-[621px]:gap-[16px]">
-        {/* Desktop Netflix 2026 rounded pill search bar */}
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          aria-label="Tìm kiếm phim, diễn viên, thể loại"
-          title="Tìm kiếm"
-          className="hidden sm:flex items-center gap-[10px] w-[196px] lg:w-[250px] h-[36px] px-[14px] rounded-full bg-[#1b1b1e]/95 border border-white/35 hover:border-white/65 text-left cursor-pointer transition-colors"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-white/95 shrink-0"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M16.4 16.4 21 21" />
-          </svg>
-          <span className="text-[13px] text-white/45 truncate">
-            Tên phim, diễn viên, thể loại
-          </span>
-        </button>
+        {/* Desktop: icon at rest (Image 1), smoothly expands to rounded pill input when clicked (Image 2) */}
+        <div ref={searchWrapRef} className="relative hidden sm:block">
+          {!searchExpanded ? (
+            <button
+              type="button"
+              onClick={() => setSearchExpanded(true)}
+              aria-label="Tìm kiếm"
+              title="Tìm kiếm"
+              className="bg-transparent border-0 text-white/95 hover:text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
+            >
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M16.4 16.4 21 21" />
+              </svg>
+            </button>
+          ) : (
+            <div className="flex items-center gap-[10px] w-[250px] lg:w-[290px] h-[38px] px-[14px] rounded-full bg-[#1b1b1e]/95 border border-white/35 focus-within:border-white/65 transition-all duration-200 shadow-lg">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-white/95 shrink-0"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M16.4 16.4 21 21" />
+              </svg>
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchQueryChange?.(e.target.value)}
+                placeholder="Tên phim, diễn viên, thể loại"
+                aria-label="Tìm kiếm phim, diễn viên hoặc thể loại"
+                className="flex-1 min-w-0 bg-transparent border-0 text-[13.5px] text-white caret-white placeholder:text-white/45 focus:outline-none"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSearchQueryChange?.('');
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Xóa từ khóa"
+                  className="bg-transparent border-0 p-[2px] text-white/65 hover:text-white cursor-pointer flex shrink-0"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setSearchExpanded(false)}
+                  aria-label="Đóng thanh tìm kiếm"
+                  className="bg-transparent border-0 p-[2px] text-white/55 hover:text-white cursor-pointer flex shrink-0"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Live dropdown results under expanded pill */}
+          {showDropdown && (
+            <div className="scrollbar-dark absolute right-0 top-[calc(100%+10px)] w-[360px] max-h-[420px] overflow-y-auto rounded-[12px] bg-[#141417]/98 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-lg p-[8px] z-50">
+              {searchResults.length === 0 ? (
+                <p className="text-[13px] text-white/50 text-center py-[24px] m-0">
+                  Không tìm thấy phim khớp với &ldquo;{searchQuery}&rdquo;
+                </p>
+              ) : (
+                searchResults.slice(0, 12).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectSearchItem?.(item);
+                      onSearchQueryChange?.('');
+                      setSearchExpanded(false);
+                    }}
+                    className="w-full flex items-center gap-[12px] p-[8px] rounded-[8px] bg-transparent border-0 text-left cursor-pointer hover:bg-white/10 transition-colors"
+                  >
+                    <img
+                      src={item.posterUrl}
+                      alt={item.title}
+                      className="w-[42px] h-[58px] rounded-[5px] object-cover bg-[#18181b] shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[13.5px] font-semibold text-white truncate">
+                        {item.title}
+                      </div>
+                      <div className="text-[11.5px] text-white/50 truncate mt-[2px]">
+                        {item.kind} {item.duration ? `• ${item.duration}` : ''}
+                      </div>
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Mobile search icon */}
         <button
