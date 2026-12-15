@@ -123,7 +123,7 @@ export default function AuthPage({
     'w-full h-[52px] px-[16px] rounded-[4px] border border-white/28 bg-[rgba(22,22,22,0.82)] text-[15px] text-white placeholder:text-white/50 focus:outline-none focus:border-white focus:bg-[rgba(28,28,28,0.92)] transition-colors';
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-black text-white flex flex-col">
+    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white flex flex-col">
       <PosterMarqueeBackdrop />
 
       {/* Subtle Netflix top header */}

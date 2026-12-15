@@ -102,9 +102,8 @@ export default function PosterMarqueeBackdrop() {
   }, [posterRows]);
 
   return (
-    <>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-[-18%] flex flex-col justify-center gap-[12px] -rotate-[5deg] scale-[1.08] opacity-85"
         style={{ contain: 'layout style paint' }}
       >
@@ -148,13 +147,12 @@ export default function PosterMarqueeBackdrop() {
 
       {/* Single clean vignette scrim overlay (zero per-image GPU filter cost) */}
       <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
             'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.68) 100%), linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.14) 28%, rgba(0,0,0,0.2) 72%, rgba(0,0,0,0.84) 100%)',
         }}
       />
-    </>
+    </div>
   );
 }
