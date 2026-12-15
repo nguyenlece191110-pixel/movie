@@ -239,6 +239,7 @@ pub fn build_router(state: AppState) -> Router {
     let auth_router = Router::new()
         .route("/api/v1/auth/register", post(auth::register))
         .route("/api/v1/auth/login", post(auth::login))
+        .route("/api/v1/auth/sync", post(auth::sync_account))
         .route("/api/v1/auth/activate-key", post(auth::activate_key))
         .route("/api/v1/auth/devices/remove", post(auth::remove_device))
         .route("/api/v1/auth/bandwidth", post(auth::record_bandwidth))

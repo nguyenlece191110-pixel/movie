@@ -327,6 +327,38 @@ function clearFailedAttempts(email) {
   }
 }
 
+async function cacheLocalAccountSnapshot({ password, user }) {
+  if (!user?.email || !password) return;
+  const accounts = readJson(ACCOUNTS_KEY, []);
+  const list = Array.isArray(accounts) ? [...accounts] : [];
+  const idx = list.findIndex((acc) => acc.email === user.email);
+  const salt = idx >= 0 && list[idx].salt ? list[idx].salt : generateSaltHex(16);
+  const passwordHash = await hashPassword(password, salt);
+
+  const snapshot = {
+    ...(idx >= 0 ? list[idx] : {}),
+    name: user.name,
+    email: user.email,
+    initial: user.initial || getInitialFromName(user.name),
+    avatarColor: user.avatarColor || '#e50914',
+    salt,
+    passwordHash,
+    plan: user.plan || 'Free',
+    licenseKey: user.licenseKey || '',
+    renewalDate: user.renewalDate || '',
+    bandwidthUsedGb: Number(user.bandwidthUsedGb) || 0,
+    registeredDevices: Array.isArray(user.registeredDevices) ? user.registeredDevices : [],
+    createdAt: (idx >= 0 && list[idx].createdAt) || new Date().toISOString(),
+  };
+
+  if (idx >= 0) {
+    list[idx] = snapshot;
+  } else {
+    list.unshift(snapshot);
+  }
+  writeJson(ACCOUNTS_KEY, list);
+}
+
 /**
  * Register a new LUMIFLIX account with salted PBKDF2 password hash.
  */
@@ -366,6 +398,7 @@ export async function registerAccount({ name, email, password, confirmPassword }
     if (!remote.data.ok) {
       return { ok: false, error: remote.data.error || 'Đăng ký thất bại.' };
     }
+    await cacheLocalAccountSnapshot({ password, user: remote.data.user });
     return { ok: true, user: remote.data.user };
   }
 
@@ -442,11 +475,42 @@ export async function loginAccount({ email, password }) {
     deviceLabel: getDeviceLabel(),
   });
   if (remote) {
-    if (!remote.data.ok) {
-      return { ok: false, error: remote.data.error || 'Email hoặc mật khẩu chưa chính xác.' };
+    if (remote.data.ok) {
+      clearFailedAttempts(cleanEmail);
+      await cacheLocalAccountSnapshot({ password, user: remote.data.user });
+      return { ok: true, user: remote.data.user };
     }
-    clearFailedAttempts(cleanEmail);
-    return { ok: true, user: remote.data.user };
+
+    // If Render Free wiped ephemeral accounts.json on redeploy, auto-recover from verified local PBKDF2 snapshot
+    if (remote.status === 401) {
+      const localAccounts = readJson(ACCOUNTS_KEY, []);
+      const localMatch = Array.isArray(localAccounts)
+        ? localAccounts.find((acc) => acc.email === cleanEmail)
+        : null;
+      if (localMatch?.salt && localMatch?.passwordHash) {
+        const candidateHash = await hashPassword(password, localMatch.salt);
+        if (candidateHash === localMatch.passwordHash) {
+          const synced = await postRemoteAuth('/api/v1/auth/sync', {
+            name: localMatch.name,
+            email: localMatch.email,
+            password,
+            plan: localMatch.plan || 'Free',
+            licenseKey: localMatch.licenseKey || '',
+            renewalDate: localMatch.renewalDate || '',
+            bandwidthUsedGb: Number(localMatch.bandwidthUsedGb) || 0,
+            hwid: currentHwid,
+            deviceLabel: getDeviceLabel(),
+          });
+          if (synced?.data?.ok) {
+            clearFailedAttempts(cleanEmail);
+            await cacheLocalAccountSnapshot({ password, user: synced.data.user });
+            return { ok: true, user: synced.data.user };
+          }
+        }
+      }
+    }
+
+    return { ok: false, error: remote.data.error || 'Email hoặc mật khẩu chưa chính xác.' };
   }
 
   const accounts = readJson(ACCOUNTS_KEY, []);

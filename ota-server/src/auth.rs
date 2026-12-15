@@ -116,6 +116,20 @@ pub struct LoginPayload {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct SyncAccountPayload {
+    pub name: String,
+    pub email: String,
+    pub password: String,
+    pub plan: Option<String>,
+    pub license_key: Option<String>,
+    pub renewal_date: Option<String>,
+    pub bandwidth_used_gb: Option<f64>,
+    pub hwid: Option<String>,
+    pub device_label: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ActivateKeyPayload {
     pub email: String,
     pub key: String,
@@ -529,6 +543,83 @@ pub async fn import_accounts(
         StatusCode::OK,
         Json(serde_json::json!({ "ok": true, "restoredAccounts": count })),
     )
+}
+
+pub async fn sync_account(
+    State(auth): State<AuthState>,
+    Json(payload): Json<SyncAccountPayload>,
+) -> impl IntoResponse {
+    let clean_email = payload.email.trim().to_lowercase();
+    let existing = {
+        let store = auth.data.read().await;
+        store.accounts.iter().any(|a| a.email == clean_email)
+    };
+
+    if existing {
+        return login(
+            State(auth),
+            Json(LoginPayload {
+                email: clean_email,
+                password: payload.password,
+                hwid: payload.hwid,
+                device_label: payload.device_label,
+            }),
+        )
+        .await
+        .into_response();
+    }
+
+    let clean_name = sanitize_name(&payload.name);
+    if clean_name.len() < 2 || !clean_email.contains('@') || payload.password.len() < 8 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(serde_json::json!({ "ok": false, "error": "Dữ liệu đồng bộ không hợp lệ." })),
+        )
+            .into_response();
+    }
+
+    let now = chrono::Utc::now().to_rfc3339();
+    let salt = hex::encode(Sha256::digest(format!("{}-{}", clean_email, now).as_bytes()))[..16].to_string();
+    let password_hash = hash_password(&salt, &payload.password);
+    let hwid = payload
+        .hwid
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or_else(|| "HW-DEFAULT-DEVICE".to_string());
+    let label = payload
+        .device_label
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or_else(|| "Thiết bị khôi phục".to_string());
+
+    let account = StoredAccount {
+        id: format!("usr_{}", &hex::encode(Sha256::digest(clean_email.as_bytes()))[..12]),
+        name: clean_name.clone(),
+        email: clean_email,
+        initial: initial_from_name(&clean_name),
+        salt,
+        password_hash,
+        plan: payload.plan.filter(|p| !p.is_empty()).unwrap_or_else(|| "Free".to_string()),
+        license_key: payload.license_key.unwrap_or_default(),
+        renewal_date: payload.renewal_date.unwrap_or_default(),
+        bandwidth_used_gb: payload.bandwidth_used_gb.unwrap_or(0.0),
+        registered_devices: vec![RegisteredDevice {
+            hwid: hwid.clone(),
+            label,
+            added_at: now.clone(),
+            last_seen_at: now.clone(),
+        }],
+        created_at: now,
+    };
+
+    let public_user = to_public(&account, hwid);
+    let mut store = auth.data.write().await;
+    store.accounts.push(account);
+    let _ = auth.persist(&store);
+
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({ "ok": true, "user": public_user })),
+    )
+        .into_response()
 }
 
 #[cfg(test)]

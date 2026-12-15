@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.7.zip",
-    "bundleSizeBytes":  1245001,
-    "changelog":  [
-                      "Tach Watchlist theo tai khoan/ho so, chan phat khi goi het han, don sach state khi dang xuat"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T04:57:43.6582243Z",
-    "sha256":  "758c864f065e348f79fd3468518c8c0c501b33db139556536774445fc958ffd3",
-    "version":  "1.0.7"
+  "bundleFile": "lumiflix-web-v1.0.8.zip",
+  "bundleSizeBytes": 1234480,
+  "changelog": [
+    "Tu dong khoi phuc tai khoan sau khi Render redeploy OTA"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T05:03:05.476353400+00:00",
+  "sha256": "070e6d3907649817f947f4d2bd3944a50c7c1e126f07d48b7b78881e415e5074",
+  "version": "1.0.8"
 }
