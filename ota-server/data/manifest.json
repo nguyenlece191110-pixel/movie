@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.10.zip",
-    "bundleSizeBytes":  1146548,
-    "changelog":  [
-                      "Xoa 131 phim tam ly toi pham cu (\u003c2024), chi giu 292 phim moi 2024-2026"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:08:56.5849692Z",
-    "sha256":  "4ae5002fa5a1bb88329ef83a88396a53323f6d15f85e59f05f233a74a613058c",
-    "version":  "1.0.10"
+  "bundleFile": "lumiflix-web-v1.0.11.zip",
+  "bundleSizeBytes": 1137749,
+  "changelog": [
+    "Doi soat VietQR tu dong qua SePay/Casso Webhook & Admin API"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T05:12:35.436531500+00:00",
+  "sha256": "1c2c5786a8caba6de0dba497b855bca4df30bab7de183ebfe1f5adfe177502f0",
+  "version": "1.0.11"
 }

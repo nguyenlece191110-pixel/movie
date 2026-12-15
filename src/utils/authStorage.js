@@ -850,3 +850,40 @@ export function activateLicenseKey({ email, key }) {
     renewalDate,
   };
 }
+
+/**
+ * Register a pending VietQR order on the Rust billing server.
+ */
+export async function createVietQrOrder({ orderId, email, plan, amountVnd, memo }) {
+  const remote = await postRemoteAuth('/api/v1/billing/orders', {
+    orderId,
+    email,
+    plan,
+    amountVnd,
+    memo,
+  });
+  return remote?.data || { ok: false };
+}
+
+/**
+ * Poll VietQR order verification status from the Rust billing server.
+ */
+export async function checkVietQrOrderStatus(orderId) {
+  if (!orderId || typeof fetch !== 'function' || (typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test')) {
+    return null;
+  }
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+  try {
+    const res = await fetch(
+      `${getAuthApiBase()}/api/v1/billing/status?orderId=${encodeURIComponent(orderId)}`,
+      { signal: ctrl?.signal }
+    );
+    if (!res.ok) return null;
+    return await res.json().catch(() => null);
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}

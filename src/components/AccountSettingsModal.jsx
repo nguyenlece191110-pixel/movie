@@ -3,6 +3,8 @@ import {
   PLAN_SPECS,
   activateLicenseKey,
   changeUserPassword,
+  checkVietQrOrderStatus,
+  createVietQrOrder,
   evaluatePasswordStrength,
   getPlanSpec,
   removeDeviceHwid,
@@ -224,13 +226,25 @@ export default function AccountSettingsModal({
     setCopiedTransfer(false);
   };
 
-  const handleConfirmCheckout = (e) => {
+  const handleConfirmCheckout = async (e) => {
     e.preventDefault();
     if (!checkoutPlan) return;
     const memo = `LUMIFLIX ${checkoutPlan.toUpperCase()} ${transferOrderId}`;
+    const amountVnd = yearlyBilling
+      ? PLAN_SPECS[checkoutPlan].yearlyPrice
+      : PLAN_SPECS[checkoutPlan].monthlyPrice;
     const amount = yearlyBilling
       ? PLAN_SPECS[checkoutPlan].yearlyLabel
       : PLAN_SPECS[checkoutPlan].monthlyLabel;
+
+    // Register pending order on Rust billing server
+    await createVietQrOrder({
+      orderId: transferOrderId,
+      email: userProfile?.email || '',
+      plan: checkoutPlan,
+      amountVnd,
+      memo,
+    });
 
     // Record pending bank transfer order (never self-activate without real bank verification)
     const pendingInvoice = {
@@ -250,9 +264,50 @@ export default function AccountSettingsModal({
     });
     setFeedback({
       type: 'success',
-      text: `Đã ghi nhận yêu cầu đối soát đơn #${transferOrderId} (${amount} · ${memo}). Gói ${checkoutPlan} sẽ tự kích hoạt ngay sau khi Techcombank xác nhận giao dịch.`,
+      text: `Đã tạo đơn #${transferOrderId} (${amount} · ${memo}). Hệ thống đang tự kiểm tra giao dịch Techcombank mỗi 3 giây.`,
     });
   };
+
+  const verifyPendingInvoice = async (inv, silent = false) => {
+    const res = await checkVietQrOrderStatus(inv.id);
+    if (res?.ok && res.status === 'paid') {
+      const updatedInvoices = (userProfile?.invoices || []).map((item) =>
+        item.id === inv.id ? { ...item, status: 'Đã thanh toán' } : item
+      );
+      onUpdateUser({
+        ...userProfile,
+        plan: res.plan || inv.plan,
+        renewalDate: res.renewalDate || '15/12/2027',
+        paymentMethod: 'VietQR Techcombank',
+        invoices: updatedInvoices,
+      });
+      setFeedback({
+        type: 'success',
+        text: `Thanh toán đơn #${inv.id} thành công! Đã kích hoạt gói ${res.plan || inv.plan}.`,
+      });
+      return true;
+    }
+    if (!silent) {
+      setFeedback({
+        type: 'error',
+        text: `Đơn #${inv.id} vẫn đang chờ Techcombank đối soát. Nếu vừa chuyển khoản, thử lại sau vài giây.`,
+      });
+    }
+    return false;
+  };
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const pendingList = (userProfile?.invoices || []).filter(
+      (inv) => inv.status === 'Chờ đối soát ngân hàng'
+    );
+    if (pendingList.length === 0) return undefined;
+
+    const timer = setInterval(() => {
+      verifyPendingInvoice(pendingList[0], true);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isOpen, userProfile?.invoices]);
 
   const handleRemoveHwid = (hwid) => {
     const res = removeDeviceHwid({ email: userProfile?.email, hwid });
@@ -740,13 +795,29 @@ export default function AccountSettingsModal({
                           Chưa có giao dịch nạp gói nào.
                         </p>
                       ) : (
-                        <div className="pt-[10px] border-t border-white/8 text-[12.5px] space-y-[4px]">
-                          {userProfile.invoices.map((inv) => (
-                            <div key={inv.id} className="flex items-center justify-between py-[4px] text-[#b0aeaa]">
-                              <span>#{inv.id} · Gói {inv.plan} ({inv.amount})</span>
-                              <span className="text-[#7dd3fc]">{inv.status}</span>
-                            </div>
-                          ))}
+                        <div className="pt-[10px] border-t border-white/8 text-[12.5px] space-y-[6px]">
+                          {userProfile.invoices.map((inv) => {
+                            const isPaid = inv.status === 'Đã thanh toán';
+                            return (
+                              <div key={inv.id} className="flex flex-wrap items-center justify-between gap-[8px] py-[4px] text-[#b0aeaa]">
+                                <span>#{inv.id} · Gói {inv.plan} ({inv.amount})</span>
+                                <div className="flex items-center gap-[8px]">
+                                  <span className={isPaid ? 'text-emerald-400 font-semibold' : 'text-[#7dd3fc]'}>
+                                    {inv.status}
+                                  </span>
+                                  {!isPaid && (
+                                    <button
+                                      type="button"
+                                      onClick={() => verifyPendingInvoice(inv, false)}
+                                      className="px-[8px] py-[3px] rounded-[5px] border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] text-[11px] font-medium text-white cursor-pointer"
+                                    >
+                                      Kiểm tra ngay
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

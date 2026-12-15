@@ -1,4 +1,5 @@
 mod auth;
+mod billing;
 
 use auth::AuthState;
 use axum::{
@@ -235,6 +236,7 @@ pub fn build_router(state: AppState) -> Router {
 
     let admin_token_export = state.admin_token.clone();
     let admin_token_import = state.admin_token.clone();
+    let admin_token_approve = state.admin_token.clone();
 
     let auth_router = Router::new()
         .route("/api/v1/auth/register", post(auth::register))
@@ -243,6 +245,13 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/auth/activate-key", post(auth::activate_key))
         .route("/api/v1/auth/devices/remove", post(auth::remove_device))
         .route("/api/v1/auth/bandwidth", post(auth::record_bandwidth))
+        .route("/api/v1/billing/orders", post(billing::create_order))
+        .route("/api/v1/billing/status", get(billing::get_order_status))
+        .route("/api/v1/billing/webhook", post(billing::bank_webhook))
+        .route(
+            "/api/v1/admin/billing/approve",
+            post(move |st, headers, body| billing::admin_approve_order(st, headers, admin_token_approve.clone(), body)),
+        )
         .route(
             "/api/v1/admin/accounts/export",
             get(move |st, headers| auth::export_accounts(st, headers, admin_token_export.clone())),

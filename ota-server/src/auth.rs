@@ -65,6 +65,8 @@ pub struct AuthStoreData {
     pub used_keys: Vec<String>,
     #[serde(default)]
     pub failed_attempts: HashMap<String, (u32, i64)>,
+    #[serde(default)]
+    pub billing_orders: Vec<crate::billing::BillingOrder>,
 }
 
 #[derive(Clone)]
@@ -86,7 +88,7 @@ impl AuthState {
         }
     }
 
-    fn persist(&self, store: &AuthStoreData) -> Result<(), String> {
+    pub fn persist(&self, store: &AuthStoreData) -> Result<(), String> {
         let tmp_path = self.db_path.with_extension("json.tmp");
         let json = serde_json::to_string_pretty(store).map_err(|e| e.to_string())?;
         fs::write(&tmp_path, json).map_err(|e| e.to_string())?;
