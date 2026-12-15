@@ -174,6 +174,19 @@ export default function AccountSettingsModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose, userProfile]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const pendingList = (userProfile?.invoices || []).filter(
+      (inv) => inv.status === 'Chờ đối soát ngân hàng'
+    );
+    if (pendingList.length === 0) return undefined;
+
+    const timer = setInterval(() => {
+      verifyPendingInvoice(pendingList[0], true);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isOpen, userProfile?.invoices]);
+
   if (!isOpen) return null;
 
   const currentPlan = userProfile?.plan || 'Free';
@@ -295,19 +308,6 @@ export default function AccountSettingsModal({
     }
     return false;
   };
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const pendingList = (userProfile?.invoices || []).filter(
-      (inv) => inv.status === 'Chờ đối soát ngân hàng'
-    );
-    if (pendingList.length === 0) return undefined;
-
-    const timer = setInterval(() => {
-      verifyPendingInvoice(pendingList[0], true);
-    }, 3500);
-    return () => clearInterval(timer);
-  }, [isOpen, userProfile?.invoices]);
 
   const handleRemoveHwid = (hwid) => {
     const res = removeDeviceHwid({ email: userProfile?.email, hwid });

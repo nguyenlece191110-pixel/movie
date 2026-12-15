@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.14.zip",
-    "bundleSizeBytes":  1158521,
-    "changelog":  [
-                      "Them tinh nang Quen mat khau \u0026 dat lai mat khau moi tren man hinh dang nhap"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-15T05:24:59.4457696Z",
-    "sha256":  "f219e2b18347185d277c70c0bab592fe1b20c95fea02000fd704a5a828a6d056",
-    "version":  "1.0.14"
+  "bundleFile": "lumiflix-web-v1.0.15.zip",
+  "bundleSizeBytes": 1149125,
+  "changelog": [
+    "Sua loi man hinh den Tai khoan & Key + Tu dong cap nhat Anime moi moi ngay"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T05:28:55.898917300+00:00",
+  "sha256": "1b5f3a785aa0a26e43148fb91b62e2f7bdcebff73f0bfecdecef88d3c7b622ed",
+  "version": "1.0.15"
 }

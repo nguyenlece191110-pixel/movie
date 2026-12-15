@@ -1,0 +1,46 @@
+name: Daily Anime & New Movies OTA Sync
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies & sync latest Anime/Movies
+        run: |
+          npm ci
+          node scripts/sync-latest-movies.mjs
+
+      - name: Build & pack next OTA if catalog changed
+        run: |
+          if git diff --quiet src/data/kfilmsCatalog.json; then
+            echo "No catalog changes today."
+            exit 0
+          fi
+          npm run build
+          CUR_VER=$(node -e "const m=require('./ota-server/data/manifest.json'); console.log(m.version)")
+          NEXT_VER=$(node -e "const [a,b,c]='$CUR_VER'.split('.').map(Number); console.log([a,b,(c||0)+1].join('.'))")
+          rm -f ota-server/data/bundles/*.zip
+          cd ota-server
+          cargo run --bin pack_ota -- "$NEXT_VER" "Tu dong cap nhat Anime & phim moi nhat trong ngay"
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(ota): daily sync Anime & latest movies (v$NEXT_VER)"
+          git push
