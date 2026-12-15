@@ -10,7 +10,6 @@ import AuthPage from './components/AuthPage';
 import ProfileGate from './components/ProfileGate';
 import AccountSettingsModal from './components/AccountSettingsModal';
 import NetflixFooter from './components/NetflixFooter';
-import OtaUpdateBanner from './components/OtaUpdateBanner';
 import { MOVIES_CATALOG } from './data/catalog';
 import { normalizeKfilmsEpisodesJson } from './utils/streamParser';
 import { getInitialFromName, getPlanSpec, recordBandwidthUsage, warmUpAuthServer } from './utils/authStorage';
@@ -591,8 +590,6 @@ export default function App() {
         onToggleAutoPlayTrailer={setAutoPlayTrailer}
         watchlistCount={watchlistItems.length}
       />
-
-      <OtaUpdateBanner />
 
       {toast && (
         <div

@@ -15,21 +15,26 @@ export default function OtaUpdateBanner() {
 
   useEffect(() => {
     let active = true;
-    const timer = setTimeout(() => {
-      checkForOtaUpdate()
-        .then((res) => {
-          if (active && res?.updateAvailable) {
-            setUpdateInfo(res);
-          }
-        })
-        .catch(() => {
-          // Silently ignore if OTA API server is offline
-        });
-    }, 1200);
+    let retryTimer = null;
+
+    const runCheck = async (allowRetry) => {
+      try {
+        const res = await checkForOtaUpdate();
+        if (active && res?.updateAvailable) {
+          setUpdateInfo(res);
+        }
+      } catch {
+        if (active && allowRetry) {
+          retryTimer = setTimeout(() => runCheck(false), 3000);
+        }
+      }
+    };
+
+    runCheck(true);
 
     return () => {
       active = false;
-      clearTimeout(timer);
+      if (retryTimer) clearTimeout(retryTimer);
     };
   }, []);
 
@@ -68,16 +73,16 @@ export default function OtaUpdateBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-[24px] left-[24px] z-40 w-[340px] max-w-[calc(100vw-48px)] rounded-[14px] border border-white/20 bg-[rgba(14,15,20,0.88)] backdrop-blur-2xl p-[14px] shadow-[0_18px_48px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.2)] text-white"
+      className="fixed top-[18px] left-1/2 -translate-x-1/2 z-[90] w-[380px] max-w-[calc(100vw-32px)] rounded-[14px] border border-white/25 bg-[rgba(14,15,20,0.92)] backdrop-blur-2xl p-[14px] shadow-[0_20px_56px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.24)] text-white"
     >
       <div className="flex items-start justify-between gap-[10px]">
-        <div className="flex items-center gap-[8px]">
-          <span className="w-[8px] h-[8px] rounded-full bg-[#e50914] shadow-[0_0_10px_#e50914] animate-pulse shrink-0" />
+        <div className="flex items-center gap-[9px]">
+          <span className="w-[9px] h-[9px] rounded-full bg-[#e50914] shadow-[0_0_12px_#e50914] animate-pulse shrink-0" />
           <div>
-            <div className="text-[13px] font-bold tracking-[-0.01em]">
+            <div className="text-[13.5px] font-bold tracking-[-0.01em]">
               Cần cập nhật · v{updateInfo.latestVersion}
             </div>
-            <div className="text-[11px] text-white/55">
+            <div className="text-[11px] text-white/60">
               {isTauriRuntime() ? 'Cập nhật nóng Rust OTA (không cần cài lại)' : 'Phiên bản mới đã sẵn sàng'}
             </div>
           </div>
@@ -95,7 +100,7 @@ export default function OtaUpdateBanner() {
       </div>
 
       {Array.isArray(updateInfo.changelog) && updateInfo.changelog.length > 0 && (
-        <ul className="mt-[9px] mb-0 pl-[16px] space-y-[3px] text-[11.5px] text-white/80 leading-[1.45]">
+        <ul className="mt-[9px] mb-0 pl-[16px] space-y-[3px] text-[11.5px] text-white/85 leading-[1.45]">
           {updateInfo.changelog.slice(0, 4).map((line, i) => (
             <li key={i}>{line}</li>
           ))}
@@ -123,7 +128,7 @@ export default function OtaUpdateBanner() {
           type="button"
           disabled={updating}
           onClick={handleUpdateClick}
-          className="flex-1 py-[7px] px-[12px] rounded-[8px] border-0 bg-[#e50914] hover:bg-[#f40612] disabled:opacity-60 text-[12px] font-semibold text-white cursor-pointer transition-colors"
+          className="flex-1 py-[8px] px-[12px] rounded-[8px] border-0 bg-[#e50914] hover:bg-[#f40612] disabled:opacity-60 text-[12.5px] font-semibold text-white cursor-pointer transition-colors"
         >
           {updating ? 'Đang cập nhật...' : 'Cập nhật ngay'}
         </button>
