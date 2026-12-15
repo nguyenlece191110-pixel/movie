@@ -13,21 +13,22 @@ export default function TopBar({
 }) {
   const displayName = userProfile?.name || BRAND.profileName;
   const displayInitial = userProfile?.initial || BRAND.profileInitial;
+
   return (
-    <header className="topbar-gradient absolute top-0 left-0 right-0 z-20 flex items-center gap-[20px] min-[621px]:gap-[36px] px-[20px] py-[16px] min-[621px]:px-[48px] min-[621px]:py-[18px]">
-      {/* Mobile burger button (desktop uses inline Netflix nav) */}
+    <header className="sticky top-0 left-0 right-0 z-30 bg-[#0b0b0e]/95 backdrop-blur-md flex items-center gap-[16px] min-[621px]:gap-[28px] px-[20px] py-[12px] min-[621px]:px-[44px] min-[621px]:py-[14px]">
+      {/* Mobile burger button */}
       <button
         type="button"
         onClick={onOpenDrawer}
         aria-label="Open navigation menu"
         className="group min-[621px]:hidden flex flex-col gap-[5px] cursor-pointer py-[4px] px-[2px] bg-transparent border-0"
       >
-        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema group-hover:translate-x-[2px]" />
-        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
-        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px] transition-transform duration-[350ms] ease-cinema" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px]" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px]" />
+        <span className="block w-[22px] h-[1.5px] bg-white rounded-[2px]" />
       </button>
 
-      {/* Left-aligned animated LUMIFLIX brandmark (clicks to go Home) */}
+      {/* Left-aligned LUMIFLIX brandmark (clicks to go Home) */}
       <a
         href="#top"
         aria-label="Về trang chủ LUMIFLIX"
@@ -45,9 +46,9 @@ export default function TopBar({
         <LumiflixLogo size="md" />
       </a>
 
-      {/* Primary nav links beside logo (hidden <= 620px) */}
+      {/* 2026 Netflix pill nav links */}
       <nav aria-label="Primary" className="hidden min-[621px]:block">
-        <ul className="flex items-center gap-[22px] list-none m-0 p-0 text-[14px]">
+        <ul className="flex items-center gap-[6px] list-none m-0 p-0 text-[14px]">
           {NAV_LINKS.map((link) => {
             const isActive = activeNav === link.id;
             return (
@@ -55,10 +56,10 @@ export default function TopBar({
                 <button
                   type="button"
                   onClick={() => onSelectNav(link.id)}
-                  className={`bg-transparent border-0 p-0 text-[14px] cursor-pointer transition-colors duration-200 ${
+                  className={`px-[16px] py-[6px] rounded-full border-0 text-[13.5px] cursor-pointer transition-all duration-150 ${
                     isActive
-                      ? 'text-white font-semibold'
-                      : 'text-[#e5e5e5]/80 font-normal hover:text-[#b3b3b3]'
+                      ? 'bg-white/18 text-white font-semibold'
+                      : 'bg-transparent text-white/72 font-medium hover:text-white hover:bg-white/8'
                   }`}
                 >
                   {link.label}
@@ -66,18 +67,26 @@ export default function TopBar({
               </li>
             );
           })}
+          <li>
+            <button
+              type="button"
+              onClick={onOpenDrawer}
+              className="px-[16px] py-[6px] rounded-full border-0 bg-transparent text-[13.5px] text-white/72 font-medium hover:text-white hover:bg-white/8 cursor-pointer transition-all duration-150"
+            >
+              My LUMIFLIX
+            </button>
+          </li>
         </ul>
       </nav>
 
-      {/* Right actions */}
-      <div className="ml-auto flex items-center gap-[18px] min-[621px]:gap-[22px]">
-        {/* Search icon button */}
+      {/* Right actions: Search, Notifications, Profile */}
+      <div className="ml-auto flex items-center gap-[14px] min-[621px]:gap-[18px]">
         <button
           type="button"
           onClick={onOpenSearch}
           aria-label="Search"
           title="Tìm kiếm"
-          className="bg-transparent border-0 text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
+          className="bg-transparent border-0 text-white/90 hover:text-white cursor-pointer flex p-[4px] transition-transform duration-150 hover:scale-110"
         >
           <svg
             width="21"
@@ -95,7 +104,20 @@ export default function TopBar({
           </svg>
         </button>
 
-        {/* Netflix-style rounded square profile avatar */}
+        <button
+          type="button"
+          onClick={onOpenDrawer}
+          aria-label="Thông báo"
+          title="Thông báo & Tài khoản"
+          className="relative hidden sm:flex bg-transparent border-0 text-white/85 hover:text-white cursor-pointer p-[4px] transition-transform duration-150 hover:scale-110"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span className="absolute top-[3px] right-[3px] w-[7px] h-[7px] rounded-full bg-[#e50914] ring-2 ring-[#0b0b0e]" />
+        </button>
+
         <button
           type="button"
           onClick={onOpenDrawer}
@@ -109,17 +131,16 @@ export default function TopBar({
             avatar={userProfile?.avatar || 'initial'}
             customImage={userProfile?.customImage || ''}
             sizeClass="w-[32px] h-[32px] text-[14px]"
-            radiusClass="rounded-[4px]"
+            radiusClass="rounded-[5px]"
             className="shadow-sm"
           />
-          <span className="hidden min-[621px]:inline">{displayName}</span>
           <svg
             width="12"
             height="12"
             viewBox="0 0 24 24"
             fill="currentColor"
             aria-hidden="true"
-            className="hidden min-[621px]:block text-white/80 transition-transform duration-200 group-hover:rotate-180"
+            className="hidden min-[621px]:block text-white/75 transition-transform duration-200 group-hover:rotate-180"
           >
             <path d="M7 10l5 5 5-5z" />
           </svg>

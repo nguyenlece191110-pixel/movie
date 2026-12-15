@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ArtworkPoster from './ArtworkPoster';
-import LumiflixLogo from './LumiflixLogo';
-import { BRAND } from '../data/catalog';
 import { useHlsPreview } from '../utils/useHlsPreview';
 
 const HERO_PREVIEW_DELAY_MS = 350;
@@ -13,7 +11,6 @@ export default function HeroSection({
   onToggleWatchlist,
   onSelectMoreEpisodes,
   onPlayTrailer,
-  activeRailTab,
   autoPlayEnabled = true,
 }) {
   const heroImg = show.backdropUrl || show.posterUrl || '';
@@ -27,17 +24,16 @@ export default function HeroSection({
     setImgFailed(false);
   }, [heroImg]);
 
-  // Brief settle before auto-playing hero background trailer preview
   useEffect(() => {
     setVideoActive(false);
-    if (!streamUrl || !autoPlayEnabled) return;
+    if (!streamUrl || !autoPlayEnabled) return undefined;
     const timer = setTimeout(() => {
       setVideoActive(true);
     }, HERO_PREVIEW_DELAY_MS);
     return () => clearTimeout(timer);
   }, [show.id, streamUrl, autoPlayEnabled]);
 
-  const { isPlaying: isVideoPlaying, failed: videoFailed, remainingSeconds } = useHlsPreview({
+  const { isPlaying: isVideoPlaying, failed: videoFailed } = useHlsPreview({
     videoRef,
     streamUrl,
     active: videoActive,
@@ -47,49 +43,74 @@ export default function HeroSection({
     maxDurationSeconds: 30,
   });
 
+  const displayTitle = show.seriesName || show.episodeTitle;
+  const metaParts = [
+    show.category === 'series' ? 'Show' : 'Movie',
+    show.genreLabel,
+    show.year,
+    show.badge,
+    show.meta?.[1],
+  ].filter(Boolean);
+
   return (
     <section
       id="top"
-      className="relative min-h-[min(92vh,900px)] flex items-end overflow-hidden"
+      className="w-full px-[14px] min-[621px]:px-[40px] pt-[6px] pb-[18px] bg-[#0b0b0e]"
     >
-      {/* Hero media backdrop + auto-playing trailer video */}
-      <div className="absolute inset-0 bg-[#0a0a0d]">
-        {heroImg && !imgFailed ? (
-          <img
-            src={heroImg}
-            alt={show.seriesName}
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover object-[50%_28%]"
-          />
-        ) : (
-          <ArtworkPoster variant={show.artworkVariant || 'hero-observatory'} isHero />
-        )}
+      {/* 2026 Netflix-style large rounded hero cinema card */}
+      <div className="relative w-full min-h-[min(78vh,660px)] rounded-[18px] overflow-hidden border border-white/10 bg-[#101014] shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9)] flex items-end">
+        {/* Hero media backdrop + auto-playing trailer video */}
+        <div className="absolute inset-0 bg-[#0a0a0d]">
+          {heroImg && !imgFailed ? (
+            <img
+              src={heroImg}
+              alt={displayTitle}
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover object-[50%_24%]"
+            />
+          ) : (
+            <ArtworkPoster variant={show.artworkVariant || 'hero-observatory'} isHero />
+          )}
 
-        {videoActive && !videoFailed && (
-          <video
-            ref={videoRef}
-            muted={isMuted}
-            playsInline
-            aria-hidden="true"
-            className={`absolute inset-0 w-full h-full object-cover object-[50%_28%] transition-opacity duration-700 ${
-              isVideoPlaying ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        )}
-      </div>
+          {videoActive && !videoFailed && (
+            <video
+              ref={videoRef}
+              muted={isMuted}
+              playsInline
+              aria-hidden="true"
+              className={`absolute inset-0 w-full h-full object-cover object-[50%_24%] transition-opacity duration-700 ${
+                isVideoPlaying ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
 
-      {/* Dual-directional reference scrim */}
-      <div className="hero-scrim absolute inset-0 pointer-events-none" />
+        {/* Rich cinematic scrim for razor-sharp white typography */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.46) 42%, rgba(0,0,0,0.08) 72%, rgba(0,0,0,0.18) 100%), linear-gradient(0deg, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.28) 38%, rgba(0,0,0,0.06) 72%, rgba(0,0,0,0.34) 100%)',
+          }}
+        />
 
-      {/* Bottom-right Netflix-style mute/unmute button */}
-      {isVideoPlaying && (
-        <div className="absolute right-[20px] min-[621px]:right-[56px] bottom-[36px] min-[621px]:bottom-[52px] z-[4]">
+        {/* Top-left subtle brand monogram inside rounded card */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[20px] left-[24px] z-[3] text-[26px] font-black leading-none text-[#e50914] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] select-none"
+        >
+          L
+        </div>
+
+        {/* Top-right mute/unmute circular button (matches 2026 Netflix hero card) */}
+        {isVideoPlaying && (
           <button
             type="button"
             onClick={() => setIsMuted((m) => !m)}
-            aria-label={isMuted ? 'Bật tiếng trailer' : 'Tắt tiếng trailer'}
+            aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
             title={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
-            className="w-[40px] h-[40px] rounded-full border border-white/55 bg-black/45 backdrop-blur-sm text-white flex items-center justify-center cursor-pointer transition-all duration-150 hover:border-white hover:bg-black/70 hover:scale-105"
+            className="absolute top-[20px] right-[24px] z-[4] w-[40px] h-[40px] rounded-full border border-white/30 bg-black/50 backdrop-blur-md text-white flex items-center justify-center cursor-pointer transition-all duration-150 hover:border-white hover:bg-black/75 hover:scale-105"
           >
             {isMuted ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -104,145 +125,98 @@ export default function HeroSection({
               </svg>
             )}
           </button>
-        </div>
-      )}
+        )}
 
-      {/* Hero foreground content */}
-      <div className="hero-text-shadow relative z-[3] w-full pt-[96px] px-[20px] pb-[36px] min-[621px]:px-[56px] min-[621px]:pb-[52px]">
-        {/* Origin lockup */}
-        <div className="flex flex-col gap-[4px] mb-[14px]">
-          <LumiflixLogo size="sm" />
-          <span className="text-[9.5px] font-bold tracking-[0.24em] text-[var(--text-2)] uppercase pl-[32px]">
-            {BRAND.subLabel}
-          </span>
-        </div>
+        {/* Bottom-left hero title, single-line metadata & rounded pill actions */}
+        <div className="relative z-[3] w-full flex flex-col sm:flex-row sm:items-end justify-between gap-[20px] px-[24px] min-[621px]:px-[44px] pb-[28px] min-[621px]:pb-[40px] pt-[120px]">
+          <div className="max-w-[680px] min-w-0">
+            <h1 className="text-[36px] sm:text-[52px] lg:text-[66px] font-black tracking-[-0.03em] leading-[1.03] text-white m-0 mb-[14px] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] [text-wrap:balance]">
+              {displayTitle}
+            </h1>
 
-        {/* Series name */}
-        <p className="text-[13px] font-bold tracking-[0.13em] uppercase text-[var(--text)] m-0 mb-[8px]">
-          {show.seriesName}
-        </p>
+            {/* Single-line dot-separated metadata */}
+            <div className="flex flex-wrap items-center gap-x-[8px] gap-y-[4px] text-[13.5px] sm:text-[14.5px] font-medium text-white/90 mb-[22px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] tabular-nums">
+              {metaParts.map((part, idx) => (
+                <React.Fragment key={`${part}-${idx}`}>
+                  {idx > 0 && <span className="text-white/45" aria-hidden="true">•</span>}
+                  <span>{part}</span>
+                </React.Fragment>
+              ))}
+            </div>
 
-        {/* Episode title */}
-        <h1 className="text-[26px] min-[621px]:text-[30px] min-[1001px]:text-[38px] font-bold tracking-[-0.022em] leading-[1.12] m-0 max-w-[26ch] [text-wrap:balance] text-[var(--text)]">
-          {show.episodeTitle}
-        </h1>
-
-        {/* Metadata row */}
-        <div className="flex flex-wrap items-center gap-[14px] min-[621px]:gap-[22px] mt-[16px] text-[13.5px] tracking-[0.06em] text-[var(--text-2)] uppercase tabular-nums">
-          {show.meta.map((item, idx) => (
-            <span key={`${item}-${idx}`}>{item}</span>
-          ))}
-        </div>
-
-        {/* Play + Watchlist controls */}
-        <div className="flex flex-wrap items-center gap-[18px] min-[621px]:gap-[28px] mt-[32px] mb-[30px]">
-          <button
-            type="button"
-            onClick={onPlay}
-            aria-label="Play episode"
-            className="w-[60px] h-[60px] rounded-full border-[1.5px] border-[rgba(243,242,240,0.9)] bg-[rgba(10,10,12,0.28)] flex items-center justify-center text-[var(--text)] cursor-pointer transition-all duration-[400ms] ease-cinema hover:scale-[1.06] hover:bg-[rgba(51,191,174,0.16)] hover:border-[var(--accent)] active:scale-[0.98]"
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.6 19 12 7 19.4z" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleWatchlist}
-            aria-label={inWatchlist ? 'Remove from watchlist' : 'Add to watchlist'}
-            aria-pressed={inWatchlist}
-            title={inWatchlist ? 'Đã lưu vào Watchlist' : 'Thêm vào Watchlist'}
-            className={`bg-transparent border-0 cursor-pointer p-[6px] flex transition-all duration-[400ms] ease-cinema ${
-              inWatchlist
-                ? 'text-[var(--accent)]'
-                : 'text-[var(--text)] hover:rotate-90 hover:text-[var(--accent)]'
-            }`}
-          >
-            {inWatchlist ? (
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                aria-hidden="true"
+            {/* Iconic 2026 Netflix pill CTA buttons */}
+            <div className="flex flex-wrap items-center gap-[12px]">
+              <button
+                type="button"
+                onClick={onPlay}
+                className="h-[46px] px-[26px] rounded-full border-0 bg-white text-[#111] text-[15.5px] font-bold inline-flex items-center gap-[9px] cursor-pointer transition-all duration-150 hover:bg-white/88 active:scale-[0.98] shadow-lg"
               >
-                <path d="M5 13l4 4L19 7" />
-              </svg>
-            ) : (
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.5 4.2 19.5 12l-13 7.8z" />
+                </svg>
+                <span>Play</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleWatchlist}
+                aria-pressed={inWatchlist}
+                className="h-[46px] px-[22px] rounded-full border border-white/18 bg-white/16 backdrop-blur-md text-white text-[15px] font-semibold inline-flex items-center gap-[8px] cursor-pointer transition-all duration-150 hover:bg-white/26 active:scale-[0.98]"
               >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+                {inWatchlist ? (
+                  <>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Đã lưu</span>
+                  </>
+                ) : (
+                  <>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span>More Info</span>
+                  </>
+                )}
+              </button>
+
+              {onPlayTrailer && (
+                <button
+                  type="button"
+                  onClick={onPlayTrailer}
+                  title="Xem Trailer 30s"
+                  className="hidden sm:inline-flex h-[46px] px-[18px] rounded-full border border-white/14 bg-black/35 backdrop-blur-md text-white/85 text-[14px] font-medium items-center gap-[7px] cursor-pointer transition-all duration-150 hover:bg-black/60 hover:text-white"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
+                    <path d="M9.5 9.5 14 12l-4.5 2.5z" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Trailer</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Bottom-right status & rating pills (matches 2026 Netflix corner badges) */}
+          <div className="flex flex-wrap items-center gap-[8px] shrink-0">
+            {onSelectMoreEpisodes && show.category === 'series' && (
+              <button
+                type="button"
+                onClick={onSelectMoreEpisodes}
+                className="px-[12px] py-[7px] rounded-full border border-white/15 bg-black/55 backdrop-blur-md text-[12px] font-semibold text-white/92 inline-flex items-center gap-[7px] cursor-pointer hover:bg-black/78 transition-colors"
+              >
+                <span className="w-[7px] h-[7px] rounded-full bg-[#e50914]" />
+                <span>{show.badge || 'Series mới'}</span>
+              </button>
             )}
-          </button>
-        </div>
-
-        {/* Synopsis */}
-        <p className="synopsis-text-shadow text-[16px] leading-[1.62] text-[var(--text)] m-0 max-w-[58ch]">
-          {show.synopsis}
-        </p>
-
-        {/* Quicklinks */}
-        <div className="flex flex-wrap items-center gap-[24px] min-[621px]:gap-[34px] mt-[26px]">
-          <button
-            type="button"
-            onClick={onSelectMoreEpisodes}
-            className={`group bg-transparent border-0 p-0 flex items-center gap-[10px] text-[12.5px] font-semibold tracking-[0.13em] uppercase cursor-pointer transition-colors duration-[350ms] ease-cinema ${
-              activeRailTab === 'episodes'
-                ? 'text-[var(--text)]'
-                : 'text-[var(--text-2)] hover:text-[var(--text)]'
-            }`}
-          >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              className={`transition-colors duration-[350ms] ease-cinema ${
-                activeRailTab === 'episodes'
-                  ? 'text-[var(--accent)]'
-                  : 'text-[var(--text-3)] group-hover:text-[var(--accent)]'
-              }`}
-              aria-hidden="true"
-            >
-              <rect x="3" y="7" width="13" height="12" rx="2" />
-              <path d="M7 4h11a2 2 0 0 1 2 2v10" />
-            </svg>
-            More Episodes
-          </button>
-
-          <button
-            type="button"
-            onClick={onPlayTrailer}
-            className="group bg-transparent border-0 p-0 flex items-center gap-[10px] text-[12.5px] font-semibold tracking-[0.13em] uppercase text-[var(--text-2)] cursor-pointer transition-colors duration-[350ms] ease-cinema hover:text-[var(--text)]"
-          >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              className="text-[var(--text-3)] transition-colors duration-[350ms] ease-cinema group-hover:text-[var(--accent)]"
-              aria-hidden="true"
-            >
-              <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
-              <path d="M9.5 9.5 14 12l-4.5 2.5z" fill="currentColor" stroke="none" />
-            </svg>
-            Trailer
-          </button>
+            <span className="px-[12px] py-[7px] rounded-full border border-white/15 bg-black/55 backdrop-blur-md text-[12px] font-bold text-white inline-flex items-center gap-[6px] tabular-nums">
+              <span className="px-[4px] py-[1px] rounded-[3px] bg-gradient-to-br from-[#e50914] to-[#ec4899] text-[9px] font-black leading-none text-white">
+                TOP 10
+              </span>
+              <span className="text-[#f5c518]" aria-hidden="true">★</span>
+              <span>{show.rating}</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
