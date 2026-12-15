@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.11.zip",
-  "bundleSizeBytes": 1137749,
-  "changelog": [
-    "Doi soat VietQR tu dong qua SePay/Casso Webhook & Admin API"
-  ],
-  "mandatory": false,
-  "releasedAt": "2026-12-15T05:12:35.436531500+00:00",
-  "sha256": "1c2c5786a8caba6de0dba497b855bca4df30bab7de183ebfe1f5adfe177502f0",
-  "version": "1.0.11"
+    "bundleFile":  "lumiflix-web-v1.0.12.zip",
+    "bundleSizeBytes":  1157367,
+    "changelog":  [
+                      "Them 19 phim chong khung bo \u0026 toi pham quoc te (2020-2026) va muc phan loai rieng"
+                  ],
+    "mandatory":  false,
+    "releasedAt":  "2026-12-15T05:15:18.4199993Z",
+    "sha256":  "693e79b9433d5785bad869c502abeb6211b5452683f1c51ab89c8b005e0c157c",
+    "version":  "1.0.12"
 }
