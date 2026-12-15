@@ -1,0 +1,11 @@
+{
+  "bundleFile": "lumiflix-web-v1.0.0.zip",
+  "bundleSizeBytes": 1197431,
+  "changelog": [
+    "Phien ban dau tien LUMIFLIX Windows + OTA"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-15T03:55:06.420057200+00:00",
+  "sha256": "1b2d1fcb6a9634d7285f7eafe7c3a700fbb1a67732e9218f6d2e963b3eb0fc24",
+  "version": "1.0.0"
+}
