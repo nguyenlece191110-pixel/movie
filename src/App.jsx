@@ -479,6 +479,7 @@ export default function App() {
         onGoHome={handleGoHome}
         onOpenDrawer={() => setIsDrawerOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenAccountSettings={() => setIsAccountOpen(true)}
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
         searchResults={searchResults}
@@ -493,6 +494,7 @@ export default function App() {
         }}
         onSelectMovie={handleSelectMovie}
         userProfile={currentProfile}
+        accountInfo={userAccount}
       />
 
       <main>

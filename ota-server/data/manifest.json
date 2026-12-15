@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.5.zip",
-    "bundleSizeBytes":  1244386,
+    "bundleFile":  "lumiflix-web-v1.0.6.zip",
+    "bundleSizeBytes":  1244855,
     "changelog":  [
-                      "Luu lich su tim kiem theo tai khoan/ho so, ho tro tim lai va xoa nhanh"
+                      "Thong bao dong phim moi cap nhat, canh bao het han goi \u0026 dung luong kem cham do tu dong"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T04:51:06.7680176Z",
-    "sha256":  "91ffdb95318eff3fc699e4d6238d7e57396caec1112a0942cfab102a1dad8550",
-    "version":  "1.0.5"
+    "releasedAt":  "2026-12-15T04:54:12.6773525Z",
+    "sha256":  "8aafae9284e381128029a0e20c8747522084216e7139bf114cdf38450d4f1084",
+    "version":  "1.0.6"
 }

@@ -1,7 +1,87 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BRAND, MOVIES_CATALOG, NAV_LINKS } from '../data/catalog';
+import { getPlanSpec } from '../utils/authStorage';
 import LumiflixLogo from './LumiflixLogo';
 import { ProfileAvatar } from './ProfileGate';
+
+const NOTIF_SEEN_KEY = 'lumiflix.seenNotifSig.v1';
+
+function buildNotifications(accountInfo) {
+  const items = [];
+  const planName = accountInfo?.plan || 'Free';
+  const spec = getPlanSpec(planName);
+
+  // 1. Plan expiry alert (when expiresAt / planExpiresAt is set)
+  const rawExpiry = accountInfo?.planExpiresAt || accountInfo?.expiresAt;
+  if (rawExpiry) {
+    const expiryMs = new Date(rawExpiry).getTime();
+    if (!Number.isNaN(expiryMs)) {
+      const daysLeft = Math.ceil((expiryMs - Date.now()) / (24 * 60 * 60 * 1000));
+      if (daysLeft <= 0) {
+        items.push({
+          id: `plan-expired-${planName}-${rawExpiry}`,
+          kind: 'alert',
+          tone: 'red',
+          title: `Gói ${planName} đã hết hạn`,
+          desc: 'Gia hạn ngay để tiếp tục xem chất lượng cao không gián đoạn.',
+          time: 'Cần gia hạn',
+        });
+      } else if (daysLeft <= 7) {
+        items.push({
+          id: `plan-expiring-${planName}-${daysLeft}`,
+          kind: 'alert',
+          tone: 'amber',
+          title: `Gói ${planName} sắp hết hạn`,
+          desc: `Còn ${daysLeft} ngày sử dụng. Bấm để gia hạn hoặc đổi gói.`,
+          time: `Còn ${daysLeft} ngày`,
+        });
+      }
+    }
+  }
+
+  // 2. Bandwidth quota alert
+  const usedGb = Number(accountInfo?.bandwidthUsedGb || 0);
+  if (!spec.unlimitedBandwidth && spec.bandwidthLimitGb > 0) {
+    const pct = Math.round((usedGb / spec.bandwidthLimitGb) * 100);
+    if (usedGb >= spec.bandwidthLimitGb) {
+      items.push({
+        id: `quota-full-${planName}-${Math.floor(usedGb)}`,
+        kind: 'alert',
+        tone: 'red',
+        title: 'Đã hết dung lượng xem tháng này',
+        desc: `Bạn đã dùng ${usedGb.toFixed(1)} / ${spec.bandwidthLimitGb} GB gói ${planName}. Nâng cấp để xem tiếp.`,
+        time: 'Giới hạn gói',
+      });
+    } else if (pct >= 80) {
+      items.push({
+        id: `quota-warn-${planName}-${Math.floor(pct / 10)}`,
+        kind: 'alert',
+        tone: 'amber',
+        title: 'Dung lượng gói sắp hết',
+        desc: `Đã dùng ${pct}% (${usedGb.toFixed(1)} / ${spec.bandwidthLimitGb} GB) gói ${planName}.`,
+        time: 'Cảnh báo',
+      });
+    }
+  }
+
+  // 3. Newly added movies (from tail of MOVIES_CATALOG so every update shows automatically)
+  const withImg = MOVIES_CATALOG.filter((m) => m.backdropUrl || m.posterUrl);
+  const latestAdded = withImg.slice(-6).reverse();
+  latestAdded.forEach((movie, idx) => {
+    const title = movie.seriesName || movie.episodeTitle || 'Phim mới';
+    items.push({
+      id: `movie-${movie.id}`,
+      kind: 'movie',
+      movie,
+      stacked: idx === 0,
+      title: idx < 2 ? 'Phim mới cập nhật' : 'Mới thêm vào LUMIFLIX',
+      desc: `${title}${movie.year ? ` (${movie.year})` : ''}`,
+      time: idx === 0 ? 'Vừa cập nhật' : idx < 3 ? 'Hôm nay' : 'Mới đây',
+    });
+  });
+
+  return items;
+}
 
 export default function TopBar({
   activeNav,
@@ -9,6 +89,7 @@ export default function TopBar({
   onGoHome,
   onOpenDrawer,
   onOpenSearch,
+  onOpenAccountSettings,
   searchQuery = '',
   onSearchQueryChange,
   searchResults = [],
@@ -19,30 +100,35 @@ export default function TopBar({
   onSelectSearchItem,
   onSelectMovie,
   userProfile,
+  accountInfo,
 }) {
   const displayName = userProfile?.name || BRAND.profileName;
   const displayInitial = userProfile?.initial || BRAND.profileInitial;
   const [searchExpanded, setSearchExpanded] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [hasUnread, setHasUnread] = useState(true);
+  const [seenSig, setSeenSig] = useState(() => {
+    try {
+      return window.localStorage.getItem(NOTIF_SEEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
   const searchWrapRef = useRef(null);
   const searchInputRef = useRef(null);
   const notifWrapRef = useRef(null);
 
-  const notifications = useMemo(() => {
-    const candidates = MOVIES_CATALOG.filter((m) => m.backdropUrl || m.posterUrl);
-    const newest = [...candidates].sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
-    const topAction = candidates.find((m) => m.genre === 'action') || newest[4];
-    const picks = [
-      { movie: newest[0], title: 'Gợi ý phim đáng xem', desc: 'Khám phá tuyển chọn dành cho bạn.', time: '2 ngày trước', stacked: true },
-      { movie: newest[1], title: 'Xem lại khoảnh khắc yêu thích', desc: 'Xem tiếp những gì bạn đã thích.', time: '4 ngày trước', stacked: true },
-      { movie: newest[2], title: 'Phim mới ra mắt', desc: newest[2]?.seriesName || newest[2]?.episodeTitle || '', time: '6 ngày trước' },
-      { movie: newest[3], title: 'Đừng bỏ lỡ', desc: `Trải nghiệm thêm ${newest[3]?.seriesName || newest[3]?.episodeTitle || ''}`, time: '1 tuần trước' },
-      { movie: topAction, title: 'Phim hành động chọn lọc cho bạn', desc: `Xem ngay ${topAction?.seriesName || topAction?.episodeTitle || ''}`, time: '1 tuần trước' },
-      { movie: newest[5], title: 'Phim mới ra mắt', desc: newest[5]?.seriesName || newest[5]?.episodeTitle || '', time: '1 tuần trước' },
-    ];
-    return picks.filter((n) => n.movie);
-  }, []);
+  const notifications = useMemo(() => buildNotifications(accountInfo), [accountInfo]);
+  const notifSig = useMemo(() => notifications.map((n) => n.id).join('|'), [notifications]);
+  const hasUnread = notifications.length > 0 && seenSig !== notifSig;
+
+  const markNotificationsRead = () => {
+    setSeenSig(notifSig);
+    try {
+      window.localStorage.setItem(NOTIF_SEEN_KEY, notifSig);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   useEffect(() => {
     if (!notifOpen) return;
@@ -357,8 +443,9 @@ export default function TopBar({
           <button
             type="button"
             onClick={() => {
-              setNotifOpen((v) => !v);
-              setHasUnread(false);
+              const nextOpen = !notifOpen;
+              setNotifOpen(nextOpen);
+              if (nextOpen) markNotificationsRead();
             }}
             aria-label="Thông báo"
             aria-expanded={notifOpen}
@@ -380,11 +467,55 @@ export default function TopBar({
               aria-label="Danh sách thông báo"
               className="scrollbar-dark absolute right-[-10px] top-[calc(100%+12px)] w-[372px] max-h-[520px] overflow-y-auto rounded-[12px] bg-[#1f1f22]/96 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.88)] backdrop-blur-xl py-[8px] z-50"
             >
-              {notifications.map((item, idx) => {
+              {notifications.map((item) => {
+                if (item.kind === 'alert') {
+                  const isRed = item.tone === 'red';
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setNotifOpen(false);
+                        onOpenAccountSettings?.();
+                      }}
+                      className="w-full flex items-center gap-[14px] px-[16px] py-[12px] bg-transparent border-0 border-b border-white/8 text-left cursor-pointer hover:bg-white/8 transition-colors"
+                    >
+                      <div
+                        className={`shrink-0 w-[112px] h-[64px] rounded-[6px] flex flex-col items-center justify-center gap-[4px] border ${
+                          isRed
+                            ? 'bg-[#e50914]/15 border-[#e50914]/45 text-[#ff6b6b]'
+                            : 'bg-amber-500/15 border-amber-400/40 text-amber-300'
+                        }`}
+                      >
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                          <path d="M12 9v4M12 17h.01" />
+                        </svg>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.04em]">
+                          {isRed ? 'Hết hạn' : 'Lưu ý'}
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-[2px]">
+                        <div className={`text-[14px] font-bold leading-[1.25] line-clamp-2 ${isRed ? 'text-[#ff8585]' : 'text-amber-200'}`}>
+                          {item.title}
+                        </div>
+                        <div className="text-[12.5px] text-white/75 line-clamp-2 leading-[1.3]">
+                          {item.desc}
+                        </div>
+                        <div className="text-[11.5px] text-white/45 pt-[1px]">
+                          {item.time}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                }
+
                 const thumb = item.movie.backdropUrl || item.movie.posterUrl;
                 return (
                   <button
-                    key={`${item.movie.id}-${idx}`}
+                    key={item.id}
                     type="button"
                     role="menuitem"
                     onClick={() => {
