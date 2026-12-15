@@ -8,7 +8,7 @@ function getAuthApiBase() {
     // ignore
   }
   const envUrl = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_AUTH_API_URL || import.meta.env?.VITE_OTA_API_URL : '';
-  return (envUrl || 'http://127.0.0.1:8787').replace(/\/+$/, '');
+  return (envUrl || 'https://lumiflix-rust-api.onrender.com').replace(/\/+$/, '');
 }
 
 async function postRemoteAuth(path, body) {

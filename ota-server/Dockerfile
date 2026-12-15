@@ -2,11 +2,6 @@ FROM rust:1-bookworm AS builder
 WORKDIR /app
 
 COPY Cargo.toml ./
-RUN mkdir -p src/bin && \
-    echo "fn main() {}" > src/main.rs && \
-    echo "fn main() {}" > src/bin/pack_ota.rs && \
-    cargo build --release || true
-
 COPY src ./src
 RUN cargo build --release --bin lumiflix-ota-server
 

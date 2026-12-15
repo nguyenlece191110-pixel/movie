@@ -70,7 +70,7 @@ impl OtaManager {
 
         let app_version = app.package_info().version.to_string();
         let default_endpoint = option_env!("LUMIFLIX_OTA_URL")
-            .unwrap_or("http://127.0.0.1:8787")
+            .unwrap_or("https://lumiflix-rust-api.onrender.com")
             .to_string();
 
         let persisted = fs::read_to_string(&state_file)

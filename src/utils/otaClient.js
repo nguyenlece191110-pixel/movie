@@ -11,7 +11,7 @@ export function getDefaultOtaEndpoint() {
   } catch {
     // ignore storage access issues
   }
-  return import.meta.env.VITE_OTA_API_URL || 'http://127.0.0.1:8787';
+  return import.meta.env.VITE_OTA_API_URL || 'https://lumiflix-rust-api.onrender.com';
 }
 
 export function isTauriRuntime() {
