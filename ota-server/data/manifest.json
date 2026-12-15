@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.23.zip",
-    "bundleSizeBytes":  1161551,
+    "bundleFile":  "lumiflix-web-v1.0.24.zip",
+    "bundleSizeBytes":  1162035,
     "changelog":  [
-                      "Chuyen dai che banner QC sang lam mo Gaussian blur trong suot 22.5% che kin ca 2 dong"
+                      "Sua loi hien thi ten phim bi thanh \u0027Full\u0027/\u0027Tap Full\u0027 cho 115 phim le"
                   ],
     "mandatory":  false,
-    "releasedAt":  "2026-12-15T06:08:38.6337887Z",
-    "sha256":  "c1684095170bb25fdefd89f9b706cdd1e85986c09ab7068afd3ced2fe6d1dd9e",
-    "version":  "1.0.23"
+    "releasedAt":  "2026-12-15T06:19:55.8422563Z",
+    "sha256":  "eac54f7cc10549cd4407dc10f8f8732f3427ba59fb62c6f1da3d7cd8a5b2c45d",
+    "version":  "1.0.24"
 }
