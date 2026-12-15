@@ -314,6 +314,16 @@ pub async fn register(
             })),
         );
     }
+    let clean_name_lower = clean_name.to_lowercase();
+    if store.accounts.iter().any(|a| a.name.trim().to_lowercase() == clean_name_lower) {
+        return (
+            StatusCode::CONFLICT,
+            Json(serde_json::json!({
+                "ok": false,
+                "error": "Tên đăng nhập này đã được sử dụng trên hệ thống. Vui lòng chọn tên khác."
+            })),
+        );
+    }
 
     let now = chrono::Utc::now().to_rfc3339();
     let salt = hex::encode(Sha256::digest(format!("{}-{}", clean_email, now).as_bytes()))[..16].to_string();

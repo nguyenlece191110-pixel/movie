@@ -436,8 +436,13 @@ export async function registerAccount({ name, email, password, confirmPassword }
   }
 
   const accounts = readJson(ACCOUNTS_KEY, []);
-  if (Array.isArray(accounts) && accounts.some((acc) => acc.email === cleanEmail)) {
+  const accountList = Array.isArray(accounts) ? accounts : [];
+  if (accountList.some((acc) => (acc.email || '').trim().toLowerCase() === cleanEmail)) {
     return { ok: false, error: 'Email này đã được đăng ký. Vui lòng đăng nhập.' };
+  }
+  const cleanNameLower = cleanName.toLowerCase();
+  if (accountList.some((acc) => (acc.name || '').trim().toLowerCase() === cleanNameLower)) {
+    return { ok: false, error: 'Tên đăng nhập này đã được sử dụng. Vui lòng chọn tên khác.' };
   }
 
   const salt = generateSaltHex(16);

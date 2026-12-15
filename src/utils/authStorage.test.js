@@ -181,4 +181,32 @@ describe('authStorage security', () => {
     expect(relogin.user.plan).toBe('Studio');
     expect(relogin.user.renewalDate).toBe('15/12/2027');
   });
+
+  it('blocks duplicate email and duplicate username (case-insensitive)', async () => {
+    const first = await registerAccount({
+      name: 'Le Nguyen',
+      email: 'nguyen1@gmail.com',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+    expect(first.ok).toBe(true);
+
+    const dupEmail = await registerAccount({
+      name: 'Nguoi Khac',
+      email: 'NGUYEN1@gmail.com',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+    expect(dupEmail.ok).toBe(false);
+    expect(dupEmail.error).toMatch(/email/i);
+
+    const dupName = await registerAccount({
+      name: 'le nguyen',
+      email: 'nguyen2@gmail.com',
+      password: 'Password123',
+      confirmPassword: 'Password123',
+    });
+    expect(dupName.ok).toBe(false);
+    expect(dupName.error).toMatch(/tên đăng nhập/i);
+  });
 });
