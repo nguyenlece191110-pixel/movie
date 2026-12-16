@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.33.zip",
-  "bundleSizeBytes": 1165127,
+  "bundleFile": "lumiflix-web-v1.0.34.zip",
+  "bundleSizeBytes": 1174323,
   "changelog": [
-    "Them API Playlist .m3u cho iOS (VLC/SenPlayer/Infuse)"
+    "Tu dong cap nhat Anime & phim moi nhat trong ngay"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-15T17:40:27.454086+00:00",
-  "sha256": "ee7718bb8707d73938393efa418e93a778c269b6cb7c8d751748c37487886634",
-  "version": "1.0.33"
+  "releasedAt": "2026-12-16T13:06:08.272781226+00:00",
+  "sha256": "62e8ffcd7ed312fef72d62c41f56f181b2a2fc2d471cde9835298c7e18ad52ae",
+  "version": "1.0.34"
 }

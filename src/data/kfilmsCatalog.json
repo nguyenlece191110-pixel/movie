@@ -18640,7 +18640,7 @@
     "tagline": "2026 · Hoạt hình",
     "rating": "10.0",
     "year": "2026",
-    "badge": "Tập 8",
+    "badge": "Tập 11",
     "meta": [
       "Tập 8",
       "16+",
@@ -18722,6 +18722,30 @@
         "kind": "Tập 08",
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261125%2FYHcrtMCA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261008/phap-su-gian-lan-bi-sa-thai-tan-huong-cuoc-song-thu-hai-poster.webp"
+      },
+      {
+        "id": "8c638adf943e16066a99b5e6858b1d0c17d388af",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FYSSa15wo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261008/phap-su-gian-lan-bi-sa-thai-tan-huong-cuoc-song-thu-hai-poster.webp"
+      },
+      {
+        "id": "55ddceeda1fa0d971894858beb387e3c8f4e3a1a",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FSirfFBGI%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261008/phap-su-gian-lan-bi-sa-thai-tan-huong-cuoc-song-thu-hai-poster.webp"
+      },
+      {
+        "id": "31b7db25a0fa5bee6ef40e70cd5cef32574d5bc2",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FMBgS2wZI%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261008/phap-su-gian-lan-bi-sa-thai-tan-huong-cuoc-song-thu-hai-poster.webp"
       }
     ]
@@ -60555,7 +60579,7 @@
     "tagline": "2026 · Hoạt hình",
     "rating": "7.8",
     "year": "2026",
-    "badge": "Tập 10",
+    "badge": "Tập 11",
     "meta": [
       "Tập 10",
       "16+",
@@ -60649,6 +60673,14 @@
         "kind": "Tập 10",
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261209%2F86jgCr7l%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261005/ao-ashi-tan-binh-san-co-phan-2-poster.webp"
+      },
+      {
+        "id": "4ada1f6bacc9dec6c99e19d98afca75fc4f67cc6",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2Fm6VdeweL%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261005/ao-ashi-tan-binh-san-co-phan-2-poster.webp"
       }
     ]
@@ -99115,6 +99147,1269 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240517%2FkHTjz9g4%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/upload/vod/20240423-1/7b281d88350fd638d84dc9abb5b6b0a6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-d18e0206e344",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Phù Thủy Tập Sự Rurumo",
+    "episodeTitle": "Tập 01",
+    "tagline": "2014 · Hoạt hình",
+    "rating": "8.2",
+    "year": "2014",
+    "badge": "Hoàn Tất (12/12)",
+    "meta": [
+      "Hoàn Tất (12/12)",
+      "16+",
+      "2014",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Kota Shibaki, một nam sinh trung học, tình cờ triệu hồi cô phù thủy Rurumo. Để lấy lại danh hiệu phù thủy chính thức, Rurumo phải hoàn thành nhiệm vụ giúp Kota sử dụng 666 tấm vé phép thuật có khả năng thực hiện điều ước. Tuy nhiên, mỗi tấm vé được sử dụng sẽ rút ngắn tuổi thọ của cậu. Từ đây, cả hai bắt đầu cuộc sống chung với những tình huống hài hước, kỳ diệu và đầy cảm xúc.",
+    "cast": [
+      "Suzuko Mimori",
+      "Juri Nagatsuma",
+      "Shizuka Ishigami",
+      "Yusuke Kobayashi",
+      "Misato Fukuen"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FmeN29iBv%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b5da8491c8e227c47a6e059d4368b77a76ee6c52",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FmeN29iBv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "f8b0efc33ebb6f018d6229c1bdc7608b26e89273",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2Fjeotn5pK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "348e46080c5b2b24a60dc5b566f7e59746cce614",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FMXRyLfMX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "d12cc32b2eecdf190672c9417dc55ff422c19a9c",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FwfQyANcJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "4582b70bcf00527ce787ba49f7990d3ebea3532b",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FDDlF8sna%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "01d4494c7803238d2e9772c0be941790c81431e0",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FtAOHhm2U%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "5ebb334a6a323257bb3d28dac07d8a86e73a2fc7",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FuL8eKXPu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "674670a0f382c73a5e4f9cf57507b1b0db8ce44a",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F4630w912%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "341440467e516ba40a2e948022333459782469fe",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FkHk5sL6g%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "d56034236ccb38cb5c17906a09a1d04074a4bdbf",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FwGI7p212%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "225d26b79fcf0b936507879077fda00f5cf2fbb8",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FEo92JJVi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      },
+      {
+        "id": "fbf759b0ff4f2af8057f2d2ffd505343581054ee",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FULAcpJHa%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/magimoji-rurumo-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-4570b9782b8b",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Vị Thần Điên Loạn",
+    "episodeTitle": "Tập Full",
+    "tagline": "2021 · Hoạt hình",
+    "rating": "6.8",
+    "year": "2021",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2021",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Theo chân The Assassin qua một thế giới cấm đoán của những linh hồn bị tra tấn, những căn hầm mục nát và những con quái vật khốn khổ được rèn giũa từ những nỗi kinh hoàng nguyên thủy nhất của tiềm thức. Mọi bộ, sinh vật và hình nộm trong kiệt tác rùng rợn này đều được làm thủ công và làm hoạt hình cẩn thận bằng kỹ thuật dừng chuyển động truyền thống. MAD GOD là tác phẩm của tình yêu, một minh chứng cho sức mạnh của óc sáng tạo và sự tôn kính đối với nghệ thuật hoạt hình stop-motion vượt thời gian. Sẵn sàng đôi mắt của bạn. Sẵn sàng tinh thần. Chuẩn bị để gặp nhà sản xuất của bạn.",
+    "cast": [
+      "Alex Cox",
+      "Niketa Roman",
+      "Satish Ratakonda",
+      "Arne Hain",
+      "Jake Freytag"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261216/mad-god-2021-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261216/mad-god-2021-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FosjgsXcQ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "e6eca1cdc6a1969d8f7f1836b4a40ec00691083d",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FosjgsXcQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/mad-god-2021-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-864df4d71cd6",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Người Gác Đêm: Chương I",
+    "episodeTitle": "Tập Full",
+    "tagline": "2024 · Hoạt hình",
+    "rating": "7.4",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Năm 1985, vụ giết người của một siêu anh hùng được chính phủ tài trợ đã kéo những đồng nghiệp bị cấm hoạt động của anh ta ra khỏi sự nghỉ hưu và vào một bí ẩn có nguy cơ đảo lộn cuộc sống cá nhân của họ cũng như thế giới.",
+    "cast": [
+      "Troy Baker",
+      "Adrienne Barbeau",
+      "Corey Burton",
+      "Michael Cerveris",
+      "Jeffrey Combs"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/watchmen-chapter-i-2024-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/watchmen-chapter-i-2024-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F1O50Uuo4%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "c4b606ab8f59ff4953a638177f4b90f69d24e9a0",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F1O50Uuo4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/watchmen-chapter-i-2024-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-5198ab855826",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "PAW Patrol: Phim Khủng Long",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "8.1",
+    "year": "2026",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khi con tàu của Paw Patrol bị cuốn vào một cơn bão bí ẩn, đội cún cứu hộ vô tình lưu lạc đến một hòn đảo nhiệt đới vô danh, nơi sinh sống của nhiều loài khủng long cổ xưa. Họ gặp Rex, một chuyên gia về khủng long, đã mắc kẹt trên hòn đảo này trong nhiều năm. Mọi chuyện trở nên tệ hơn khi Thị trưởng Humdinger, đối thủ không đội trời chung của PAW Patrol rắp tâm khai thác nguồn tài nguyên thiên nhiên tại đây, và vô tình gây ra trận phun trào của một ngọn núi lửa khổng lồ. Đứng trước nguy cơ hòn đảo bị xóa sổ, đội cún cứu hộ phải thực hiện những nhiệm vụ quy mô \"khủng\" hơn bao giờ hết để ngăn chặn Humdinger và cứu các loài khủng long khỏi nạn tuyệt chủng.",
+    "cast": [
+      "Carter Young",
+      "Mckenna Grace",
+      "Terry Crews",
+      "Meredith MacNeill",
+      "Ron Pardo"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/paw-patrol-the-dino-movie-2026-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/paw-patrol-the-dino-movie-2026-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FNZWoZwyQ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3085d473f9c81827719510fa971e1b6c34ccf994",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FNZWoZwyQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/paw-patrol-the-dino-movie-2026-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-6f7711f53360",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Công Viên Trung Tâm (Season 1)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2020 · Hoạt hình",
+    "rating": "6.4",
+    "year": "2020",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2020",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Phim hoạt hình nhạc kịch hài kể về cuộc sống khác thường của gia đình Owen Tillerman, người quản lý khu Central Park náo nhiệt tại New York. Họ phải ngăn cản một nữ thừa kế đế chế khách sạn giàu có muốn biến công viên thành chung cư.",
+    "cast": [
+      "Josh Gad",
+      "Leslie Odom Jr.",
+      "Tituss Burgess",
+      "Daveed Diggs",
+      "Kathryn Hahn"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FRhw2XzWO%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "008a05bb83d2fe0e6fd9259ed7b315d871ad5536",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FRhw2XzWO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "eb98517595fb31cea6734df1308cb4079679a1d1",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FzSjtRo4A%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "b4c05f076d637013ea03bf1689bd9facde78cb16",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FwXptRszC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "468a2cef7e838127dc9ea32a7fd50979f8d12049",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FBTVOQWKJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "40e0125d0ee65cc2c915b54cc4b8393166367019",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F95q3oJjP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "b66472d940077952f7d1f5b027aa4c1f6fd41331",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FMvVb9lBY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "10a0fa635f8907f7e8a271b0787937dab78ef414",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F1J7nIFoZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "8a78645738915fcf3ce00223f2bb839fcf6aeae5",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FhiU1upvJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "83d8250e3c2a043c6f81f1283deab825479a8fda",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FxwW1GDuM%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      },
+      {
+        "id": "686e5acbb036d01fc07b0c9c89dedaf47716d38d",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FNZnxkUWx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/central-park-phan-1-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-dae686949600",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Toàn Chức Cao Thủ (Season 3)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2017 · Hoạt hình",
+    "rating": "7.6",
+    "year": "2017",
+    "badge": "Hoàn Tất (17/17)",
+    "meta": [
+      "Hoàn Tất (17/17)",
+      "16+",
+      "2017",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Diệp Tu – cao thủ đứng đầu được vinh danh là bách khoa toàn thư của game Vinh Quang, vì đủ loại nguyên nhân mà bị câu lạc bộ đuổi đi. Sau khi bị trục xuất, rời khỏi nghề, hắn trở thành nhân viên quản lý trong một tiệm net nho nhỏ. Thế nhưng, với kinh nghiệm về game trong 10 năm, mang theo những hồi ức năm nào, cùng món vũ khí tự chế vẫn chưa hoàn thành, hắn lại bắt đầu quay về con đường đỉnh cao ấy…",
+    "cast": [
+      "Ajie",
+      "Tong Xinzhu",
+      "Qiao Shiyu",
+      "Ching Ip",
+      "Wei Chao"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FmN5E5rHz%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "9401cf8ec1b3f2814009435f032ba272a9a42eb6",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FmN5E5rHz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "f047a90e50b798821e59d53cc10a70984f6a38d0",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FzQfXpM45%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "e0ffeb09e9e5f5b22cfb9bc36cbc98aab802334e",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FgARUsaNo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "30008a8192465a22f87ae95af3874827bcdf7420",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FsIxCuad9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "73e4687328d742cb478d8d2c941a5d0fb76672b2",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FMj9vd7ic%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "d9c0da1e48ba45315b2ff2a97b07f88b02fc167e",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FJLx8LUdx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "5a99f04590eadbf40dc84d9eee10cd643515d640",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2Fk3n1t5zB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "a4eb60b660ac5fb9c7963366d08973ebe9cb4c25",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2Fznpylrzx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "2c733b14dbbaeee9715f9eac10900c2035d4622d",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FCGMcgkZH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "22fb11e27cc233412a580b749609470f797c3727",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FoT5fqXt8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "b405acb3968f79ba15826225dea9dbf00a01c2b7",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FmfrJ0Xbu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "b2cd74edd8288c6221b621554370416f6fe56d13",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F2XVUoJy5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "a3af5a18bf3d21de31f5d48a6a3da8c45dccb9a6",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2F1iExc2w8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "8cc799ae97020be97a41490d2d4283eeb472d49a",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FlTcXIzWA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "2677ba8935525042dde32e1902ae44dc4d2d136e",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FTl1jMHGg%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "4deabf5219a20e1dd9053ba17751ce3b822c0910",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FJ1FmJAfD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      },
+      {
+        "id": "9016534ca2383438a42627a72f96a5b56b7b6384",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2FdyYP1Qyo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261215/the-kings-avatar-3-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-79cc7c872a54",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Thôn Phệ Tinh Không",
+    "episodeTitle": "Tập 01",
+    "tagline": "2020 · Hoạt hình",
+    "rating": "8.5",
+    "year": "2020",
+    "badge": "Tập 252",
+    "meta": [
+      "Tập 252",
+      "16+",
+      "2020",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một ngày nọ, một chiếc virus RR ko xác định xuất hiện trên trái đất, và thế giới rơi vào thảm họa. Động vật bị nhiễm bệnh đột biến thành quái vật đáng sợ và tấn công ồ ạt. Khi con người đối mặt sở hữu sự hủy diệt, họ xây tường và xây dựng các tỉnh thành căn cứ như pháo đài cuối cùng của con người. Những thử thách mà nhân loại trải qua trong khoảng thời gian này được gọi là “Thời kỳ Niết bàn.” Trong môi trường sống khắc nghiệt, sức mạnh của con người cũng dần thăng tiến và phát triển, võ công xuất hiện, sức mạnh của con người cũng tăng lên về chất so mang trước đây. Và thấp nhất trong số họ được gọi là Chiến binh. Luo Feng, 18 tuổi, cũng thèm khát trở nên một trong số họ.",
+    "cast": [
+      "Zhang Xin",
+      "Wang Xiaobing",
+      "Zhihao Su",
+      "Vin Zhang",
+      "Li Chanfei"
+    ],
+    "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg",
+    "backdropUrl": "https://phimimg.com/upload/vod/20240821-1/22c49ba9590b0e5f3d126696c0bfbecf.jpg",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FwFIU7kDd%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b07dacfe23d5d72d814b1c06759798f30c77b28e",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FwFIU7kDd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "eba410a4e187147978c8317ea302d8d7b1ab9d61",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FDhrmktwj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "3aa086193db55379906fa3d70706fd2f8636db62",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FUnCmeUqv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "babee6c149e1dc7772785da21874e0d0d585de5b",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2Fa65ncRou%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "cde935c33c25e26e05bced8d12d62951a032f07c",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FnRkXiQ3T%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "f8949b7103d4b0a498292334c58644135ba78daf",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FWI5fW3Ko%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "61942c50e2cc3d096af813a1bc85b6efa9987b10",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FN8CI0m71%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "b497da8a9ac1acbeece9c121a045aec3240baad3",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2Fjx4ltiy1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "d1a3b5298a31b2050b76afe76ae512a431edacf7",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FOn84eA2C%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "4f1ec5af687fcbede6100b132562b3dbbc488502",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FWHbjruxW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "8d737b8615b5918ddeecd483693b8ffaaef2ad6f",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FOuf071kP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "d2b2998fbf91e657a0cb45c42813e6449fd5ebf9",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2Fuz1FF5g5%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "ac3cc0116a95ae2c0237a61dc869afb629e4bb9e",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FqlcxsRlZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "465c0efaa5dcdf973a887d993f9e3f3ed47b1f2f",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FqOpgV8mu%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "07e26757abb8caebddfea842d07ddf50ab2a8962",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FIwgKdS7b%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "46a3d8b8f5d872e0f70bd5b08d123340697acaee",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2Fwkrk29Kx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "8139fd7343ba3330010e3dd7c3ae4c152e286dac",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FPkRd9aiV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "6fbb24c9c360651bdeb00d2d77eadf875a36cbae",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2F7e9wtDoj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "67337c1e1c40dd7221546c25f3f0f67271d2ccf5",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FuSQIDU3W%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "ad7893cbc249cb0eb4a6fd43a3d801d3931e89d1",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FGgkXnuyj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "2943a32dd0757b0fa3e9243ed2c38d842288f07d",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FnnUjK5U8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "6ddacc13dc39180ce420ad26b4e7b23d5946ff1f",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FPLZ5QC2v%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "ac8ab8c99101b5f69c40759420e9314f2e213cb5",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2F464ZCGMG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "40cd396a348d5e1255426ba3d60be1ed5fe207b3",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FeBURZ7sX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "480b3ba046fee7e4d4baf158edd524f02be9be79",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FsDYB9AL4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "3bd0bd37ff199a298684152c08e2bc267aa4c821",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2F0vcVJkJD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "d12e55fa50f0fd6d11133fdb22f901627e4ca505",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FMzBLRXr9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "88cd5fd5a3f35d222022e944159a9640dcd7ba5f",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FqiCnmriL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "1c890243735bdf789a3670968ec1cbb899e714c4",
+        "title": "Tập 29",
+        "kind": "Tập 29",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2FgwZV5Nzm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      },
+      {
+        "id": "0c378ac81641178bfeb704b243e58bb0a76e766d",
+        "title": "Tập 30",
+        "kind": "Tập 30",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fs3.phim1280.tv%2F20240821%2Fr9I95kQi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/upload/vod/20240821-1/a651652396e9f53c09cd88d28700d5c4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kf-e7a4f38d7f49",
+    "category": "series",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Vân Sơ Lệnh",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Chính kịch",
+    "rating": "8.2",
+    "year": "2026",
+    "badge": "Tập 17",
+    "meta": [
+      "Tập 17",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Kiếp trước, Vân Sơ - con gái quý tộc hạ mình lấy kẻ bần hàn, tận tụy vun vén nhưng cuối cùng bị phản bội, hãm hại đến chết và diệt môn. Cô thề nếu có kiếp sau, sẽ khiến kẻ phản bội trả giá gấp trăm lần. Thoát khỏi vòng luân hồi, cô được trao cơ hội thứ hai, dùng vẻ ngoài hiền hòa làm vũ khí, lấy lạnh lùng làm khiên che, từng bước tính toán, âm thầm làm chao đảo triều chính. Cô quyết đòi lại máu bằng máu và sống cho chính mình giữa thời loạn.",
+    "cast": [
+      "Yu Shuxin",
+      "Leon Zhang",
+      "Zhang Tianyang",
+      "Li Kang"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FgjxRSuLD%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "0f64117052aad1488057e83cf55fdc03a1ff2707",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FgjxRSuLD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "37b7d73ed6c957678cf01e74b2d98aa8ae502ed4",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FuMDUmlma%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "1276d08aafb79e9b855103a5c8c976c730c43027",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FxFrkLNwT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "1b5b73b851278ccefb5dee185ad62baf51d6d3f9",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FTvcBw113%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "7ffc6ea94d37e223d0ae450e2dee13ceed78a9a2",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F8Nw3VxC4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "949f6f46489cc83cebc75538322d16e6008e9fc6",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FoD43gSzB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "d205a65f6406c1df19c0e9b3c4047a51f62a5f47",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FEKrkegDV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "18e3106e5e88937fdb2c39e2425944533d699631",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FNfXaJBb1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "11fc03c2d8d45bc9b8b3b642ea8b2b9067071140",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FwrfAuYYP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "3170f9d4febefb18ea4ec41b8f2c1e5dcbf79ac8",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FVcWrCPb3%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "544f96d5f6e5ee0d8ac6a67c206c135872bfdc50",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2Fu0Vh6OEE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "d9388e05fedff48df4efdbf2c451c6deb163b572",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FOCvQ3ZpB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "b0471a157e2a67bb602fae3f316d86edcdd8219c",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2Ff6CxVQOs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "a9802841202d0075902a2568176b36c753fa98f7",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F08j3wdB9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "7b7861b9208be715ca3b044a18a9124fe95d1302",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FidkwKv8s%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "a7014eeb808abbd8df6f3a1b250026cd684abc54",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FeTFyxfvX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      },
+      {
+        "id": "bd7d4f4ce65ee6dace874067af73de602db531a9",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FdvwINPK8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/van-so-lenh-2026-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-4d9f1222f288",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Cuộc Gọi Khẩn Cấp 9-1-1 (Phần 10)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "8.2",
+    "year": "2026",
+    "badge": "Tập 06",
+    "meta": [
+      "Tập 06",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Khám phá những trải nghiệm đầy áp lực của các sĩ quan cảnh sát, nhân viên y tế và lính cứu hỏa, những người bị đẩy vào các tình huống đáng sợ, gây sốc và thót tim nhất. Những người ứng phó khẩn cấp này phải cố gắng cân bằng giữa việc cứu những người đang ở trong tình trạng dễ bị tổn thương nhất với việc giải quyết các vấn đề trong cuộc sống của chính họ.",
+    "cast": [
+      "Angela Bassett",
+      "Jennifer Love Hewitt",
+      "Oliver Stark",
+      "Aisha Hinds",
+      "Kenneth Choi"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FWBdElJ0f%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f504cea3b535827695febd6c3428acd4472ede8b",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FWBdElJ0f%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      },
+      {
+        "id": "7d460f77987b77c72d957987b8df4ddef9aae9a4",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F6uJwMfUE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      },
+      {
+        "id": "2f8c3b0538cc6c4b7a9b1882a39b9d7b1d48ccba",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FPhU1lxRO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      },
+      {
+        "id": "5ca360c547769a6ab8b54dc31e16da0b1416c987",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FQcHlC0Xs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      },
+      {
+        "id": "52a78cd9dd7c74efba50df9b7853819a34b5539e",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F9BEBl97Z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      },
+      {
+        "id": "814f8eabd212996d9a74b510668c4ed0ebd4b4db",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FdptUObkr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/cuoc-goi-khan-cap-9-1-1-phan-10-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-c66a736d837a",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Đây Là Cơ Thể Tôi",
+    "episodeTitle": "Đây Là Cơ Thể Tôi",
+    "tagline": "2014 · Chính kịch",
+    "rating": "8.2",
+    "year": "2014",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2014",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sinh viên tài năng Antoine bất chấp sự phản đối của gia đình để nhận vai chính trong bộ phim của một nữ đạo diễn gây tranh cãi. Trong quá trình tham gia, cậu phát hiện ra nam diễn viên từng được nhắm cho vai diễn này trước đó đã tự tử sau một mối tình ngay trên phim trường — và mọi chuyện dần cuốn Antoine vào vòng xoáy của chính người tình bí ẩn ấy.",
+    "cast": [
+      "Jérôme Soubeyrand",
+      "Marina Tomé",
+      "Christophe Alévêque",
+      "Laetitia Lopez",
+      "Julie Nicolet"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261216/ceci-est-mon-corps-2014-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261216/ceci-est-mon-corps-2014-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FjVdqBGFe%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f802df9691f0b27281a6b5ddfb90dd25fdfa8a9d",
+        "title": "Đây Là Cơ Thể Tôi",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FjVdqBGFe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/ceci-est-mon-corps-2014-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-958f6bf7852e",
+    "category": "series",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Quận Chúa May Mắn Của Ta (Quận Chúa Vạn Phúc)",
+    "episodeTitle": "Tập 01",
+    "tagline": "2022 · Chính kịch",
+    "rating": "8.0",
+    "year": "2022",
+    "badge": "Hoàn Tất (18/18)",
+    "meta": [
+      "Hoàn Tất (18/18)",
+      "16+",
+      "2022",
+      "HD",
+      "5.1"
+    ],
+    "synopsis": "Hoàng thất Bắc Viên ẩn giấu một bí mật động trời: các đời hoàng đế đều không thoát khỏi lời nguyền bệnh tật và qua đời khi còn trẻ tuổi. Sau khi biết chuyện, Đại hoàng tử Tiêu Hòa và Nhị hoàng tử Tiêu Vũ cố tình giả vờ yếu đuối, ăn chơi trác táng để né tránh ngôi vị Thái tử. Thế nhưng kế hoạch này bị phá vỡ khi quận chúa Đông Linh là Phó Kỳ đến liên hôn, vì mục đích riêng mà quyết tâm phò tá Tiêu Hòa lên làm Thái tử.",
+    "cast": [
+      "Yu Xuanchen",
+      "Li Ao",
+      "Wang Xingwei",
+      "Li Ziyi",
+      "Firdaus"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FEpqNGwxA%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "020fbbf82a2866b40681f7bdeedc54bcdd404822",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FEpqNGwxA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "1b9df492edda26e4a3e8732183661782017fe60a",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2Ff6DlxmVa%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "af3988f775f7f93de1e7024e309c7a54ee51ca91",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FTN1G29Bk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "1c89d66849a6a73e2d1baf3d3453a2525324f6e0",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FUzWNAmhl%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "31a751b6caf5154d5c38d39c004c1a0e8b685649",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F5qStdLav%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "71c87da1dac8e2f08ed3e5ff23fc01c9d516ba7c",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FNXBVvQel%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "e1e816194dd10f61107e6a82eefd2005d9b8910a",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FHCiq9IyZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "0aeb7fa1fe6eb94bfd61809c4b4048f8cb265ff7",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F2in33eJW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "a998389f703e64674b914754ded64cf24fd46d95",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2F9B6DbTpE%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "feb255992323b00f17590148a7a2a4bea5cc07b4",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FHPNh6enR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "5a354054868d31bed3738830e8a677480d9b7a06",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FYwa0Hd0m%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "9d356e291ae843c381f7ca7378286f6db241fc28",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2Fj6LKHlyY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "7650d1441a022718172d62f890d7feda04101e49",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FqfLAHPjy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "c72632442da393d7faec4b2d2157b3dd1af34c04",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FF3xfzB9l%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "86a76d3b4004b27edaea8bb0c0e70d7e442cb206",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FkeeZISKU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "b7f19028745003c2532066168a516e3f6403397f",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FthwIhb6G%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "478774b42d9edd0779fe1ab005a24955344b1ce5",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FrMt1bIvd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
+      },
+      {
+        "id": "efd8f3fb3c639b575b088be2356068f2f4c93056",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261216%2FD2GE7p2s%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261216/quan-chua-may-man-cua-ta-quan-chua-van-phuc-poster.webp"
       }
     ]
   }
