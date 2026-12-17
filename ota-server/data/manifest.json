@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.34.zip",
-  "bundleSizeBytes": 1174323,
+  "bundleFile": "lumiflix-web-v1.0.35.zip",
+  "bundleSizeBytes": 1177055,
   "changelog": [
     "Tu dong cap nhat Anime & phim moi nhat trong ngay"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-16T13:06:08.272781226+00:00",
-  "sha256": "62e8ffcd7ed312fef72d62c41f56f181b2a2fc2d471cde9835298c7e18ad52ae",
-  "version": "1.0.34"
+  "releasedAt": "2026-12-17T07:59:53.647356466+00:00",
+  "sha256": "44843c5575e33b1e42cee90536a229e96268d59130b38fa2bbb1a6aa006f5ae0",
+  "version": "1.0.35"
 }
