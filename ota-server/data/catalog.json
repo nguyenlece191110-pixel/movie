@@ -60579,7 +60579,7 @@
     "tagline": "2026 · Hoạt hình",
     "rating": "7.8",
     "year": "2026",
-    "badge": "Tập 11",
+    "badge": "Tập 12",
     "meta": [
       "Tập 10",
       "16+",
@@ -60681,6 +60681,14 @@
         "kind": "Tập 11",
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261215%2Fm6VdeweL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261005/ao-ashi-tan-binh-san-co-phan-2-poster.webp"
+      },
+      {
+        "id": "c9517bae93d02af0f44a2d3a6ce9bb3c805b0dec",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261220%2FI0zDkcow%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261005/ao-ashi-tan-binh-san-co-phan-2-poster.webp"
       }
     ]
@@ -102624,6 +102632,836 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261220%2F8lpLtPNI%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261220/ngay-cuoi-tren-sao-hoa-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-3f7dec43493e",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Rìu Vàng",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "7.8",
+    "year": "2026",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Rìu Vàng (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Matthew Rhys",
+      "Danny Pudi",
+      "Lisa Gilroy",
+      "Liam McIntyre",
+      "Carl Tart"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FBxvLrfuq%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "8c5771ce2795d05d675ade9e5c5f5de6605adc59",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FBxvLrfuq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "69390e956818875b27c24748d3b5138572a0b41c",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FHSxECenM%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "08e510dc237e23f1543a6cd8e0b3315023df217d",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FyS0efXIN%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "368535b82e23d3a773a8f156ea0421ad85967649",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FzlaMhsqG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "91cdecfa4b184182aff5d8782d5e9f3b1b19fba3",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FkzeduAIA%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "368fe1229936a1478b73f4f4e29f30dfb5b412b7",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F2PHpRNHT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "57e97d036e03003614f1945acaefc1da416abe6d",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FR9rk5nYW%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "768cbe97aa957987146bb0ccce5c8a5557fd87b1",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FO5uN9FsK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "447a5b209903e17eb2f6fe4824baef9064e80293",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FRWNNDpDr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      },
+      {
+        "id": "026ea4ddb729c6a42ddb57bb6509844f7ba193c0",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FPDkXw4bC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/golden-axe-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-0c460796bfef",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Tadeo Jones và Cây Đèn Thần",
+    "episodeTitle": "Tập Full",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "8.3",
+    "year": "2026",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Tadeo Jones và Cây Đèn Thần (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Óscar Barberán",
+      "Michelle Jenner",
+      "Luis Posada",
+      "Joseph Balderrama",
+      "Trevor White"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/tad-and-the-magic-lamp-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/tad-and-the-magic-lamp-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F62tJjzdC%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "31d8c6a8cd21b11548bc6a4ebf19d6fe7049f95f",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F62tJjzdC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/tad-and-the-magic-lamp-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-d0b4bbebfa60",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Siêu Chó Đạp Gió Đón Lễ",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Hoạt hình",
+    "rating": "6.4",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Charlie – chú chó cưng đáng yêu của Danny – bất ngờ bị người ngoài hành tinh bắt cóc và trao cho những siêu năng lực đặc biệt. Nhưng Charlie không phải là “siêu thú” duy nhất trong khu phố khi Puddy – chú mèo tinh quái nhà bên – cũng sở hữu những năng lực phi thường. Cuộc đối đầu giữa hai “siêu thú” mở ra hàng loạt tình huống hài hước, bất ngờ và đầy thú vị, đồng thời mang đến những khoảnh khắc đáng yêu về tình bạn, tình cảm gia đình và tình yêu dành cho các loài vật. Liệu Charlie có thể làm chủ sức mạnh mới và vượt qua những thử thách đang chờ đợi phía trước?",
+    "cast": [
+      "Owen Wilson",
+      "Ruairi MacDonald",
+      "Dawson Littman",
+      "Tabitha St. Germain",
+      "Vincent Tong"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/charlie-the-wonderdog-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/charlie-the-wonderdog-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FmlMVpFA8%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "e178aa308dd9f211bec0dc9f3362b385b9977c24",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FmlMVpFA8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/charlie-the-wonderdog-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-c90621cddc69",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Đóa Hoa Cuối Cùng",
+    "episodeTitle": "Tập Full",
+    "tagline": "2025 · Hoạt hình",
+    "rating": "8.0",
+    "year": "2025",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2025",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Một tù nhân già đang thụ án chung thân chờ đợi cái chết cô độc trong biệt giam — cho đến khi một giọng nói cất lên. Đó là của Housenka, một bông hoa phượng tiên (balsam) biết nói như con người. Qua những \"cuộc trò chuyện\", ông lão hồi tưởng về cuộc đời mình.",
+    "cast": [
+      "Kaoru Kobayashi",
+      "Junki Tozuka",
+      "Hikari Mitsushima",
+      "Yoshiko Miyazaki",
+      "Pierre Taki"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-last-blossom-housenka-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/the-last-blossom-housenka-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FQjw2If5E%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f310e6861848f8c6e6de52b8b46e3cd3667a0bd6",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FQjw2If5E%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-last-blossom-housenka-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-321288f6dff7",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Chiến Tranh Giữa Các Vì Sao: Visions Giới Thiệu – Jedi Thứ Chín",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "7.4",
+    "year": "2026",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Kara cùng phi hành đoàn Jedi hỗn tạp của mình lên đường tìm kiếm những Jedi xứng đáng để chiến đấu chống lại một lãnh chúa chiến tranh ngày càng hùng mạnh.",
+    "cast": [
+      "Chinatsu Akasaki",
+      "Hiromu Mineta",
+      "Shin-ichiro Miki"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FALmdJv9h%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "f79016e5d7c55a6acb85d9cec38a32f4d7d95286",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FALmdJv9h%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "609e3e99120d10e1670407fa07acd4953f75dad9",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FZJhOG1e2%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "232a113398c8f451301404b169970625e41f5d05",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FSgXDIln4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "6eb31556735e4d5961e3064cb3b87580beb9999b",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F3RR4xsNz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "d8a41f3254a3c1cb74fba944d7f472b9eb36e636",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FesxmWFWi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "3c87350af4313ca0975df0040a155222afd803e0",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FKC7p9d8R%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "9074d08da32c51c4ceeac31f1c301b245d899c84",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FcO9WIOlR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      },
+      {
+        "id": "dbf29decf50a471756c48bade218aeaacd9ac2f5",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FFBNpMChk%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/star-wars-visions-presents-the-ninth-jedi-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-ee8bbd49c4a8",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Chú Gấu Ted: Bản Hoạt Hình",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Chú Gấu Ted: Bản Hoạt Hình (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Seth MacFarlane",
+      "Mark Wahlberg",
+      "Amanda Seyfried",
+      "Jessica Barth",
+      "Kyle Mooney"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F2Ai6M6iw%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "152dd7eecee2a1f9bf9dd5fead3f288eea0791f1",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F2Ai6M6iw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "d431ec1a677e693fb1df893354f62c3699f89c8d",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FxrNlaCBP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "6c09f83fb631bd60f6d5e9bf06b920955650608c",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FSHi3Q5cU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "c74e457c8dd510f63e8d3f55bf3011a098f7b68a",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F7rqjs5kD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "b6b6c56544b5755ab63393bda0cb4a4240571931",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F2ln5CEfq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "033654a9688e2f3d5cfc42865fefda5ec4de2496",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F0EwQfM0H%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "bd9e3a6b8052dbff9babbc0b2017b3d3f444b556",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F6NGzi1Zo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      },
+      {
+        "id": "372c2c679fa30a9607030983d2d09696a2f7e82e",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FRUYQRfIK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/ted-the-animated-series-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-a4e32edac973",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Nội Gián Vũ Trụ",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Hoạt hình",
+    "rating": "8.9",
+    "year": "2026",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trên con tàu chở phế liệu băng qua thiên hà, những thuyền viên lập dị một màu phải truy tìm Kẻ Mạo Danh đang trà trộn trong hàng ngũ. Nếu không vạch mặt nó kịp thời, cả phi hành đoàn sẽ lần lượt trở thành nạn nhân trong âm mưu hiểm độc giữa không gian.",
+    "cast": [
+      "Yvette Nicole Brown",
+      "Dan Stevens",
+      "Kimiko Glenn",
+      "Liv Hewson",
+      "Ashley Johnson"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/among-us-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FirTZeym6%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "6fafe769c15ce1211ef8f272071d8774c30865d7",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FirTZeym6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "0b232bafae0065025a1947e92aaabc17611e3551",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FWhFotfGH%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "08ce35f2d79a368a46cd3fe783e4535105b85d70",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fd9Vqy1xv%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "236fbe755c7fd910a0183aeea3b45eb82a18fa0c",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FpcOL8LYi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "9f72ac31a6194e1f94c75847059c3c739feba0bf",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fsdcl2WZL%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "1901493a7d006c82d8ad13b7f71b4811728a2a09",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fx1DGpqdh%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "668becc31d336a728fc4fbf8c2b8a518fe10d6d2",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2F4AUd1AvY%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "355adac24b82602c180824311e1ab7902556a765",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FUZ8Zqpba%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "e4ddc247f617c432b468243b792dc760b5db20e1",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FWwwVh82S%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      },
+      {
+        "id": "dadec6c6fd0ae3422cef95114402882f415ff7cb",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FqVATbCau%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/among-us-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-487a8c191001",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Giáng Sinh Đắng Cay",
+    "episodeTitle": "Giáng Sinh Đắng Cay",
+    "tagline": "2026 · Chính kịch",
+    "rating": "6.1",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Giáng Sinh Đắng Cay (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Bárbara Lennie",
+      "Leonardo Sbaraglia",
+      "Aitana Sánchez-Gijón",
+      "Victoria Luengo",
+      "Patrick Criado"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/bitter-christmas-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/bitter-christmas-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FVGSZeSmR%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "2a8a9290c47e54d76a712de054b908af53ae6f4e",
+        "title": "Giáng Sinh Đắng Cay",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FVGSZeSmR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/bitter-christmas-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-c8d5b8675cac",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Thời Kế Quán",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "7.5",
+    "year": "2026",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Thời Kế Quán (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Tomoya Oku",
+      "Munetaka Aoki",
+      "Takashi Yamanaka",
+      "Hiroki Konno",
+      "Yuka Kouri"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-thumb-4.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FxHdAOe1k%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "7e1e55a5cf615f2edece37d74b2a44c7ef7c64eb",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FxHdAOe1k%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "40af0c1aff570c9debddc701e91ca9a57ef4a186",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fdd61wbqV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "36acda2ea2b315daa19ecb1d68536f3bfdfaf7c9",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FH6KaVHVi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "d720d36e1d6f61cd392d4e39cb560fdf907204c1",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FJ9ekEjq6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "833a8f7b526e5197f7f2a3cc4924b0f1767461e8",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FKLdZYlDf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "b2e92a5bb0297063a8ced8de03683ba4406726bd",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fll4AKsxX%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "2225e0e8862adaccdcf5a7616f224ee591b6a408",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FgQ07qsmB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      },
+      {
+        "id": "65315a2ac1421751d2de0ce353d68c770387b94c",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FGySOaX5B%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-clock-mansion-murders-poster-4.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-00c36d74daee",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Kỳ Nghỉ Cuối Tuần Của Các Cặp Đôi",
+    "episodeTitle": "Kỳ Nghỉ Cuối Tuần Của Các Cặp Đôi",
+    "tagline": "2026 · Chính kịch",
+    "rating": "5.1",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Kỳ Nghỉ Cuối Tuần Của Các Cặp Đôi (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Alexandra Daddario",
+      "Daveed Diggs",
+      "Josh Gad",
+      "Ashley Park",
+      "Kevin Pollak"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/couples-weekend-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/couples-weekend-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FbB2VWfWR%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "b1bd18ded17b566490ef20e5e4be312cbf77649e",
+        "title": "Kỳ Nghỉ Cuối Tuần Của Các Cặp Đôi",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FbB2VWfWR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/couples-weekend-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-8fa96c64ff38",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Kẻ Ngoại Tộc",
+    "episodeTitle": "Kẻ Ngoại Tộc",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Kẻ Ngoại Tộc (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Domhnall Gleeson",
+      "Gayle Rankin",
+      "Grant O'Rourke",
+      "Emun Elliott",
+      "Michelle Gomez"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-incomer-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/the-incomer-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FQOD1c1Rc%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "bfa384207632f4fc4fe573802669375e9b7dbab7",
+        "title": "Kẻ Ngoại Tộc",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FQOD1c1Rc%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/the-incomer-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-529a18415c8a",
+    "category": "films",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Giáng Sinh Ở Nhà Kringle",
+    "episodeTitle": "Giáng Sinh Ở Nhà Kringle",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "4.9",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Giáng Sinh Ở Nhà Kringle (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Ron Livingston",
+      "Rachel Bilson",
+      "Rob Riggle",
+      "Arden Myrin",
+      "Thomas Lennon"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/christmas-at-the-kringles-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/christmas-at-the-kringles-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FoBIS1W44%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "0c5091770408ee4484f44fef650546d71227fe9b",
+        "title": "Giáng Sinh Ở Nhà Kringle",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FoBIS1W44%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/christmas-at-the-kringles-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-122884f217a6",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Hành Trình Tìm Emily",
+    "episodeTitle": "Hành Trình Tìm Emily",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.0",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Hành Trình Tìm Emily (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Spike Fearn",
+      "Angourie Rice",
+      "Cora Kirk",
+      "Jack Riddiford",
+      "Isabella Laughland"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261221/finding-emily-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261221/finding-emily-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FrthweBrZ%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "1494024c62a4ac3bc9c5f98615ed5632f7b8480a",
+        "title": "Hành Trình Tìm Emily",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FrthweBrZ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261221/finding-emily-poster.webp"
       }
     ]
   }
