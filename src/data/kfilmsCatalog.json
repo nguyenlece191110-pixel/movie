@@ -65394,7 +65394,7 @@
     "tagline": "2026 · Hoạt hình",
     "rating": "10.0",
     "year": "2026",
-    "badge": "Tập 9",
+    "badge": "Hoàn Tất (13/13)",
     "meta": [
       "Tập 9",
       "16+",
@@ -65484,6 +65484,38 @@
         "kind": "Tập 09",
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261129%2FTU8V4oOr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261011/khi-toi-tai-sinh-thanh-nhan-vat-phu-manh-nhat-chuyen-sinh-thanh-nhan-vat-phu-trong-game-nguoi-lon-poster.webp"
+      },
+      {
+        "id": "cd219f1e7773ca55662913ce7d00bfb6cd59a4bc",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2Fzcvn0HnO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261011/khi-toi-tai-sinh-thanh-nhan-vat-phu-manh-nhat-chuyen-sinh-thanh-nhan-vat-phu-trong-game-nguoi-lon-poster.webp"
+      },
+      {
+        "id": "4cb9a82677ba96859f7d159bbb3cc90d2f287634",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FgTQtwf2y%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261011/khi-toi-tai-sinh-thanh-nhan-vat-phu-manh-nhat-chuyen-sinh-thanh-nhan-vat-phu-trong-game-nguoi-lon-poster.webp"
+      },
+      {
+        "id": "fccea0d257a2cbdf9b1cafbca2c475b3ef8ac7cf",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FBCwrXacr%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261011/khi-toi-tai-sinh-thanh-nhan-vat-phu-manh-nhat-chuyen-sinh-thanh-nhan-vat-phu-trong-game-nguoi-lon-poster.webp"
+      },
+      {
+        "id": "cff383870527bea1418974eadd39397a464e1fd2",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FZkjB3Lqo%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261011/khi-toi-tai-sinh-thanh-nhan-vat-phu-manh-nhat-chuyen-sinh-thanh-nhan-vat-phu-trong-game-nguoi-lon-poster.webp"
       }
     ]
@@ -103462,6 +103494,365 @@
         "duration": "M3U8",
         "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261221%2FrthweBrZ%2Findex.m3u8",
         "posterUrl": "https://phimimg.com/uploads/movies/20261221/finding-emily-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-db48ac69b1eb",
+    "category": "series",
+    "genre": "animation",
+    "genreLabel": "Hoạt hình",
+    "seriesName": "Đấu trường âm nhạc: Thriller",
+    "episodeTitle": "Tập Full",
+    "tagline": "2024 · Hoạt hình",
+    "rating": "7.1",
+    "year": "2024",
+    "badge": "Full",
+    "meta": [
+      "Full",
+      "16+",
+      "2024",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trong bộ phim hoạt hình ngắn có các nhân vật từ loạt phim ăn khách \"Đấu trường âm nhạc\", Buster Moon mơ tưởng về cảnh các ngôi sao trình diễn bài \"Thriller\" của Michael Jackson.",
+    "cast": [
+      "Matthew McConaughey",
+      "Tori Kelly",
+      "Nick Kroll",
+      "Scarlett Johansson",
+      "Taron Egerton"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261222/dau-truong-am-nhac-thriller-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261222/dau-truong-am-nhac-thriller-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FIkCXkbcP%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "414a4d8960cd850efb12d78220f136c67171d724",
+        "title": "Tập Full",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FIkCXkbcP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/dau-truong-am-nhac-thriller-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-a370a4e67ce7",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Mật Vụ Thư Ký",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "8.8",
+    "year": "2026",
+    "badge": "Hoàn Tất (12/12)",
+    "meta": [
+      "Hoàn Tất (12/12)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Câu chuyện xoay quanh Yoon Yi-jun, người thừa kế kiêu ngạo nhưng cô độc của tập đoàn Taekang, bất ngờ trở thành nghi phạm số một trong vụ sát hại thư ký riêng. Để điều tra sự thật, cựu đặc nhiệm Kang Jae-hee đã cải trang thành nam giới, thâm nhập vào tập đoàn dưới thân phận thư ký kiêm vệ sĩ thân cận của Yi-jun. Từ những tình huống dở khóc dở cười khi che giấu thân phận, cả hai dần nảy sinh tình cảm giữa vòng xoáy âm mưu gia tộc.",
+    "cast": [
+      "Yim Si-wan",
+      "Seorina",
+      "Kim Jung-hyun",
+      "Yeon Woo"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FD7NVSDvz%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3c4ce9e60da9ea75a17614c08a6a4bbcc0bf4791",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FD7NVSDvz%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "4c426624ead32ab46849c2ce117aa3c5217c45b0",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FH68YGc6J%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "8de63860074cc0716469ec40cc9e6b6b712c6c6c",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FRvUVYsCG%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "92ac58ab989edb04f1d745ad2ac4b6bdab62d9c7",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FfQw68pjK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "5f1bd830dc6a5e87c84a5db87c9a776de24740df",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FidWPViSO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "578f9cd4d36736f24c5a3b2c9c219d2b17a163d3",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2F5ibVmq7Z%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "33812679974704a4b8b0956e12154c34f0ef5798",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FMaZFEZfd%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "dca50fd95f7c8277831571100a1bb2323c37a3e3",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2F2l4mxFLm%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "5a17a760b613bfcb9c67844f48af04560deff3b8",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2F7cWp6MZy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "a3af440fa812871ebbf4ac9afc4ee9f006eecfe5",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FW2xxZU3b%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "c85c78403e70fa02596227fee38cf016a7c00335",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FTk4ZBzrB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      },
+      {
+        "id": "bcab782995308e1c5f2eac91954dcc2936966a70",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2F3JHX3RgI%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mat-vu-thu-ky-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-8af6e939cf5f",
+    "category": "series",
+    "genre": "thriller",
+    "genreLabel": "Tâm lý · Trinh thám",
+    "seriesName": "Học Tài Thi Hộ",
+    "episodeTitle": "Tập 01",
+    "tagline": "2026 · Tâm lý · Trinh thám",
+    "rating": "7.5",
+    "year": "2026",
+    "badge": "Hoàn Tất (10/10)",
+    "meta": [
+      "Hoàn Tất (10/10)",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "A brilliant but low-income student uses his smarts for his own gain, but his wealthy rival might ruin both of their lives",
+    "cast": [
+      "Bae Hyeon-seong",
+      "Cha Kang-yoon",
+      "Park Yoon-ho",
+      "Uhm Ji-won",
+      "Park Hyuk-kwon"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2Fg6qV4fju%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "d7781ae9b4abfaf2302776265cd275f17968c4ea",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2Fg6qV4fju%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "fcbc11e517b8c2b22403552a6a1fdd7c5768e016",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2FN0kMgaLT%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "c64a999273fd953e40ace4521a343ce611b0a51e",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2FP5OD1Pud%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "08bfb73bb2a2d7af9dbf28515c3ab06f13180607",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261206%2F8yDPZUCO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "01d1001c6f41e34073c848ed6ac0e7b7c67d4de4",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FtzRlDz9x%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "82ed8361bcd87a7345196b5682004617114adf50",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FNTktqcak%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "1f52e31b20729ebfbcae8ada0d36b72d69d8c5ff",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FeJVqsogs%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "50a1cd9268801da2b7d0cacca7541f4f7434441a",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FbGXS1s02%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "eeb5632964e62d8807d1b4b698fc0cfb6c4596ae",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FxivH1ArD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      },
+      {
+        "id": "aae13260b3c77148faff32a6994e43b190bfc8a9",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FAJ9SAApR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261205/the-substitute-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-1a868d32683f",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Một Chín Tám Tư",
+    "episodeTitle": "Một Chín Tám Tư",
+    "tagline": "1984 · Viễn tưởng",
+    "rating": "6.8",
+    "year": "1984",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "1984",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "\"Chiến tranh là hòa bình. Tự do là nô lệ. Ngu ngốc là sức mạnh\". Trong một thế giới bị kiểm soát tuyệt đối bởi sự cai trị độc tài của Đảng, mọi suy nghĩ, hành động và cảm xúc của con người đều bị giám sát 24/7. Winston Smith, một viên chức nhỏ làm công việc sửa lại lịch sử cho phù hợp với tuyên truyền của chính quyền, bắt đầu cảm thấy ngột ngạt và nảy sinh tư tưởng chống đối. Anh lén lút ghi nhật ký và bước vào một cuộc tình cấm đoán, điều bị coi là \"tội ác tư tưởng\". Thế nhưng, trong một xã hội nơi ngay cả sự riêng tư cũng là kẻ thù, cuộc kháng cự thầm lặng của Winston sớm đẩy anh vào một cái bẫy tàn khốc mà ở đó, sự phục tùng tuyệt đối là con đường sống duy nhất.",
+    "cast": [
+      "John Hurt",
+      "Richard Burton",
+      "Suzanna Hamilton",
+      "Cyril Cusack",
+      "Gregor Fisher"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261222/mot-chin-tam-tu-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261222/mot-chin-tam-tu-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2Fs9XmX9nw%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "3069d95c88176816bef42135cd3013ef2f156f5d",
+        "title": "Một Chín Tám Tư",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2Fs9XmX9nw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/mot-chin-tam-tu-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-9ce5a16d4130",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Cuộc Phiêu Lưu Tuyệt Vời Của Bill & Ted",
+    "episodeTitle": "Cuộc Phiêu Lưu Tuyệt Vời Của Bill & Ted",
+    "tagline": "1989 · Viễn tưởng",
+    "rating": "6.8",
+    "year": "1989",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "1989",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Hai thiếu niên có vẻ ngớ ngẩn bắt đầu một nhiệm vụ để chuẩn bị bài thuyết trình lịch sử cuối cùng với sự trợ giúp của cỗ máy thời gian.",
+    "cast": [
+      "Keanu Reeves",
+      "Alex Winter",
+      "George Carlin",
+      "Terry Camilleri",
+      "Dan Shor"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261222/cuoc-phieu-luu-tuyet-voi-cua-bill-ted-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261222/cuoc-phieu-luu-tuyet-voi-cua-bill-ted-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FCGq3vU53%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "af8c35b676d536e01f3894d08da7c4c613289fbc",
+        "title": "Cuộc Phiêu Lưu Tuyệt Vời Của Bill & Ted",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261222%2FCGq3vU53%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261222/cuoc-phieu-luu-tuyet-voi-cua-bill-ted-poster.webp"
       }
     ]
   }
