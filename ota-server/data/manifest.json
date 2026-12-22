@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.44.zip",
-  "bundleSizeBytes": 1226527,
+  "bundleFile": "lumiflix-web-v1.0.45.zip",
+  "bundleSizeBytes": 1274341,
   "changelog": [
-    "Go 50 phim Viet Nam vua them, giu nguyen 1120 phim moi"
+    "Them 80 phim moi nhat tren Netflix va Apple TV+ (tong kho 1200 phim)"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-22T17:38:42.100981900+00:00",
-  "sha256": "d1ee98870d642cca3f47878baa3a8c6492ea680bbc1b4b6def614ac819f61cde",
-  "version": "1.0.44"
+  "releasedAt": "2026-12-22T17:41:27.228575+00:00",
+  "sha256": "243defa68865f28d641be250c68b8a201d81962640c35c124736189a67e8eaaf",
+  "version": "1.0.45"
 }
