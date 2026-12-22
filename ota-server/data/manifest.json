@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.43.zip",
-  "bundleSizeBytes": 1259590,
+  "bundleFile": "lumiflix-web-v1.0.44.zip",
+  "bundleSizeBytes": 1226527,
   "changelog": [
-    "Them 50 phim Viet Nam moi (tong kho 1170 phim, 103 phim Viet Nam)"
+    "Go 50 phim Viet Nam vua them, giu nguyen 1120 phim moi"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-22T17:36:10.894070900+00:00",
-  "sha256": "17e19abf08616e38c5f05674c9e2bdb13151039bf8787df3cf406f9597ceb97f",
-  "version": "1.0.43"
+  "releasedAt": "2026-12-22T17:38:42.100981900+00:00",
+  "sha256": "d1ee98870d642cca3f47878baa3a8c6492ea680bbc1b4b6def614ac819f61cde",
+  "version": "1.0.44"
 }
