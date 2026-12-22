@@ -1,11 +1,11 @@
 {
-    "bundleFile":  "lumiflix-web-v1.0.41.zip",
-    "bundleSizeBytes":  1211412,
-    "changelog":  [
-                      "Cap nhat app dong bo phim moi (+4 phim moi, +1 bo cap nhat tap) \u0026 OTA v1.0.41"
-                  ],
-    "mandatory":  false,
-    "releasedAt":  "2026-12-22T17:24:21.5525156Z",
-    "sha256":  "706051edc9e9c317cfe2a40f2dd35b5132fac27f18a192905148f43db4f9cb2e",
-    "version":  "1.0.41"
+  "bundleFile": "lumiflix-web-v1.0.42.zip",
+  "bundleSizeBytes": 1226527,
+  "changelog": [
+    "Them 80 phim moi nhat (tong kho 1120 phim)"
+  ],
+  "mandatory": false,
+  "releasedAt": "2026-12-22T17:29:10.068717+00:00",
+  "sha256": "d1ee98870d642cca3f47878baa3a8c6492ea680bbc1b4b6def614ac819f61cde",
+  "version": "1.0.42"
 }
