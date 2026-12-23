@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.45.zip",
-  "bundleSizeBytes": 1274341,
+  "bundleFile": "lumiflix-web-v1.0.46.zip",
+  "bundleSizeBytes": 1275610,
   "changelog": [
-    "Them 80 phim moi nhat tren Netflix va Apple TV+ (tong kho 1200 phim)"
+    "Tu dong cap nhat Anime & phim moi nhat trong ngay"
   ],
   "mandatory": false,
-  "releasedAt": "2026-12-22T17:41:27.228575+00:00",
-  "sha256": "243defa68865f28d641be250c68b8a201d81962640c35c124736189a67e8eaaf",
-  "version": "1.0.45"
+  "releasedAt": "2026-12-23T08:13:50.618633670+00:00",
+  "sha256": "0c75ac84d2dcc3a4981574f1b5990afc117872807bdc45b7447116aa37c4f6ff",
+  "version": "1.0.46"
 }
