@@ -116422,5 +116422,261 @@
         "posterUrl": "https://phimimg.com/uploads/movies/20261225/the-f-ward-poster.webp"
       }
     ]
+  },
+  {
+    "id": "kf-14e9765b7724",
+    "category": "series",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Biển Tĩnh Lặng",
+    "episodeTitle": "Tập 01",
+    "tagline": "2021 · Viễn tưởng",
+    "rating": "7.6",
+    "year": "2021",
+    "badge": "Hoàn Tất (8/8)",
+    "meta": [
+      "Hoàn Tất (8/8)",
+      "16+",
+      "2021",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Trong sứ mệnh 24 giờ đầy nguy hiểm trên mặt trăng, các nhà thám hiểm không gian cố gắng lấy mẫu từ một cơ sở nghiên cứu bị bỏ hoang chứa đầy những điều tối mật.",
+    "cast": [
+      "Bae Doona",
+      "Gong Yoo",
+      "Lee Joon",
+      "Kim Sun-young",
+      "Lee Mu-saeng"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-thumb-2.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261225%2Ff9S4gg13%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "c3c5df3731fccc879f81d568e3e7fafdca4e6aad",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261225%2Ff9S4gg13%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "10fe7cb009514a07aa773ab319c3fe2e8d865acd",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261225%2FfE2p3mXn%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "ccfc65f5ac5b8e5320369fe9c3ea768c814048cb",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FHIC4MLjR%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "87b20b526458f44e4d8aaf3d426ff123517deb3a",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FodxBn5m8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "233d692c315071afe683a46b74a6f92e0a842653",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2F8jYGhbfw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "e5000e0d5c041856740c9db589caa07aafecfd58",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2Fc8EBwzmQ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "6f9e44451054a92f3384eb0d7a6e1b85dc76e483",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FMpeTRAG1%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      },
+      {
+        "id": "d009ea3e44b92089f03d18edd9c30e53877c693e",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2Fa7Lik07L%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/the-silent-sea-s01-korean-1080p-webrip-x265-poster-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-3ff0183e93c4",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Lỗi kép",
+    "episodeTitle": "Lỗi kép",
+    "tagline": "2026 · Chính kịch",
+    "rating": "8.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Lỗi kép (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Sidse Babett Knudsen",
+      "Sofie Gråbøl",
+      "Asta Kamma August",
+      "Frida Andersson",
+      "Trond Espen Seim"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261226/dobbeltfejl-y-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261226/dobbeltfejl-y-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FDMxglUfj%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "04863297603fae2acb2dd770423eff77a98965f1",
+        "title": "Lỗi kép",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FDMxglUfj%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/dobbeltfejl-y-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-86a990890bd9",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Người phụ nữ bước đi",
+    "episodeTitle": "Người phụ nữ bước đi",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Người phụ nữ bước đi (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Colas Quignard",
+      "Antonia Buresi",
+      "Mitia Capellier-Audat",
+      "Suzanne Gerin",
+      "Hadya Fofana"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261226/la-gradiva-y-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261226/la-gradiva-y-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FPYwrEBlO%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "69fdc316fbdfb5985a107efe50f20a11b513ec34",
+        "title": "Người phụ nữ bước đi",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FPYwrEBlO%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/la-gradiva-y-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-6682091ced0c",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Tôi sẽ luôn nhớ khuôn mặt của bạn",
+    "episodeTitle": "Tôi sẽ luôn nhớ khuôn mặt của bạn",
+    "tagline": "2023 · Chính kịch",
+    "rating": "7.9",
+    "year": "2023",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2023",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Tôi sẽ luôn nhớ khuôn mặt của bạn (2023) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Birane Ba",
+      "Leïla Bekhti",
+      "Anne Benoît",
+      "Dali Benssalah",
+      "Élodie Bouchez"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261226/all-your-faces-h-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261226/all-your-faces-h-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2F5kZ0k4n4%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "cdc21a9b79a81c3fe76560290cfbb6ca3717bf48",
+        "title": "Tôi sẽ luôn nhớ khuôn mặt của bạn",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2F5kZ0k4n4%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/all-your-faces-h-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-c35b00fc5f1f",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Sự từ bỏ",
+    "episodeTitle": "Sự từ bỏ",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.6",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Sự từ bỏ (2026) — Cập nhật mới nhất trên LUMIFLIX.",
+    "cast": [
+      "Antoine Reinartz",
+      "Emmanuelle Bercot",
+      "Nedjim Bouizzoul",
+      "Emma Boumali",
+      "Azize Kabouche"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261226/l-abandon-y-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261226/l-abandon-y-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FiOJ6EXBV%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "bfb7b40e01dcc78f4f23d39d15cbfeecf005ac15",
+        "title": "Sự từ bỏ",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1202.com%2F20261226%2FiOJ6EXBV%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261226/l-abandon-y-poster.webp"
+      }
+    ]
   }
 ]
