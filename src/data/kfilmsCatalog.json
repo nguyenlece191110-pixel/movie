@@ -118844,5 +118844,437 @@
         "posterUrl": "https://phimimg.com/uploads/movies/20261229/the-trust-poster.webp"
       }
     ]
+  },
+  {
+    "id": "kf-9e693bb58707",
+    "category": "films",
+    "genre": "sci-fi",
+    "genreLabel": "Viễn tưởng",
+    "seriesName": "Frankenhooker",
+    "episodeTitle": "Frankenhooker",
+    "tagline": "1990 · Viễn tưởng",
+    "rating": "6.3",
+    "year": "1990",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "1990",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Frankenhooker (1990) là phim hài kinh dị đen của đạo diễn Frank Henenlotter. Jeffrey Franken – kỹ sư điện ở Ho-Ho-Kus, New Jersey – sắp cưới vị hôn thê Elizabeth Shelley thì tai họa ập đến: chiếc máy cắt cỏ tự động Jeffrey chế tạo cho cha vợ tương lai đã giết chết Elizabeth ngay trong bữa tiệc sinh nhật. Không nguôi ngoai, Jeffrey dùng kiến thức điện sinh học ghép thân thể các cô gái mại dâm New York với phần đầu còn lại của Elizabeth hòng hồi sinh cô. Thí nghiệm thành công ngoài mong đợi nhưng cũng tạo ra một sinh vật kỳ quái: Frankenhooker – vừa mang ký ức của Elizabeth, vừa mang bản năng của những người phụ nữ khác. Cùng với gã ma cô Zorro và thứ 'siêu crack' gây nổ, mọi chuyện lao dốc vào hỗn loạn.",
+    "cast": [
+      "James Lorinz",
+      "Patty Mullen",
+      "Joseph Gonzalez",
+      "Charlotte J. Helmkamp",
+      "Joanne Ritchie"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261230/frankenhooker-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261230/frankenhooker-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FT0AjLC09%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a6c3a911fed03d7268a3a1aeb0534d6391b17a1c",
+        "title": "Frankenhooker",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FT0AjLC09%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/frankenhooker-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-deac5c88169d",
+    "category": "series",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Raising Hope",
+    "episodeTitle": "Tập 01",
+    "tagline": "2010 · Chính kịch",
+    "rating": "7.5",
+    "year": "2010",
+    "badge": "Hoàn Tất (88/88)",
+    "meta": [
+      "Hoàn Tất (88/88)",
+      "16+",
+      "2010",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Raising Hope là phim hài tình huống Mỹ phát sóng trên kênh Fox từ năm 2010 đến 2014, gồm 4 phần với 88 tập. Phim kể về Jimmy Chance (Lucas Neff), một thanh niên 23 tuổi sống cùng gia đình kỳ quặc ở thị trấn Natesville, bang Virginia. Sau một đêm tình cờ với một nữ tội phạm bị kết án tử hình, anh bỗng trở thành cha đơn thân của bé Hope và phải học cách nuôi con với sự giúp đỡ (đôi khi đầy rắc rối) của bố mẹ Burt, Virginia, cụ cố Maw Maw cùng bạn bè xung quanh. Bộ phim là chuỗi tình huống dở khóc dở cười về tình cảm gia đình, sự trưởng thành và những người lao động nghèo nhưng giàu tình thương.",
+    "cast": [
+      "Lucas Neff",
+      "Martha Plimpton",
+      "Garret Dillahunt",
+      "Shannon Woodward",
+      "Cloris Leachman"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FE7Fd64Nw%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "a01b520aa50fe35a083e9a505d677bb13e29396b",
+        "title": "Tập 01",
+        "kind": "Tập 01",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FE7Fd64Nw%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "901000061015993eadf6e7424eaccccbc80cce8b",
+        "title": "Tập 02",
+        "kind": "Tập 02",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FAydeUZBq%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "675259738ee4ab3d777431f5e43d19293b2d8f8e",
+        "title": "Tập 03",
+        "kind": "Tập 03",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FUdzoHlmC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "2dafc04539755b70456bce23f22296550dd01086",
+        "title": "Tập 04",
+        "kind": "Tập 04",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FECiJapH8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "ec11ace1872641d8429ed4dd417c67f91c3124cb",
+        "title": "Tập 05",
+        "kind": "Tập 05",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FE9itdYHe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "c189109a546449f4c371ad4ea8d042dcc3ec7744",
+        "title": "Tập 06",
+        "kind": "Tập 06",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FTdQ5K9Jx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "071130f5046208ea3ddcf46fc37b512e3e5bdb38",
+        "title": "Tập 07",
+        "kind": "Tập 07",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FTGsy1wiC%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "194c667ecfc8260772de187fb3e9a0a57c8e0b57",
+        "title": "Tập 08",
+        "kind": "Tập 08",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FjPYyF69c%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "46d81ad27dd96b0c794ecbe5c2081df91f4434f6",
+        "title": "Tập 09",
+        "kind": "Tập 09",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FyT6qgshe%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "57ec6e0c94dba21f8f7b46421b7ed151f164f5ea",
+        "title": "Tập 10",
+        "kind": "Tập 10",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FU8SY0tzx%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "ab9134974c186b4ad780371c634481d3d6fbfed6",
+        "title": "Tập 11",
+        "kind": "Tập 11",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FlsdWOodD%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "c151d79238ba8197fd39f7528979a0b6e6462901",
+        "title": "Tập 12",
+        "kind": "Tập 12",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FHQmaFq81%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "c618986d0e6ca611d3527fe71aff608f9894763c",
+        "title": "Tập 13",
+        "kind": "Tập 13",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FQWHQvoCy%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "eb6edca79c28f211961992e205eb247a4875b8ed",
+        "title": "Tập 14",
+        "kind": "Tập 14",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2Fej7gTOEP%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "8f6f66f92197ec82859d4c2eb9e5e03091115003",
+        "title": "Tập 15",
+        "kind": "Tập 15",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F3ZAczm8a%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "7071afe9e60e8b731c9b56807fe1145eb02c1f69",
+        "title": "Tập 16",
+        "kind": "Tập 16",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F7pRs1y1p%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "96ae9ba96985717dca3fc7158fc4902674f5a268",
+        "title": "Tập 17",
+        "kind": "Tập 17",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FrMdU2En9%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "fa9726d2f629556bc1103eb3a6628b8166285d38",
+        "title": "Tập 18",
+        "kind": "Tập 18",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FCTGikkm6%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "b3b0f403b3a93e641555c559d2c0f2297ff451e4",
+        "title": "Tập 19",
+        "kind": "Tập 19",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FKVYARNwB%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "98106a2e465bb9de89f1ff3db67081222f3dac7e",
+        "title": "Tập 20",
+        "kind": "Tập 20",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FB7VymH1a%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "01d5a5170c0a6b4abf9395d105002e7f051ffc1f",
+        "title": "Tập 21",
+        "kind": "Tập 21",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FtYtVP5LN%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "69d1c848caafdd5fdd4ca7fd3ed9c1b044a1d06c",
+        "title": "Tập 22",
+        "kind": "Tập 22",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FPfBgIkow%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "c87a4acc2dcdada4dae1fb11fd7a679425617e95",
+        "title": "Tập 23",
+        "kind": "Tập 23",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FtKlqx5tJ%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "1fad9b8d7ef19b0354417e484932b8ffa914e123",
+        "title": "Tập 24",
+        "kind": "Tập 24",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FFWU5jZQf%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "a5800400673cceb7ba5f188520ee0cc1d127a136",
+        "title": "Tập 25",
+        "kind": "Tập 25",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FMDcklDmK%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "829aeb0174b772fe4ab4260f4d80a90d3875cf7f",
+        "title": "Tập 26",
+        "kind": "Tập 26",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FhLgDlZIo%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "bef2aeeb2d7ca486c9d40205dfb3f9acb7b4a2c6",
+        "title": "Tập 27",
+        "kind": "Tập 27",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F2OuHdBMU%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "efaa3cf9eeb9d7aac676e0d65f3c3cfdbe337147",
+        "title": "Tập 28",
+        "kind": "Tập 28",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F9Ny7RiWa%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "5d866c1d86dcc9b05f9a6a9de60ade72c82de943",
+        "title": "Tập 29",
+        "kind": "Tập 29",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FH6WVSq4V%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      },
+      {
+        "id": "0e725107898dcc38d72744732e633aa56c5b90c2",
+        "title": "Tập 30",
+        "kind": "Tập 30",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FeWy6mLO8%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261230/raising-hope-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-ec1eb552b887",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Tôi Vào Vai Rocky",
+    "episodeTitle": "Tôi Vào Vai Rocky",
+    "tagline": "2026 · Chính kịch",
+    "rating": "8.2",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "I Play Rocky kể về hành trình của Sylvester Stallone thời trẻ tại New York thập niên 1970 – một diễn viên nghèo khát khao được đóng phim. Sau khi chứng kiến trận quyền Anh lịch sử giữa Muhammad Ali và Chuck Wepner, ông viết kịch bản Rocky chỉ trong vài ngày. Các nhà sản xuất muốn mua kịch bản nhưng Stallone kiên quyết đòi tự đóng vai chính, từ đó mở ra con đường đưa Rocky trở thành tượng đài điện ảnh và đưa chính ông đến giải Oscar.",
+    "cast": [
+      "Anthony Ippolito",
+      "AnnaSophia Robb",
+      "P.J. Byrne",
+      "Toby Kebbell",
+      "Jay Duplass"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261223/toi-vao-vai-rocky-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261223/toi-vao-vai-rocky-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FLq9ZJU57%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "318b612639809d78c77d04a7f9a7f33fc953be11",
+        "title": "Tôi Vào Vai Rocky",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FLq9ZJU57%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261223/toi-vao-vai-rocky-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-15eb7c03cf1b",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Gặp Gỡ Thông Gia: Dâu Mới Trình Làng",
+    "episodeTitle": "Gặp Gỡ Thông Gia: Dâu Mới Trình Làng",
+    "tagline": "2026 · Chính kịch",
+    "rating": "6.9",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Henry – con trai của Greg Focker – đưa bạn gái mình, một chuyên gia đàm phán con tin của FBI, về ra mắt đại gia đình Focker. Mọi chuyện bắt đầu rối rắm khi Henry tiết lộ kế hoạch cầu hôn, khiến Greg không khỏi lo lắng và kéo theo hàng loạt tình huống dở khóc dở cười giữa hai bên thông gia. Phần phim tiếp nối loạt Meet the Parents với sự trở lại của dàn diễn viên quen thuộc.",
+    "cast": [
+      "Ben Stiller",
+      "Ariana Grande",
+      "Robert De Niro",
+      "Skyler Gisondo",
+      "Teri Polo"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261225/focker-in-law-poster.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261225/focker-in-law-thumb.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FuhjCYa8K%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "37c464e0496e8082ec8ec72af27eff6ee5041716",
+        "title": "Gặp Gỡ Thông Gia: Dâu Mới Trình Làng",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2FuhjCYa8K%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261225/focker-in-law-poster.webp"
+      }
+    ]
+  },
+  {
+    "id": "kf-bf3042d7835d",
+    "category": "films",
+    "genre": "drama",
+    "genreLabel": "Chính kịch",
+    "seriesName": "Digger",
+    "episodeTitle": "Digger",
+    "tagline": "2026 · Chính kịch",
+    "rating": "7.4",
+    "year": "2026",
+    "badge": "FHD",
+    "meta": [
+      "FHD",
+      "16+",
+      "2026",
+      "FHD",
+      "5.1"
+    ],
+    "synopsis": "Digger xoay quanh Digger Rockwell (Tom Cruise) – người đàn ông quyền lực nhất thế giới trong ngành khai khoáng và năng lượng. Khi một thảm họa do chính ông gây ra đang đẩy nhân loại đến bờ vực diệt vong, Digger buộc phải chạy đua với thời gian để cứu vãn tình thế, đối mặt với báo chí, gia đình và chính quyền, đồng thời chứng minh mình là vị cứu tinh của nhân loại. Phim mang phong cách châm biếm sắc bén của đạo diễn Alejandro G. Iñárritu.",
+    "cast": [
+      "Tom Cruise",
+      "Riz Ahmed",
+      "John Goodman",
+      "Sandra Hüller",
+      "Michael Stuhlbarg"
+    ],
+    "posterUrl": "https://phimimg.com/uploads/movies/20261212/digger-poster-3.webp",
+    "backdropUrl": "https://phimimg.com/uploads/movies/20261212/digger-thumb-3.webp",
+    "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F12ARRFoi%2Findex.m3u8",
+    "episodes": [
+      {
+        "id": "90a764adbedeab6b7b8484c96f65616cdce01df7",
+        "title": "Digger",
+        "kind": "Full",
+        "duration": "M3U8",
+        "streamUrl": "https://proxyvn.downcode.org/m3u8-proxy?url=https%3A%2F%2Fa.kvp1226.com%2F20261230%2F12ARRFoi%2Findex.m3u8",
+        "posterUrl": "https://phimimg.com/uploads/movies/20261212/digger-poster-3.webp"
+      }
+    ]
   }
 ]
