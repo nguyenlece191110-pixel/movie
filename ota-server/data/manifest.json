@@ -1,11 +1,11 @@
 {
-  "bundleFile": "lumiflix-web-v1.0.56.zip",
-  "bundleSizeBytes": 1308925,
+  "bundleFile": "lumiflix-web-v1.0.57.zip",
+  "bundleSizeBytes": 1309361,
   "changelog": [
-    "Tu dong cap nhat Anime & phim moi nhat trong ngay"
+    "Them Avengers: Ngay Tan The (Avengers: Doomsday 2026) ban FHD 1080p Vietsub"
   ],
   "mandatory": false,
-  "releasedAt": "2027-01-02T08:45:11.871378555+00:00",
-  "sha256": "fe86dfa684bab6548619588bad3dc0f72ac1b78574d161ff3b487bd74bb551e4",
-  "version": "1.0.56"
+  "releasedAt": "2027-01-02T18:34:33.224721400+00:00",
+  "sha256": "4410f41765f0ac8c31f7c9b68e5fbc1a594be431a9ed63d5731a89952ef9af4f",
+  "version": "1.0.57"
 }
